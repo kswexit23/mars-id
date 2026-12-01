@@ -1532,6 +1532,59 @@ function gReset(){
   GAME.over = false; GAME.on = true; GAME.last = 0;
   $("gameMsg").textContent = T().gLaunchHint;
 }
+function drawPad(g){
+  var px = GAME.pad, X0 = px - 4, X1 = px + 100, top = 418;
+  var blinkOn = Math.floor(Date.now() / 500) % 2 === 0;
+  var TX = px - 36;
+  // launch tower (gantry truss)
+  g.fillStyle = "#39415a";
+  g.fillRect(TX, 252, 3, 186); g.fillRect(TX + 10, 252, 3, 186);
+  g.fillStyle = "#2c3348";
+  for(var ry = 266; ry < 436; ry += 15) g.fillRect(TX, ry, 13, 2);
+  g.strokeStyle = "#232a3e"; g.lineWidth = 2; g.beginPath();
+  for(var dy = 252, di = 0; dy < 423; dy += 15, di++){
+    if(di % 2 === 0){ g.moveTo(TX, dy); g.lineTo(TX + 13, dy + 15); }
+    else { g.moveTo(TX + 13, dy); g.lineTo(TX, dy + 15); }
+  }
+  g.stroke();
+  g.fillStyle = "#4a546e"; g.fillRect(TX - 2, 246, 17, 6);
+  var pulse = 0.35 + 0.65 * Math.abs(Math.sin(Date.now() / 450));
+  g.fillStyle = "rgba(255,60,60," + pulse + ")";
+  g.beginPath(); g.arc(TX + 6.5, 240, 3.5, 0, 7); g.fill();
+  g.fillStyle = "#4a546e"; g.fillRect(TX + 13, 298, (px - 8) - (TX + 13), 4);
+  g.fillRect(px - 10, 298, 2, 12);
+  g.fillStyle = "rgba(255,255,255,.9)";
+  g.beginPath(); g.arc(TX + 6.5, 330, 1.6, 0, 7); g.fill();
+  g.beginPath(); g.arc(TX + 6.5, 380, 1.6, 0, 7); g.fill();
+  // support legs + base
+  g.fillStyle = "#141824";
+  g.fillRect(px + 6, 424, 10, 13); g.fillRect(px + 80, 424, 10, 13);
+  g.fillStyle = "#0d1017"; g.fillRect(X0, 436, 104, 4);
+  // deck face with name
+  var fg = g.createLinearGradient(0, 424, 0, 440);
+  fg.addColorStop(0, "#2b3245"); fg.addColorStop(1, "#161a26");
+  g.fillStyle = fg; g.fillRect(X0, 424, 104, 13);
+  g.fillStyle = "rgba(207,227,255,.8)"; g.font = "8px system-ui"; g.textAlign = "center";
+  g.fillText("MARS · 01", px + 48, 434);
+  g.textAlign = "left";
+  // deck slab
+  var sg = g.createLinearGradient(0, top, 0, 424);
+  sg.addColorStop(0, "#5b6a86"); sg.addColorStop(1, "#2e3648");
+  g.fillStyle = sg; g.fillRect(X0, top, 104, 6);
+  // hazard stripes at both ends
+  g.fillStyle = "#f5b301"; g.fillRect(X0, top, 10, 6); g.fillRect(X1 - 10, top, 10, 6);
+  g.fillStyle = "#14161c"; g.fillRect(X0 + 4, top, 3, 6); g.fillRect(X1 - 7, top, 3, 6);
+  // green target zone + center line
+  g.fillStyle = "#22c55e"; g.fillRect(px + 30, top, 36, 3);
+  g.fillStyle = "#eafff2"; g.fillRect(px + 47, top, 2, 6);
+  // blinking edge lights
+  [X0 + 6, px + 32, px + 64, X1 - 6].forEach(function(lx, i){
+    var on = (i % 2 === 0) === blinkOn;
+    g.fillStyle = on ? "#ffc44d" : "rgba(255,160,40,.35)";
+    g.beginPath(); g.arc(lx, top - 1, 1.8, 0, 7); g.fill();
+  });
+}
+
 function gDraw(){
   var cv = $("gameCanvas"); if(!cv) return;
   var g = cv.getContext("2d");
@@ -1542,8 +1595,7 @@ function gDraw(){
   g.globalAlpha = 1;
   g.fillStyle = "#8a3c14"; g.fillRect(0, 424, 640, 16);
   g.fillStyle = "#a5501e"; g.fillRect(0, 424, 640, 3);
-  g.fillStyle = "#22c55e"; g.fillRect(GAME.pad, 418, 96, 6);
-  g.fillStyle = "#bbf7d0"; g.fillRect(GAME.pad, 418, 96, 2);
+  drawPad(g);
   g.save();
   g.strokeStyle = "rgba(120,200,255,.4)"; g.setLineDash([7, 7]);
   g.beginPath(); g.moveTo(0, 92); g.lineTo(640, 92); g.stroke(); g.setLineDash([]);
