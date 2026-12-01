@@ -141,7 +141,6 @@
     <a href="#story" id="nStory"></a>
     <a href="#life" id="nLife"></a>
     <a href="#gov" id="nGov"></a>
-    <a href="#kit" id="nKit"></a>
     <a href="#register" id="nReg"></a>
   </nav>
 
@@ -208,12 +207,6 @@
       <button class="btn" id="runBtn"></button>
       <p class="note" id="tElecNote"></p>
     </div>
-  </section>
-
-  <section class="block" id="kit">
-    <h2 id="tKitTitle"></h2>
-    <p class="lede" id="tKitLede"></p>
-    <div id="kitList"></div>
   </section>
 
   <section class="panel" id="register">
@@ -816,14 +809,6 @@ function renderContent(){
     var d = document.createElement("div"); d.className = "fact";
     d.innerHTML = '<div class="big">' + escapeHtml(f.big) + '</div><div class="cap">' + escapeHtml(f[bl]) + '</div>';
     gr.appendChild(d);
-  });
-  var kl = $("kitList"); kl.innerHTML = "";
-  KITS.forEach(function(k){
-    var d = document.createElement("div"); d.className = "kit" + (k.hot ? " hot" : "");
-    var items = k[bl].map(function(i){ return "<li>" + escapeHtml(i) + "</li>"; }).join("");
-    d.innerHTML = '<div class="khead"><h3>' + escapeHtml(k.name[bl]) + '</h3><div class="price">' + escapeHtml(k.price) + '</div></div>' +
-      '<ul>' + items + '</ul><button class="kbtn" disabled>' + escapeHtml(s.kitSoon) + '</button>';
-    kl.appendChild(d);
   });
 }
 
