@@ -184,7 +184,7 @@
     <h2 id="tGameTitle"></h2>
     <p class="desc" id="tGameDesc"></p>
     <div class="gamewrap">
-      <canvas id="gameCanvas" width="640" height="440"></canvas>
+      <canvas id="gameCanvas" width="640" height="580"></canvas>
       <div class="gcontrols">
         <button type="button" class="gbtn" id="gLeft">◀</button>
         <button type="button" class="gbtn thrust" id="gThrust">▲</button>
@@ -399,7 +399,7 @@
 <canvas id="exportCanvas" width="1010" height="640" class="hidden"></canvas>
 
 <script>
-var APP_VERSION = "202612011136";
+var APP_VERSION = "202612011144";
 (function(){
   function chk(){
     fetch("version.txt?cb=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.text(); }).then(function(v){
@@ -1509,54 +1509,54 @@ $("eSaveBtn").addEventListener("click", function(){
   $("editOk").textContent = T().editOk;
 });
 
-var GAME = { on:false, over:false, phase:"pad", power:0, x:320, y:381, vx:0, vy:0, ang:0, pad:272, keys:{l:0, r:0, t:0}, stars:[], last:0, wind:0, boom:null };
-for(var gsi = 0; gsi < 70; gsi++) GAME.stars.push([Math.random() * 640, Math.random() * 380, Math.random() * 1.6 + 0.4]);
+var GAME = { on:false, over:false, phase:"pad", power:0, x:320, y:521, vx:0, vy:0, ang:0, pad:272, keys:{l:0, r:0, t:0}, stars:[], last:0, wind:0, boom:null };
+for(var gsi = 0; gsi < 70; gsi++) GAME.stars.push([Math.random() * 640, Math.random() * 520, Math.random() * 1.6 + 0.4]);
 function gReset(){
   GAME.pad = 60 + Math.random() * 470;
   GAME.phase = "pad"; GAME.power = 0;
-  GAME.x = GAME.pad + 48; GAME.y = 381; GAME.boom = null;
+  GAME.x = GAME.pad + 48; GAME.y = 521; GAME.boom = null;
   GAME.vx = Math.random() * 24 - 12; GAME.vy = 0; GAME.ang = Math.random() * 16 - 8;
   GAME.vx = 0; GAME.vy = 0; GAME.ang = 0;
   GAME.over = false; GAME.on = true; GAME.last = 0;
   $("gameMsg").textContent = T().gLaunchHint;
 }
 function drawPad(g){
-  var px = GAME.pad, X0 = px - 4, X1 = px + 100, top = 418;
+  var px = GAME.pad, X0 = px - 4, X1 = px + 100, top = 558;
   var blinkOn = Math.floor(Date.now() / 500) % 2 === 0;
   var TX = px - 36;
   // launch tower (gantry truss)
   g.fillStyle = "#39415a";
-  g.fillRect(TX, 252, 3, 186); g.fillRect(TX + 10, 252, 3, 186);
+  g.fillRect(TX, 392, 3, 186); g.fillRect(TX + 10, 392, 3, 186);
   g.fillStyle = "#2c3348";
-  for(var ry = 266; ry < 436; ry += 15) g.fillRect(TX, ry, 13, 2);
+  for(var ry = 406; ry < 576; ry += 15) g.fillRect(TX, ry, 13, 2);
   g.strokeStyle = "#232a3e"; g.lineWidth = 2; g.beginPath();
-  for(var dy = 252, di = 0; dy < 423; dy += 15, di++){
+  for(var dy = 392, di = 0; dy < 563; dy += 15, di++){
     if(di % 2 === 0){ g.moveTo(TX, dy); g.lineTo(TX + 13, dy + 15); }
     else { g.moveTo(TX + 13, dy); g.lineTo(TX, dy + 15); }
   }
   g.stroke();
-  g.fillStyle = "#4a546e"; g.fillRect(TX - 2, 246, 17, 6);
+  g.fillStyle = "#4a546e"; g.fillRect(TX - 2, 386, 17, 6);
   var pulse = 0.35 + 0.65 * Math.abs(Math.sin(Date.now() / 450));
   g.fillStyle = "rgba(255,60,60," + pulse + ")";
-  g.beginPath(); g.arc(TX + 6.5, 240, 3.5, 0, 7); g.fill();
-  g.fillStyle = "#4a546e"; g.fillRect(TX + 13, 298, (px - 8) - (TX + 13), 4);
-  g.fillRect(px - 10, 298, 2, 12);
+  g.beginPath(); g.arc(TX + 6.5, 380, 3.5, 0, 7); g.fill();
+  g.fillStyle = "#4a546e"; g.fillRect(TX + 13, 438, (px - 8) - (TX + 13), 4);
+  g.fillRect(px - 10, 438, 2, 12);
   g.fillStyle = "rgba(255,255,255,.9)";
-  g.beginPath(); g.arc(TX + 6.5, 330, 1.6, 0, 7); g.fill();
-  g.beginPath(); g.arc(TX + 6.5, 380, 1.6, 0, 7); g.fill();
+  g.beginPath(); g.arc(TX + 6.5, 470, 1.6, 0, 7); g.fill();
+  g.beginPath(); g.arc(TX + 6.5, 520, 1.6, 0, 7); g.fill();
   // support legs + base
   g.fillStyle = "#141824";
-  g.fillRect(px + 6, 424, 10, 13); g.fillRect(px + 80, 424, 10, 13);
-  g.fillStyle = "#0d1017"; g.fillRect(X0, 436, 104, 4);
+  g.fillRect(px + 6, 564, 10, 13); g.fillRect(px + 80, 564, 10, 13);
+  g.fillStyle = "#0d1017"; g.fillRect(X0, 576, 104, 4);
   // deck face with name
-  var fg = g.createLinearGradient(0, 424, 0, 440);
+  var fg = g.createLinearGradient(0, 564, 0, 580);
   fg.addColorStop(0, "#2b3245"); fg.addColorStop(1, "#161a26");
-  g.fillStyle = fg; g.fillRect(X0, 424, 104, 13);
+  g.fillStyle = fg; g.fillRect(X0, 564, 104, 13);
   g.fillStyle = "rgba(207,227,255,.8)"; g.font = "8px system-ui"; g.textAlign = "center";
-  g.fillText("MARS · 01", px + 48, 434);
+  g.fillText("MARS · 01", px + 48, 574);
   g.textAlign = "left";
   // deck slab
-  var sg = g.createLinearGradient(0, top, 0, 424);
+  var sg = g.createLinearGradient(0, top, 0, 564);
   sg.addColorStop(0, "#5b6a86"); sg.addColorStop(1, "#2e3648");
   g.fillStyle = sg; g.fillRect(X0, top, 104, 6);
   // hazard stripes at both ends
@@ -1576,13 +1576,13 @@ function drawPad(g){
 function gDraw(){
   var cv = $("gameCanvas"); if(!cv) return;
   var g = cv.getContext("2d");
-  var grad = g.createLinearGradient(0, 0, 0, 440);
+  var grad = g.createLinearGradient(0, 0, 0, 580);
   grad.addColorStop(0, "#0b0620"); grad.addColorStop(1, "#2a0f04");
-  g.fillStyle = grad; g.fillRect(0, 0, 640, 440);
+  g.fillStyle = grad; g.fillRect(0, 0, 640, 580);
   GAME.stars.forEach(function(s){ g.globalAlpha = 0.35 + s[2] * 0.3; g.fillStyle = "#fff"; g.fillRect(s[0], s[1], s[2], s[2]); });
   g.globalAlpha = 1;
-  g.fillStyle = "#8a3c14"; g.fillRect(0, 424, 640, 16);
-  g.fillStyle = "#a5501e"; g.fillRect(0, 424, 640, 3);
+  g.fillStyle = "#8a3c14"; g.fillRect(0, 564, 640, 16);
+  g.fillStyle = "#a5501e"; g.fillRect(0, 564, 640, 3);
   drawPad(g);
   if(GAME.boom && GAME.boom.age < 0.5){
     var shk = (0.5 - GAME.boom.age) * 14;
@@ -1591,12 +1591,22 @@ function gDraw(){
   if(GAME.phase === "pad" && !GAME.boom){
     var fl = (8 + GAME.power * 0.55) * (0.85 + Math.random() * 0.3);
     g.fillStyle = "rgba(255,110,20,.28)";
-    g.beginPath(); g.ellipse(GAME.x, 424, 30 + GAME.power * 0.5, 7, 0, 0, 7); g.fill();
+    g.beginPath(); g.ellipse(GAME.x, 564, 30 + GAME.power * 0.5, 7, 0, 0, 7); g.fill();
     g.fillStyle = "#ff7b1c";
-    g.beginPath(); g.moveTo(GAME.x - 13, 416); g.lineTo(GAME.x + 13, 416); g.lineTo(GAME.x, 416 + fl * 1.8); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(GAME.x - 13, 556); g.lineTo(GAME.x + 13, 556); g.lineTo(GAME.x, 556 + fl * 1.8); g.closePath(); g.fill();
     g.fillStyle = "#ffd23e";
-    g.beginPath(); g.moveTo(GAME.x - 7, 416); g.lineTo(GAME.x + 7, 416); g.lineTo(GAME.x, 416 + fl * 1.1); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(GAME.x - 7, 556); g.lineTo(GAME.x + 7, 556); g.lineTo(GAME.x, 556 + fl * 1.1); g.closePath(); g.fill();
   }
+  var altM = Math.max(0, Math.round((564 - (GAME.y + 43)) / 3));
+  g.strokeStyle = "rgba(255,255,255,.25)"; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(630, 40); g.lineTo(630, 564); g.stroke();
+  g.fillStyle = "rgba(255,255,255,.35)";
+  for(var gy = 564; gy >= 64; gy -= 75) g.fillRect(625, gy, 10, 1);
+  g.fillStyle = "#ffc44d";
+  g.beginPath(); g.arc(630, Math.max(40, Math.min(564, GAME.y + 20)), 3.2, 0, 7); g.fill();
+  g.fillStyle = "rgba(255,255,255,.92)"; g.font = "12px system-ui"; g.textAlign = "right";
+  g.fillText("ALT " + altM + "m", 622, 30);
+  g.textAlign = "left";
   if(GAME.boom){
     if(GAME.boom.age < 0.16){
       g.fillStyle = "rgba(255,214,120," + (0.95 - GAME.boom.age * 4) + ")";
@@ -1640,15 +1650,15 @@ function gStep(ts){
     if(GAME.power < 0) GAME.power = 0;
     if(GAME.power >= 100){
       GAME.power = 100; GAME.phase = "fly";
-      GAME.vy = -158; GAME.vx = Math.random() * 12 - 6;
+      GAME.vy = -122; GAME.vx = Math.random() * 12 - 6;
       $("gameMsg").textContent = T().gFlyHint;
     }
   } else if(!GAME.over){
     if(GAME.keys.l) GAME.ang -= 175 * dt;
     if(GAME.keys.r) GAME.ang += 175 * dt;
     var rad = GAME.ang * Math.PI / 180;
-    if(GAME.keys.t){ GAME.vx += Math.sin(rad) * 125 * dt; GAME.vy -= Math.cos(rad) * 125 * dt; }
-    GAME.vy += 34 * dt;
+    if(GAME.keys.t){ GAME.vx += Math.sin(rad) * 88 * dt; GAME.vy -= Math.cos(rad) * 88 * dt; }
+    GAME.vy += 22 * dt;
     GAME.wind = Math.sin(ts * 0.00045) * 17 + Math.sin(ts * 0.0017) * 7;
     GAME.vx += GAME.wind * dt;
     GAME.vx *= (1 - 0.05 * dt);
@@ -1656,7 +1666,7 @@ function gStep(ts){
     if(GAME.x < 26){ GAME.x = 26; GAME.vx = Math.abs(GAME.vx) * 0.4; }
     if(GAME.x > 614){ GAME.x = 614; GAME.vx = -Math.abs(GAME.vx) * 0.4; }
     if(GAME.y < 34){ GAME.y = 34; GAME.vy = Math.abs(GAME.vy) * 0.3; }
-    if(GAME.y + 43 >= 424) gFinish();
+    if(GAME.y + 43 >= 564) gFinish();
   } else if(GAME.boom){
     GAME.boom.age += dt;
     GAME.boom.parts.forEach(function(p){ p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 130 * dt; });
