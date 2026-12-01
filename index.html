@@ -180,25 +180,12 @@
     <p class="tagline" id="tTagline"></p>
     <div><span class="count" id="countBadge"></span></div>
   </header>
-  <section class="panel" id="game">
-    <h2 id="tGameTitle"></h2>
-    <p class="desc" id="tGameDesc"></p>
-    <div class="gamewrap">
-      <canvas id="gameCanvas" width="640" height="580"></canvas>
-      <div class="gcontrols">
-        <button type="button" class="gbtn" id="gLeft">◀</button>
-        <button type="button" class="gbtn thrust" id="gThrust">▲</button>
-        <button type="button" class="gbtn" id="gRight">▶</button>
-      </div>
-    </div>
-    <div class="actions"><button class="btn" id="gStartBtn"></button></div>
-    <div class="ok" id="gameMsg"></div>
-  </section>
+  
 
   <nav class="main">
     <a href="#register" id="nReg"></a>
-    <a href="#org" id="nOrg"></a>
     <a href="#game" id="nGame"></a>
+    <a href="#org" id="nOrg"></a>
     <a href="#news" id="nNews"></a>
     <a href="#story" id="nStory"></a>
     <a href="#life" id="nLife"></a>
@@ -389,6 +376,21 @@
     </div>
   </section>
 
+  <section class="panel" id="game">
+    <h2 id="tGameTitle"></h2>
+    <p class="desc" id="tGameDesc"></p>
+    <div class="gamewrap">
+      <canvas id="gameCanvas" width="640" height="580"></canvas>
+      <div class="gcontrols">
+        <button type="button" class="gbtn" id="gLeft">◀</button>
+        <button type="button" class="gbtn thrust" id="gThrust">▲</button>
+        <button type="button" class="gbtn" id="gRight">▶</button>
+      </div>
+    </div>
+    <div class="actions"><button class="btn" id="gStartBtn"></button></div>
+    <div class="ok" id="gameMsg"></div>
+  </section>
+
   <section class="registry" id="registrySection">
     <h3 id="tRegistryTitle"></h3>
     <div id="regList"></div>
@@ -399,7 +401,7 @@
 <canvas id="exportCanvas" width="1010" height="640" class="hidden"></canvas>
 
 <script>
-var APP_VERSION = "202612011154";
+var APP_VERSION = "202612011202";
 (function(){
   function chk(){
     fetch("version.txt?cb=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.text(); }).then(function(v){
@@ -1114,11 +1116,13 @@ function syncSessionUI(){
     currentCitizen = me;
     fillCard(me);
     if(reg.parentNode && res.parentNode === reg.parentNode) reg.parentNode.insertBefore(res, reg);
+    if(game && res.parentNode) res.parentNode.insertBefore(game, res.nextSibling);
     res.classList.remove("hidden");
     reg.classList.add("hidden");
     ver.classList.toggle("hidden", isVerified(me));
     if(chip){ chip.setAttribute("href", "#resultSection"); chip.textContent = T().myId; }
   } else {
+    if(game && reg.parentNode) reg.parentNode.insertBefore(game, reg);
     reg.classList.remove("hidden");
     ver.classList.remove("hidden");
     if(chip){ chip.setAttribute("href", "#register"); chip.textContent = T().nRegister; }
