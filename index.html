@@ -1519,10 +1519,10 @@ $("eSaveBtn").addEventListener("click", function(){
   $("editOk").textContent = T().editOk;
 });
 
-var GAME = { on:false, over:false, x:320, y:36, vx:0, vy:0, ang:0, pad:272, keys:{l:0, r:0, t:0}, stars:[], last:0 };
+var GAME = { on:false, over:false, x:320, y:52, vx:0, vy:0, ang:0, pad:272, keys:{l:0, r:0, t:0}, stars:[], last:0, wind:0, boom:null };
 for(var gsi = 0; gsi < 70; gsi++) GAME.stars.push([Math.random() * 640, Math.random() * 380, Math.random() * 1.6 + 0.4]);
 function gReset(){
-  GAME.x = 90 + Math.random() * 460; GAME.y = 34;
+  GAME.x = 90 + Math.random() * 460; GAME.y = 52; GAME.boom = null;
   GAME.vx = Math.random() * 24 - 12; GAME.vy = 0; GAME.ang = Math.random() * 16 - 8;
   GAME.pad = 60 + Math.random() * 470;
   GAME.over = false; GAME.on = true; GAME.last = 0;
@@ -1540,7 +1540,24 @@ function gDraw(){
   g.fillStyle = "#a5501e"; g.fillRect(0, 424, 640, 3);
   g.fillStyle = "#22c55e"; g.fillRect(GAME.pad, 418, 96, 6);
   g.fillStyle = "#bbf7d0"; g.fillRect(GAME.pad, 418, 96, 2);
-  g.save(); g.translate(GAME.x, GAME.y); g.rotate(GAME.ang * Math.PI / 180);
+  if(GAME.boom && GAME.boom.age < 0.5){
+    var shk = (0.5 - GAME.boom.age) * 14;
+    g.translate((Math.random() - 0.5) * shk, (Math.random() - 0.5) * shk);
+  }
+  if(GAME.boom){
+    if(GAME.boom.age < 0.16){
+      g.fillStyle = "rgba(255,214,120," + (0.95 - GAME.boom.age * 4) + ")";
+      g.beginPath(); g.arc(GAME.x, GAME.y + 10, 26 + GAME.boom.age * 260, 0, 7); g.fill();
+      g.fillStyle = "rgba(255,120,30," + (0.8 - GAME.boom.age * 3) + ")";
+      g.beginPath(); g.arc(GAME.x, GAME.y + 10, 16 + GAME.boom.age * 170, 0, 7); g.fill();
+    }
+    GAME.boom.parts.forEach(function(p){
+      var al = Math.max(0, 1 - p.age / p.life);
+      g.fillStyle = "hsla(" + p.hue + ", 95%, 55%, " + al + ")";
+      g.beginPath(); g.arc(p.x, p.y, p.r * al + 0.6, 0, 7); g.fill();
+    });
+  } else {
+  g.save(); g.translate(GAME.x, GAME.y); g.rotate(GAME.ang * Math.PI / 180); g.scale(1.8, 1.8);
   if(GAME.keys.t && GAME.on && !GAME.over){
     g.fillStyle = "#ffb020"; g.beginPath(); g.moveTo(-6, 16); g.lineTo(0, 30 + Math.random() * 10); g.lineTo(6, 16); g.fill();
   }
@@ -1549,36 +1566,53 @@ function gDraw(){
   g.fillStyle = "#59b7ff"; g.beginPath(); g.arc(0, -4, 3.4, 0, 7); g.fill();
   g.strokeStyle = "#e8e4da"; g.lineWidth = 2; g.beginPath(); g.moveTo(-8, 16); g.lineTo(-13, 24); g.moveTo(8, 16); g.lineTo(13, 24); g.stroke();
   g.restore();
+  }
   g.fillStyle = "rgba(255,255,255,.85)"; g.font = "13px system-ui"; g.textAlign = "left";
-  g.fillText("↓ " + Math.abs(Math.round(GAME.vy)) + "  ↔ " + Math.round(GAME.vx) + "  ∠ " + Math.round(GAME.ang) + "°", 10, 20);
+  g.fillText("↓ " + Math.abs(Math.round(GAME.vy)) + "  ↔ " + Math.round(GAME.vx) + "  ∠ " + Math.round(GAME.ang) + "°  🌬 " + Math.round(GAME.wind), 10, 20);
 }
 function gStep(ts){
   if(!GAME.on) return;
   var dt = Math.min(0.033, ((ts - (GAME.last || ts)) / 1000) || 0.016);
   GAME.last = ts;
   if(!GAME.over){
-    if(GAME.keys.l) GAME.ang -= 110 * dt;
-    if(GAME.keys.r) GAME.ang += 110 * dt;
+    if(GAME.keys.l) GAME.ang -= 175 * dt;
+    if(GAME.keys.r) GAME.ang += 175 * dt;
     var rad = GAME.ang * Math.PI / 180;
-    if(GAME.keys.t){ GAME.vx += Math.sin(rad) * 150 * dt; GAME.vy -= Math.cos(rad) * 150 * dt; }
-    GAME.vy += 62 * dt;
+    if(GAME.keys.t){ GAME.vx += Math.sin(rad) * 125 * dt; GAME.vy -= Math.cos(rad) * 125 * dt; }
+    GAME.vy += 34 * dt;
+    GAME.wind = Math.sin(ts * 0.00045) * 17 + Math.sin(ts * 0.0017) * 7;
+    GAME.vx += GAME.wind * dt;
+    GAME.vx *= (1 - 0.05 * dt);
     GAME.x += GAME.vx * dt; GAME.y += GAME.vy * dt;
-    if(GAME.x < 14){ GAME.x = 14; GAME.vx = Math.abs(GAME.vx) * 0.4; }
-    if(GAME.x > 626){ GAME.x = 626; GAME.vx = -Math.abs(GAME.vx) * 0.4; }
-    if(GAME.y < 20){ GAME.y = 20; GAME.vy = Math.abs(GAME.vy) * 0.3; }
-    if(GAME.y + 24 >= 424) gFinish();
+    if(GAME.x < 26){ GAME.x = 26; GAME.vx = Math.abs(GAME.vx) * 0.4; }
+    if(GAME.x > 614){ GAME.x = 614; GAME.vx = -Math.abs(GAME.vx) * 0.4; }
+    if(GAME.y < 34){ GAME.y = 34; GAME.vy = Math.abs(GAME.vy) * 0.3; }
+    if(GAME.y + 43 >= 424) gFinish();
+  } else if(GAME.boom){
+    GAME.boom.age += dt;
+    GAME.boom.parts.forEach(function(p){ p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 130 * dt; });
+    if(GAME.boom.age > 1.5) GAME.on = false;
   }
   gDraw();
   if(GAME.on) requestAnimationFrame(gStep);
 }
 function gFinish(){
-  GAME.over = true; GAME.on = false;
+  GAME.over = true;
   var t = T(), msgEl = $("gameMsg");
   var onPad = GAME.x >= GAME.pad - 6 && GAME.x <= GAME.pad + 102;
   var avy = Math.abs(GAME.vy), avx = Math.abs(GAME.vx), aa = Math.abs(GAME.ang);
-  var perfect = onPad && avy <= 16 && avx <= 10 && aa <= 7;
-  var landed = onPad && avy <= 30 && avx <= 18 && aa <= 12;
-  if(!landed && !perfect){ msgEl.textContent = t.gCrash; return; }
+  var perfect = onPad && avy <= 10 && avx <= 6 && aa <= 5;
+  var landed = onPad && avy <= 18 && avx <= 10 && aa <= 8;
+  if(!landed && !perfect){
+    GAME.boom = { age: 0, parts: [] };
+    for(var bi = 0; bi < 48; bi++){
+      var ba = Math.random() * Math.PI * 2, bs = 30 + Math.random() * 200;
+      GAME.boom.parts.push({ x: GAME.x, y: GAME.y + 10, vx: Math.cos(ba) * bs, vy: Math.sin(ba) * bs - 40, r: 2 + Math.random() * 6, age: 0, life: 0.7 + Math.random() * 0.8, hue: [18, 32, 48, 8][bi % 4] });
+    }
+    msgEl.textContent = t.gCrash;
+    return;
+  }
+  GAME.on = false;
   var reward = perfect ? 50 : 20;
   var c = currentCitizen || myCitizen();
   if(!c){ msgEl.textContent = (perfect ? t.gPerfect : t.gLanded) + " " + t.gNeedJoin; return; }
