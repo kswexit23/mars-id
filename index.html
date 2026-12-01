@@ -75,6 +75,7 @@
   .btnrow{display:flex; gap:10px;} .btnrow .btn{margin-top:16px;}
   .note{font-size:11.5px; color:var(--muted); line-height:1.5; margin-top:12px;}
   .err{color:#ff8f8f; font-size:13px; margin-top:10px; min-height:16px; line-height:1.45;}
+  .ok{color:#8fd98f; font-size:13px; margin-top:10px; min-height:16px; line-height:1.45;}
   .check{display:flex; gap:10px; align-items:flex-start; margin-top:13px; font-size:13.5px; line-height:1.5; color:var(--text);}
   .check input{width:20px; height:20px; margin-top:1px; accent-color:var(--mars2); flex:none;}
   .review{font-size:14px; line-height:1.5;}
@@ -147,63 +148,37 @@
     <section class="panel" id="register">
     <h2 id="tFormTitle"></h2>
     <p class="desc" id="tFormDesc"></p>
-    <div class="steps">
-      <div class="st" id="st1"></div>
-      <div class="st" id="st2"></div>
-      <div class="st" id="st3"></div>
-      <div class="st" id="st4"></div>
-    </div>
-
-    <div id="step1">
-      <label id="tName"></label>
-      <input id="fName" type="text" autocomplete="name">
-      <div class="row">
-        <div><label id="tDob"></label><input id="fDob" type="date"></div>
-        <div><label id="tNation"></label><input id="fNation" type="text"></div>
-      </div>
-      <label id="tPassportNo"></label>
-      <input id="fPassport" type="text" autocomplete="off">
-      <div class="row">
-        <div><label id="tPassportCountry"></label><input id="fPassCountry" type="text"></div>
-        <div><label id="tPassportExpiry"></label><input id="fPassExpiry" type="date"></div>
-      </div>
-      <div class="err" id="err1"></div>
-      <button class="btn" id="next1"></button>
-    </div>
-
-    <div id="step2" class="hidden">
-      <label id="tEmail"></label>
-      <input id="fEmail" type="email" autocomplete="email">
-      <label id="tRoot"></label>
-      <input id="fRoot" type="text">
-      <div class="err" id="err2"></div>
-      <div class="btnrow">
-        <button class="btn secondary" id="back2"></button>
-        <button class="btn" id="next2"></button>
-      </div>
-    </div>
-
-    <div id="step3" class="hidden">
-      <label class="check"><input type="checkbox" id="v1"><span id="tV1"></span></label>
-      <label class="check"><input type="checkbox" id="v2"><span id="tV2"></span></label>
-      <label class="check"><input type="checkbox" id="v3"><span id="tV3"></span></label>
-      <div class="err" id="err3"></div>
-      <div class="btnrow">
-        <button class="btn secondary" id="back3"></button>
-        <button class="btn" id="next3"></button>
-      </div>
-    </div>
-
-    <div id="step4" class="hidden">
-      <div class="review" id="reviewBox"></div>
-      <div class="err" id="err4"></div>
-      <div class="btnrow">
-        <button class="btn secondary" id="back4"></button>
-        <button class="btn" id="issueBtn"></button>
-      </div>
-    </div>
-
+    <label id="tName"></label>
+    <input id="fName" type="text" autocomplete="name">
+    <label id="tEmail"></label>
+    <input id="fEmail" type="email" autocomplete="email">
+    <label id="tNation"></label>
+    <input id="fNation" type="text">
+    <div class="err" id="joinErr"></div>
+    <div class="ok" id="joinOk"></div>
+    <button class="btn" id="joinBtn"></button>
     <p class="note" id="tProtoNote"></p>
+  </section>
+
+  <section class="panel" id="verify">
+    <h2 id="tVerTitle"></h2>
+    <p class="desc" id="tVerDesc"></p>
+    <label id="tVEmail"></label>
+    <input id="vEmail" type="email" autocomplete="email">
+    <div class="row">
+      <div><label id="tVDob"></label><input id="vDob" type="date"></div>
+      <div><label id="tVRoot"></label><input id="vRoot" type="text"></div>
+    </div>
+    <label id="tVPassportNo"></label>
+    <input id="vPassport" type="text" autocomplete="off">
+    <div class="row">
+      <div><label id="tVPassCountry"></label><input id="vPassCountry" type="text"></div>
+      <div><label id="tVPassExpiry"></label><input id="vPassExpiry" type="date"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="vAgree"><span id="tVAgree"></span></label>
+    <div class="err" id="verErr"></div>
+    <div class="ok" id="verOk"></div>
+    <button class="btn" id="verifyBtn"></button>
   </section>
 
   <section class="block" id="news">
@@ -321,9 +296,10 @@
 var I18N = {
 en:{tagline:"No one knows when humanity will go to Mars.<br>So we register now — the first citizen registry of Mars.",
 count:function(n){return "Registered citizens: " + n;},
-formTitle:"Mars Citizen Registration", formDesc:"One ID per person, verified against your Earth identity (passport). Numbers are issued in registration order, and family links become the root of the human family tree.",
+formTitle:"Mars Citizen Registration", nationOpt:" (optional)", joinBtn:"🪪 Become a Mars citizen", joinOk:"🎉 You are a Mars citizen now! Your ID card is below. Add your passport anytime to unlock voting.", verTitle:"🔐 Add Your Passport — Unlock Voting", verDesc:"Citizenship starts with just a name and email. Voting rights and citizen benefits unlock when you add your passport — one ID per person, checked against your passport.", verAgree:"This is my own passport, and the information I entered is true and correct.", verBtn:"Register passport", verOk:"✅ Passport registered. You are now a verified citizen — voting is open.", errNoCitizen:"No citizen found with this email. Please join first (name + email above).", errAlreadyVerified:"This citizen already has a passport registered.", errRootSelf:"You cannot link your own ID as your family root.", errVerifyOne:"Please confirm the declaration.", statusV:"STATUS · VERIFIED CITIZEN ✓", statusU:"STATUS · CITIZEN (passport not added)",
+formDesc:"Join in seconds — just your name and email. Your citizen number is issued in registration order. Add your passport later to unlock voting rights and citizen benefits.",
 st1:"1 · Identity", st2:"2 · Account", st3:"3 · Verify", st4:"4 · Issue",
-name:"Full name (as in passport)", namePh:"e.g. DANNY KANG", dob:"Date of birth", nation:"Nationality (Earth)", nationPh:"e.g. South Korea",
+name:"Full name", namePh:"e.g. DANNY KANG", dob:"Date of birth", nation:"Nationality (Earth)", nationPh:"e.g. South Korea",
 passportNo:"Passport number", passportPh:"e.g. M12345678", passCountry:"Passport issuing country", passCountryPh:"e.g. KOR", passExpiry:"Passport expiry date",
 email:"Email", emailPh:"you@example.com", root:"Family root link (optional) — parent's or spouse's MARS ID", rootPh:"e.g. MARS-00000001 (leave empty if none)",
 v1:"I am applying in person, and the passport above is my own.",
@@ -343,9 +319,10 @@ footer:"MARS ID Registry — the identity system for humanity's Mars era.<br>Not
 rName:"Name", rDob:"Date of birth", rNation:"Nationality", rPassport:"Passport", rPassCountry:"Issuing country", rEmail:"Email", rRoot:"Family root", rNone:"—"},
 ko:{tagline:"화성에 언제 가게 될지는 아무도 모릅니다.<br>그래서 미리 등록합니다 — 인류 최초의 화성 시민 명부.",
 count:function(n){return "등록된 시민 " + n + "명";},
-formTitle:"화성 시민 등록", formDesc:"지구의 신원(여권)을 기준으로 1인 1개만 발급됩니다. 등록 순서대로 번호가 부여되며, 가족 연결은 인류 가계도(뿌리)의 시작이 됩니다.",
+formTitle:"화성 시민 등록", nationOpt:" (선택)", joinBtn:"🪪 화성 시민 되기", joinOk:"🎉 화성 시민이 됐습니다! 아래에 ID 카드가 발급됐어요. 여권은 나중에 등록하면 투표권이 열립니다.", verTitle:"🔐 여권 등록 — 투표권 열기", verDesc:"시민 가입은 이름과 이메일만으로 끝납니다. 투표권과 시민 혜택은 여권을 등록하면 열립니다 — 여권 기준으로 1인 1 ID를 확인합니다.", verAgree:"본인의 여권이며, 입력한 정보가 사실과 같음을 선언합니다.", verBtn:"여권 등록하기", verOk:"✅ 여권이 등록됐습니다. 인증 시민이 되어 투표할 수 있습니다.", errNoCitizen:"이 이메일로 가입한 시민이 없습니다. 먼저 위에서 이름+이메일로 가입해주세요.", errAlreadyVerified:"이미 여권이 등록된 시민입니다.", errRootSelf:"자기 ID는 가족 뿌리로 연결할 수 없습니다.", errVerifyOne:"선언을 확인해주세요.", statusV:"STATUS · 인증 시민 ✓", statusU:"STATUS · 시민 (여권 미등록)",
+formDesc:"이름과 이메일만 입력하면 바로 시민이 됩니다. 번호는 등록 순서대로 발급됩니다. 여권은 나중에 등록하면 투표권과 시민 혜택이 열립니다.",
 st1:"1 · 신원", st2:"2 · 계정", st3:"3 · 본인 확인", st4:"4 · 발급",
-name:"영문 이름 (여권 표기)", namePh:"예: DANNY KANG", dob:"생년월일", nation:"국적 (지구)", nationPh:"예: South Korea",
+name:"영문 이름", namePh:"예: DANNY KANG", dob:"생년월일", nation:"국적 (지구)", nationPh:"예: South Korea",
 passportNo:"여권 번호", passportPh:"예: M12345678", passCountry:"여권 발급 국가", passCountryPh:"예: KOR", passExpiry:"여권 만료일",
 email:"이메일", emailPh:"you@example.com", root:"가족 뿌리 연결 (선택) — 부모·배우자의 MARS ID", rootPh:"예: MARS-00000001 (없으면 비워두세요)",
 v1:"본인이 직접 신청하며, 위 여권은 본인의 여권입니다.",
@@ -365,7 +342,8 @@ footer:"MARS ID Registry — 인류의 화성 시대 신원 체계.<br>지구의
 rName:"이름", rDob:"생년월일", rNation:"국적", rPassport:"여권", rPassCountry:"발급국", rEmail:"이메일", rRoot:"가족 뿌리", rNone:"—"},
 ja:{tagline:"人類がいつ火星へ行くのか、誰にもわかりません。<br>だから今登録します — 人類初の火星市民名簿。",
 count:function(n){return "登録市民: " + n + "人";},
-formTitle:"火星市民登録", formDesc:"地球の身分（パスポート）に基づき、1人1IDのみ発行されます。番号は登録順に付与され、家族リンクは人類の家系図（ルーツ）の始まりになります。",
+formTitle:"火星市民登録", nationOpt:"（任意）", joinBtn:"🪪 火星市民になる", joinOk:"🎉 火星市民になりました！IDカードは下に発行されました。パスポートは後で登録すると投票権が開きます。", verTitle:"🔐 パスポート登録 — 投票権を開く", verDesc:"市民登録は名前とメールだけで完了します。投票権と市民特典はパスポート登録で開きます — パスポートで1人1 IDを確認します。", verAgree:"本人のパスポートであり、入力した情報が正しいことを宣言します。", verBtn:"パスポートを登録", verOk:"✅ パスポートが登録されました。認証市民として投票できます。", errNoCitizen:"このメールで登録した市民が見つかりません。先に上で名前＋メールで登録してください。", errAlreadyVerified:"すでにパスポートが登録されています。", errRootSelf:"自分のIDは家族ルートに連結できません。", errVerifyOne:"宣言を確認してください。", statusV:"STATUS · 認証市民 ✓", statusU:"STATUS · 市民（パスポート未登録）",
+formDesc:"名前とメールだけで数秒で登録できます。番号は登録順に発行されます。パスポートは後で登録すると投票権と特典が開きます。",
 st1:"1 · 身分", st2:"2 · アカウント", st3:"3 · 本人確認", st4:"4 · 発行",
 name:"氏名（パスポート表記）", namePh:"例: DANNY KANG", dob:"生年月日", nation:"国籍（地球）", nationPh:"例: Japan",
 passportNo:"パスポート番号", passportPh:"例: M12345678", passCountry:"パスポート発行国", passCountryPh:"例: JPN", passExpiry:"パスポート有効期限",
@@ -387,7 +365,8 @@ footer:"MARS ID Registry — 人類の火星時代の身分システム。<br>�
 rName:"氏名", rDob:"生年月日", rNation:"国籍", rPassport:"パスポート", rPassCountry:"発行国", rEmail:"メール", rRoot:"家族ルーツ", rNone:"—"},
 zh:{tagline:"没有人知道人类何时前往火星。<br>所以我们现在就注册 — 人类第一份火星公民名册。",
 count:function(n){return "已注册公民: " + n + "人";},
-formTitle:"火星公民注册", formDesc:"以地球身份（护照）为准，每人仅可领取一个ID。编号按注册顺序发放，家庭关联将成为人类家谱（根）的起点。",
+formTitle:"火星公民注册", nationOpt:"（可选）", joinBtn:"🪪 成为火星公民", joinOk:"🎉 您已成为火星公民！ID卡已在下方发放。之后登记护照即可开启投票权。", verTitle:"🔐 登记护照 — 开启投票权", verDesc:"公民注册只需姓名和邮箱。登记护照后开启投票权和公民福利 — 以护照核对一人一号。", verAgree:"这是我本人的护照，所填信息真实无误。", verBtn:"登记护照", verOk:"✅ 护照已登记。您已是认证公民，可以投票。", errNoCitizen:"未找到用此邮箱注册的公民。请先在上方用姓名＋邮箱注册。", errAlreadyVerified:"该公民已登记护照。", errRootSelf:"不能把自己的ID作为家族根链接。", errVerifyOne:"请确认声明。", statusV:"STATUS · 认证公民 ✓", statusU:"STATUS · 公民（未登记护照）",
+formDesc:"只需姓名和邮箱，几秒即可注册。编号按注册顺序发放。之后登记护照即可开启投票权和公民福利。",
 st1:"1 · 身份", st2:"2 · 账户", st3:"3 · 本人确认", st4:"4 · 发放",
 name:"姓名（护照拼写）", namePh:"例: DANNY KANG", dob:"出生日期", nation:"国籍（地球）", nationPh:"例: China",
 passportNo:"护照号码", passportPh:"例: E12345678", passCountry:"护照签发国", passCountryPh:"例: CHN", passExpiry:"护照到期日",
@@ -409,7 +388,8 @@ footer:"MARS ID Registry — 人类火星时代的身份体系。<br>不由任�
 rName:"姓名", rDob:"出生日期", rNation:"国籍", rPassport:"护照", rPassCountry:"签发国", rEmail:"邮箱", rRoot:"家庭根", rNone:"—"},
 es:{tagline:"Nadie sabe cuándo irá la humanidad a Marte.<br>Por eso nos registramos ahora — el primer registro de ciudadanos de Marte.",
 count:function(n){return "Ciudadanos registrados: " + n;},
-formTitle:"Registro de Ciudadano de Marte", formDesc:"Un solo ID por persona, verificado con su identidad terrestre (pasaporte). Los números se asignan en orden de registro y los vínculos familiares forman la raíz del árbol genealógico humano.",
+formTitle:"Registro de Ciudadano de Marte", nationOpt:" (opcional)", joinBtn:"🪪 Ser ciudadano de Marte", joinOk:"🎉 ¡Ya eres ciudadano de Marte! Tu tarjeta está abajo. Añade tu pasaporte cuando quieras para desbloquear el voto.", verTitle:"🔐 Añade tu pasaporte — desbloquea el voto", verDesc:"La ciudadanía empieza solo con nombre y correo. El voto y los beneficios se desbloquean al añadir tu pasaporte: un ID por persona, verificado con el pasaporte.", verAgree:"Este es mi propio pasaporte y la información es verdadera y correcta.", verBtn:"Registrar pasaporte", verOk:"✅ Pasaporte registrado. Ya eres ciudadano verificado: puedes votar.", errNoCitizen:"No se encontró ningún ciudadano con este correo. Regístrate primero arriba (nombre + correo).", errAlreadyVerified:"Este ciudadano ya tiene un pasaporte registrado.", errRootSelf:"No puedes enlazar tu propio ID como raíz familiar.", errVerifyOne:"Confirma la declaración.", statusV:"STATUS · CIUDADANO VERIFICADO ✓", statusU:"STATUS · CIUDADANO (sin pasaporte)",
+formDesc:"Regístrate en segundos — solo tu nombre y correo. Tu número se emite en orden de registro. Añade tu pasaporte después para desbloquear el voto y los beneficios.",
 st1:"1 · Identidad", st2:"2 · Cuenta", st3:"3 · Verificación", st4:"4 · Emisión",
 name:"Nombre completo (como en el pasaporte)", namePh:"ej. DANNY KANG", dob:"Fecha de nacimiento", nation:"Nacionalidad (Tierra)", nationPh:"ej. España",
 passportNo:"Número de pasaporte", passportPh:"ej. A12345678", passCountry:"País emisor del pasaporte", passCountryPh:"ej. ESP", passExpiry:"Vencimiento del pasaporte",
@@ -431,7 +411,8 @@ footer:"MARS ID Registry — el sistema de identidad para la era marciana de la 
 rName:"Nombre", rDob:"Nacimiento", rNation:"Nacionalidad", rPassport:"Pasaporte", rPassCountry:"País emisor", rEmail:"Correo", rRoot:"Raíz familiar", rNone:"—"},
 pt:{tagline:"Ninguém sabe quando a humanidade irá a Marte.<br>Por isso nos registramos agora — o primeiro registro de cidadãos de Marte.",
 count:function(n){return "Cidadãos registrados: " + n;},
-formTitle:"Registro de Cidadão de Marte", formDesc:"Um único ID por pessoa, verificado pela sua identidade na Terra (passaporte). Os números são emitidos por ordem de registro e os vínculos familiares formam a raiz da árvore genealógica humana.",
+formTitle:"Registro de Cidadão de Marte", nationOpt:" (opcional)", joinBtn:"🪪 Tornar-se cidadão de Marte", joinOk:"🎉 Agora você é cidadão de Marte! Seu cartão está abaixo. Adicione seu passaporte quando quiser para liberar o voto.", verTitle:"🔐 Adicione seu passaporte — libere o voto", verDesc:"A cidadania começa só com nome e e-mail. O voto e os benefícios são liberados ao adicionar o passaporte — um ID por pessoa, conferido pelo passaporte.", verAgree:"Este é o meu próprio passaporte e as informações são verdadeiras e corretas.", verBtn:"Registrar passaporte", verOk:"✅ Passaporte registrado. Você é um cidadão verificado — pode votar.", errNoCitizen:"Nenhum cidadão encontrado com este e-mail. Registre-se primeiro acima (nome + e-mail).", errAlreadyVerified:"Este cidadão já tem um passaporte registrado.", errRootSelf:"Você não pode ligar seu próprio ID como raiz familiar.", errVerifyOne:"Confirme a declaração.", statusV:"STATUS · CIDADÃO VERIFICADO ✓", statusU:"STATUS · CIDADÃO (sem passaporte)",
+formDesc:"Registre-se em segundos — só nome e e-mail. Seu número é emitido por ordem de registro. Adicione o passaporte depois para liberar voto e benefícios.",
 st1:"1 · Identidade", st2:"2 · Conta", st3:"3 · Verificação", st4:"4 · Emissão",
 name:"Nome completo (como no passaporte)", namePh:"ex. DANNY KANG", dob:"Data de nascimento", nation:"Nacionalidade (Terra)", nationPh:"ex. Brasil",
 passportNo:"Número do passaporte", passportPh:"ex. AB123456", passCountry:"País emissor do passaporte", passCountryPh:"ex. BRA", passExpiry:"Validade do passaporte",
@@ -453,7 +434,8 @@ footer:"MARS ID Registry — o sistema de identidade para a era marciana da huma
 rName:"Nome", rDob:"Nascimento", rNation:"Nacionalidade", rPassport:"Passaporte", rPassCountry:"País emissor", rEmail:"E-mail", rRoot:"Raiz familiar", rNone:"—"},
 de:{tagline:"Niemand weiß, wann die Menschheit zum Mars aufbricht.<br>Darum registrieren wir uns jetzt — das erste Bürgerregister des Mars.",
 count:function(n){return "Registrierte Bürger: " + n;},
-formTitle:"Mars-Bürgerregistrierung", formDesc:"Nur eine ID pro Person, geprüft anhand Ihrer irdischen Identität (Reisepass). Nummern werden in Registrierungsreihenfolge vergeben, und Familienverbindungen bilden die Wurzel des menschlichen Stammbaums.",
+formTitle:"Mars-Bürgerregistrierung", nationOpt:" (optional)", joinBtn:"🪪 Mars-Bürger werden", joinOk:"🎉 Du bist jetzt Mars-Bürger! Deine ID-Karte ist unten. Füge deinen Pass jederzeit hinzu, um das Wahlrecht freizuschalten.", verTitle:"🔐 Pass hinzufügen — Wahlrecht freischalten", verDesc:"Die Bürgerschaft startet nur mit Name und E-Mail. Wahlrecht und Vorteile werden mit dem Pass freigeschaltet — eine ID pro Person, geprüft am Pass.", verAgree:"Dies ist mein eigener Pass, und alle Angaben sind wahr und korrekt.", verBtn:"Pass registrieren", verOk:"✅ Pass registriert. Du bist jetzt verifizierter Bürger — Wählen ist offen.", errNoCitizen:"Kein Bürger mit dieser E-Mail gefunden. Bitte zuerst oben registrieren (Name + E-Mail).", errAlreadyVerified:"Dieser Bürger hat bereits einen Pass registriert.", errRootSelf:"Die eigene ID kann nicht als Familienwurzel verknüpft werden.", errVerifyOne:"Bitte die Erklärung bestätigen.", statusV:"STATUS · VERIFIZIERTER BÜRGER ✓", statusU:"STATUS · BÜRGER (Pass fehlt)",
+formDesc:"In Sekunden registriert — nur Name und E-Mail. Deine Nummer wird in Registrierungsreihenfolge vergeben. Füge deinen Pass später hinzu für Wahlrecht und Vorteile.",
 st1:"1 · Identität", st2:"2 · Konto", st3:"3 · Prüfung", st4:"4 · Ausgabe",
 name:"Vollständiger Name (wie im Reisepass)", namePh:"z. B. DANNY KANG", dob:"Geburtsdatum", nation:"Staatsangehörigkeit (Erde)", nationPh:"z. B. Deutschland",
 passportNo:"Reisepassnummer", passportPh:"z. B. C12345678", passCountry:"Ausstellungsland des Passes", passCountryPh:"z. B. DEU", passExpiry:"Gültigkeit des Reisepasses",
@@ -475,7 +457,8 @@ footer:"MARS ID Registry — das Identitätssystem für das Mars-Zeitalter der M
 rName:"Name", rDob:"Geburtsdatum", rNation:"Nationalität", rPassport:"Reisepass", rPassCountry:"Ausstellungsland", rEmail:"E-Mail", rRoot:"Familienwurzel", rNone:"—"},
 fr:{tagline:"Personne ne sait quand l'humanité partira pour Mars.<br>Alors nous nous enregistrons dès maintenant — le premier registre de citoyens de Mars.",
 count:function(n){return "Citoyens enregistrés : " + n;},
-formTitle:"Enregistrement de citoyen de Mars", formDesc:"Un seul ID par personne, vérifié par votre identité terrestre (passeport). Les numéros sont attribués dans l'ordre d'enregistrement, et les liens familiaux forment la racine de l'arbre généalogique humain.",
+formTitle:"Enregistrement de citoyen de Mars", nationOpt:" (facultatif)", joinBtn:"🪪 Devenir citoyen de Mars", joinOk:"🎉 Vous êtes maintenant citoyen de Mars ! Votre carte est ci-dessous. Ajoutez votre passeport quand vous voulez pour débloquer le vote.", verTitle:"🔐 Ajoutez votre passeport — débloquez le vote", verDesc:"La citoyenneté commence avec juste un nom et un e-mail. Le vote et les avantages se débloquent avec le passeport — un ID par personne, vérifié par le passeport.", verAgree:"Ceci est mon propre passeport, et les informations saisies sont vraies et correctes.", verBtn:"Enregistrer le passeport", verOk:"✅ Passeport enregistré. Vous êtes citoyen vérifié — le vote est ouvert.", errNoCitizen:"Aucun citoyen trouvé avec cet e-mail. Inscrivez-vous d’abord ci-dessus (nom + e-mail).", errAlreadyVerified:"Ce citoyen a déjà un passeport enregistré.", errRootSelf:"Vous ne pouvez pas lier votre propre ID comme racine familiale.", errVerifyOne:"Veuillez confirmer la déclaration.", statusV:"STATUS · CITOYEN VÉRIFIÉ ✓", statusU:"STATUS · CITOYEN (sans passeport)",
+formDesc:"Inscrivez-vous en quelques secondes — juste votre nom et e-mail. Votre numéro est émis dans l’ordre d’inscription. Ajoutez votre passeport plus tard pour débloquer le vote et les avantages.",
 st1:"1 · Identité", st2:"2 · Compte", st3:"3 · Vérification", st4:"4 · Délivrance",
 name:"Nom complet (comme sur le passeport)", namePh:"ex. DANNY KANG", dob:"Date de naissance", nation:"Nationalité (Terre)", nationPh:"ex. France",
 passportNo:"Numéro de passeport", passportPh:"ex. 12AB34567", passCountry:"Pays de délivrance du passeport", passCountryPh:"ex. FRA", passExpiry:"Expiration du passeport",
@@ -650,7 +633,7 @@ runTitle:"✋ 출마하기", candName:"후보 이름", candOffice:"출마 직책
 candPledge:"한 줄 공약", candPledgePh:"예: 화성 도시의 첫 규칙을 만들겠습니다",
 runBtn:"후보 등록하기", voteBtn:"투표", votedBtn:"✔ 내 표", votesUnit:"표", sample:"예시 후보", noCand:"아직 이 직책에 후보가 없습니다. 첫 후보가 되어보세요.",
 errCandName:"후보 이름을 입력해주세요.", errCandCountry:"나라를 입력해주세요.",
-votedMsg:"투표가 반영됐습니다.", runMsg:"후보로 등록됐습니다.",
+votedMsg:"투표가 반영됐습니다.", gateMsg:"🔒 투표는 여권을 등록한 시민만 할 수 있어요. 위에 여권을 등록해주세요 — 1분이면 됩니다.", runMsg:"후보로 등록됐습니다.",
 note:"※ 시범 선거: 후보와 투표는 이 기기에만 저장됩니다. 정식 버전에서는 등록 시민 전원이 서버에서 1인 1표로 투표합니다."},
 en:{title:"🗳 Mars Election (demo)", desc:"Representatives of the Republic of Mars, elected by its citizens. While membership is small, terms stay short and elections come often — so new citizens keep getting their chance, and people keep joining. As membership grows, the President is elected by all, the Senate by continental districts, and the House by country.",
 termRule:function(n, d){ return "Registered citizens: " + n + " → current term: " + d + " days"; },
@@ -669,7 +652,7 @@ runTitle:"✋ Run for office", candName:"Candidate name", candOffice:"Office", c
 candPledge:"One-line pledge", candPledgePh:"e.g. I will write the first rules of the Mars city",
 runBtn:"Register as candidate", voteBtn:"Vote", votedBtn:"✔ My vote", votesUnit:"votes", sample:"Sample candidate", noCand:"No candidates for this office yet. Be the first.",
 errCandName:"Please enter the candidate name.", errCandCountry:"Please enter the country.",
-votedMsg:"Your vote has been counted.", runMsg:"Registered as a candidate.",
+votedMsg:"Your vote has been counted.", gateMsg:"🔒 Voting is open to passport-verified citizens. Add your passport above — it takes a minute.", runMsg:"Registered as a candidate.",
 note:"※ Demo election: candidates and votes are stored only on this device. In the production version, all registered citizens vote on the server, one person one vote."}
 };
 </script>
@@ -754,7 +737,6 @@ function maskPassport(p){
   return p.slice(0, 2) + "*".repeat(Math.max(1, p.length - 3)) + p.slice(-1);
 }
 
-var draft = {};
 var currentCitizen = null;
 
 function applyLang(){
@@ -769,24 +751,24 @@ function applyLang(){
   $("tLifeTitle").textContent = s.lifeTitle; $("tLifeLede").textContent = s.lifeLede;
   $("tGovTitle").textContent = s.govTitle; $("tGovLede").textContent = s.govLede;
   $("tFormTitle").textContent = t.formTitle; $("tFormDesc").textContent = t.formDesc;
-  $("st1").textContent = t.st1; $("st2").textContent = t.st2; $("st3").textContent = t.st3; $("st4").textContent = t.st4;
   $("tName").textContent = t.name; $("fName").placeholder = t.namePh;
-  $("tDob").textContent = t.dob;
-  $("tNation").textContent = t.nation; $("fNation").placeholder = t.nationPh;
-  $("tPassportNo").textContent = t.passportNo; $("fPassport").placeholder = t.passportPh;
-  $("tPassportCountry").textContent = t.passCountry; $("fPassCountry").placeholder = t.passCountryPh;
-  $("tPassportExpiry").textContent = t.passExpiry;
   $("tEmail").textContent = t.email; $("fEmail").placeholder = t.emailPh;
-  $("tRoot").textContent = t.root; $("fRoot").placeholder = t.rootPh;
-  $("tV1").textContent = t.v1; $("tV2").textContent = t.v2; $("tV3").textContent = t.v3;
-  $("next1").textContent = t.next; $("next2").textContent = t.next; $("next3").textContent = t.next;
-  $("back2").textContent = t.back; $("back3").textContent = t.back; $("back4").textContent = t.back;
-  $("issueBtn").textContent = t.issue;
+  $("tNation").textContent = t.nation + (t.nationOpt || ""); $("fNation").placeholder = t.nationPh;
+  $("joinBtn").textContent = t.joinBtn;
+  $("tVerTitle").textContent = t.verTitle; $("tVerDesc").textContent = t.verDesc;
+  $("tVEmail").textContent = t.email; $("vEmail").placeholder = t.emailPh;
+  $("tVDob").textContent = t.dob;
+  $("tVRoot").textContent = t.root; $("vRoot").placeholder = t.rootPh;
+  $("tVPassportNo").textContent = t.passportNo; $("vPassport").placeholder = t.passportPh;
+  $("tVPassCountry").textContent = t.passCountry; $("vPassCountry").placeholder = t.passCountryPh;
+  $("tVPassExpiry").textContent = t.passExpiry;
+  $("tVAgree").textContent = t.verAgree;
+  $("verifyBtn").textContent = t.verBtn;
   $("tProtoNote").textContent = t.protoNote;
   $("tRootsTitle").textContent = t.rootsTitle;
   $("tRegistryTitle").textContent = t.registryTitle;
   $("tFooter").innerHTML = t.footer;
-  $("cStatus").textContent = t.status;
+  $("cStatus").textContent = currentCitizen ? statusText(currentCitizen) : t.status;
   $("saveCardBtn").textContent = t.saveCard; $("againBtn").textContent = t.again;
   renderContent();
   renderElection();
@@ -849,98 +831,79 @@ function renderRegistry(){
   }
   list.slice().reverse().forEach(function(c){
     var d = document.createElement("div"); d.className = "reg-item";
-    d.innerHTML = '<span><span class="no">' + escapeHtml(c.id) + '</span> · ' + escapeHtml(c.name) + '</span>' +
+    d.innerHTML = '<span><span class="no">' + escapeHtml(c.id) + '</span> · ' + escapeHtml(c.name) + (isVerified(c) ? ' \u2713' : '') + '</span>' +
       '<span class="meta">' + escapeHtml(c.nation) + '<br>' + escapeHtml(c.date) + '</span>';
     box.appendChild(d);
   });
 }
 
-function goStep(n){
-  [1,2,3,4].forEach(function(i){
-    $("step" + i).classList.toggle("hidden", i !== n);
-    var st = $("st" + i);
-    st.classList.toggle("on", i === n);
-    st.classList.toggle("done", i < n);
-  });
-  if(n === 4) renderReview();
-  $("register").scrollIntoView({behavior:"smooth", block:"start"});
-}
+function isVerified(c){ return !!c.passHash; }
+function statusText(c){ var t = T(); return isVerified(c) ? t.statusV : t.statusU; }
+function myVerified(){ return loadCitizens().some(isVerified); }
 
-function renderReview(){
-  var t = T();
-  var rows = [
-    [t.rName, draft.name], [t.rDob, draft.dob], [t.rNation, draft.nation],
-    [t.rPassport, maskPassport(draft.passport)], [t.rPassCountry, draft.passCountry],
-    [t.rEmail, draft.email], [t.rRoot, draft.root || t.rNone]
-  ];
-  $("reviewBox").innerHTML = rows.map(function(r){
-    return '<div class="rrow"><span class="rk">' + escapeHtml(r[0]) + '</span><span class="rv">' + escapeHtml(r[1]) + '</span></div>';
-  }).join("");
-}
-
-$("next1").addEventListener("click", function(){
-  var t = T(), err = $("err1"); err.textContent = "";
-  draft.name = $("fName").value.trim();
-  draft.dob = $("fDob").value;
-  draft.nation = $("fNation").value.trim();
-  draft.passport = $("fPassport").value.trim().toUpperCase();
-  draft.passCountry = $("fPassCountry").value.trim().toUpperCase();
-  draft.passExpiry = $("fPassExpiry").value;
-  if(!draft.name){ err.textContent = t.errName; return; }
-  if(!draft.dob){ err.textContent = t.errDob; return; }
-  if(!draft.nation){ err.textContent = t.errNation; return; }
-  if(!draft.passport){ err.textContent = t.errPassport; return; }
-  if(!draft.passCountry){ err.textContent = t.errPassCountry; return; }
-  if(!draft.passExpiry){ err.textContent = t.errPassExpiry; return; }
-  var today = new Date(); today.setHours(0,0,0,0);
-  if(new Date(draft.passExpiry + "T00:00:00") < today){ err.textContent = t.errPassportExpired; return; }
-  goStep(2);
-});
-$("back2").addEventListener("click", function(){ goStep(1); });
-$("next2").addEventListener("click", function(){
-  var t = T(), err = $("err2"); err.textContent = "";
-  draft.email = $("fEmail").value.trim().toLowerCase();
-  draft.root = $("fRoot").value.trim().toUpperCase();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email)){ err.textContent = t.errEmail; return; }
+$("joinBtn").addEventListener("click", function(){
+  var t = T(), err = $("joinErr"), ok = $("joinOk");
+  err.textContent = ""; ok.textContent = "";
+  var name = $("fName").value.trim();
+  var email = $("fEmail").value.trim().toLowerCase();
+  var nation = $("fNation").value.trim();
+  if(!name){ err.textContent = t.errName; return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent = t.errEmail; return; }
   var list = loadCitizens();
-  var dupE = list.find(function(c){ return c.email === draft.email; });
+  var dupE = list.find(function(c){ return c.email === email; });
   if(dupE){ err.textContent = t.errDupEmail + dupE.id; return; }
-  if(draft.root){
-    var found = list.some(function(c){ return c.id === draft.root; });
-    if(!found){ err.textContent = t.errRoot + draft.root; return; }
-  }
-  goStep(3);
+  var seq = parseInt(localStorage.getItem(SEQ_KEY) || "0", 10) + 1;
+  localStorage.setItem(SEQ_KEY, String(seq));
+  var now = new Date();
+  var citizen = { id: "MARS-" + pad(seq), name: name, dob: "", nation: nation,
+    passCountry: "", passMask: "", passHash: "", email: email, root: "",
+    date: now.toISOString().slice(0, 10) };
+  list.push(citizen); saveCitizens(list);
+  currentCitizen = citizen;
+  fillCard(citizen);
+  $("resultSection").classList.remove("hidden");
+  renderRegistry(); updateCount();
+  ok.textContent = t.joinOk;
+  $("resultSection").scrollIntoView({behavior:"smooth", block:"start"});
 });
-$("back3").addEventListener("click", function(){ goStep(2); });
-$("next3").addEventListener("click", function(){
-  var t = T(), err = $("err3"); err.textContent = "";
-  if(!($("v1").checked && $("v2").checked && $("v3").checked)){ err.textContent = t.errVerify; return; }
-  goStep(4);
-});
-$("back4").addEventListener("click", function(){ goStep(3); });
 
-$("issueBtn").addEventListener("click", function(){
-  var t = T(), err = $("err4"); err.textContent = "";
-  sha256hex(draft.passCountry + ":" + draft.passport).then(function(hash){
-    var list = loadCitizens();
-    var dupP = list.find(function(c){ return c.passHash === hash; });
+$("verifyBtn").addEventListener("click", function(){
+  var t = T(), err = $("verErr"), ok = $("verOk");
+  err.textContent = ""; ok.textContent = "";
+  var email = $("vEmail").value.trim().toLowerCase();
+  var dob = $("vDob").value;
+  var root = $("vRoot").value.trim().toUpperCase();
+  var passport = $("vPassport").value.trim().toUpperCase();
+  var passCountry = $("vPassCountry").value.trim().toUpperCase();
+  var passExpiry = $("vPassExpiry").value;
+  var list = loadCitizens();
+  var c = null;
+  for(var k = 0; k < list.length; k++){ if(list[k].email === email){ c = list[k]; break; } }
+  if(!c){ err.textContent = t.errNoCitizen; return; }
+  if(isVerified(c)){ err.textContent = t.errAlreadyVerified; return; }
+  if(!dob){ err.textContent = t.errDob; return; }
+  if(!passport){ err.textContent = t.errPassport; return; }
+  if(!passCountry){ err.textContent = t.errPassCountry; return; }
+  if(!passExpiry){ err.textContent = t.errPassExpiry; return; }
+  var today = new Date(); today.setHours(0,0,0,0);
+  if(new Date(passExpiry + "T00:00:00") < today){ err.textContent = t.errPassportExpired; return; }
+  if(root){
+    if(root === c.id){ err.textContent = t.errRootSelf; return; }
+    var found = list.some(function(x){ return x.id === root; });
+    if(!found){ err.textContent = t.errRoot + root; return; }
+  }
+  if(!$("vAgree").checked){ err.textContent = t.errVerifyOne; return; }
+  sha256hex(passCountry + ":" + passport).then(function(hash){
+    var dupP = list.find(function(x){ return x.passHash && x.passHash === hash; });
     if(dupP){ err.textContent = t.errDupPassport + dupP.id; return; }
-    var seq = parseInt(localStorage.getItem(SEQ_KEY) || "0", 10) + 1;
-    localStorage.setItem(SEQ_KEY, String(seq));
-    var now = new Date();
-    var citizen = {
-      id: "MARS-" + pad(seq), name: draft.name, dob: draft.dob, nation: draft.nation,
-      passCountry: draft.passCountry, passMask: maskPassport(draft.passport), passHash: hash,
-      email: draft.email, root: draft.root || "",
-      date: now.toISOString().slice(0, 10)
-    };
-    list.push(citizen); saveCitizens(list);
-    currentCitizen = citizen;
-    fillCard(citizen);
-    $("register").classList.add("hidden");
+    c.dob = dob; c.root = root || ""; c.passCountry = passCountry;
+    c.passMask = maskPassport(passport); c.passHash = hash;
+    saveCitizens(list);
+    currentCitizen = c;
+    fillCard(c);
     $("resultSection").classList.remove("hidden");
     renderRegistry(); updateCount();
-    $("resultSection").scrollIntoView({behavior:"smooth", block:"start"});
+    ok.textContent = t.verOk;
   });
 });
 
@@ -958,10 +921,10 @@ function fillRoots(c){
 function fillCard(c){
   $("cId").textContent = c.id;
   $("cName").textContent = c.name;
-  $("cDob").textContent = c.dob;
+  $("cDob").textContent = c.dob || "—";
   $("cNation").textContent = c.nation;
   $("cDate").textContent = c.date;
-  $("cStatus").textContent = T().status;
+  $("cStatus").textContent = statusText(c);
   drawQR($("qrCanvas").getContext("2d"), c.id, 74);
   fillRoots(c);
 }
@@ -1028,12 +991,10 @@ $("saveCardBtn").addEventListener("click", function(){
 
 $("againBtn").addEventListener("click", function(){
   currentCitizen = null;
-  ["fName","fDob","fNation","fPassport","fPassCountry","fPassExpiry","fEmail","fRoot"].forEach(function(id){ $(id).value = ""; });
-  ["v1","v2","v3"].forEach(function(id){ $(id).checked = false; });
-  ["err1","err2","err3","err4"].forEach(function(id){ $(id).textContent = ""; });
+  ["fName","fNation","fEmail"].forEach(function(id){ $(id).value = ""; });
+  $("joinErr").textContent = ""; $("joinOk").textContent = "";
   $("resultSection").classList.add("hidden");
-  $("register").classList.remove("hidden");
-  goStep(1);
+  $("register").scrollIntoView({behavior:"smooth", block:"start"});
 });
 
 $("langSel").addEventListener("change", function(){
@@ -1171,6 +1132,7 @@ function renderElection(){
 }
 
 function castVote(candId){
+  if(!myVerified()){ $("voteMsg").textContent = ET().gateMsg; $("verify").scrollIntoView({behavior:"smooth", block:"start"}); return; }
   var data = loadElec();
   var prev = data.myVotes[currentOffice];
   if(prev === candId) return;
@@ -1196,6 +1158,7 @@ function castVote(candId){
 
 $("runBtn").addEventListener("click", function(){
   var e = ET(), err = $("candErr"); err.textContent = "";
+  if(!myVerified()){ err.textContent = e.gateMsg; $("verify").scrollIntoView({behavior:"smooth", block:"start"}); return; }
   var name = $("cName2").value.trim();
   var country = $("cCountry").value.trim();
   if(!name){ err.textContent = e.errCandName; return; }
@@ -1249,7 +1212,6 @@ function fetchLiveNews(){
 }
 
 applyLang();
-goStep(1);
 fetchLiveNews();
 </script>
 </body>
