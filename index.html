@@ -168,6 +168,46 @@
     <p class="lede" id="tGovLede"></p>
     <div class="feed" id="govFeed"></div>
     <div class="factgrid" id="govRoad" style="margin-top:12px;"></div>
+    <div class="panel" style="margin-top:14px;">
+      <h2 id="tElecTitle"></h2>
+      <p class="desc" id="tElecDesc"></p>
+      <p class="note" id="termRule"></p>
+      <p class="note" id="termTable"></p>
+      <div class="steps" id="officeTabs">
+        <div class="st on" id="tabPresident" data-office="president"></div>
+        <div class="st" id="tabSenate" data-office="senate"></div>
+        <div class="st" id="tabHouse" data-office="house"></div>
+      </div>
+      <div id="candList" style="margin-top:12px;"></div>
+      <div class="err" id="voteMsg"></div>
+      <h3 id="tRunTitle" style="font-size:15px; margin:18px 0 0;"></h3>
+      <label id="tCandName"></label>
+      <input id="cName2" type="text">
+      <div class="row">
+        <div><label id="tCandOffice"></label>
+          <select id="cOffice">
+            <option value="president" id="optPresident"></option>
+            <option value="senate" id="optSenate"></option>
+            <option value="house" id="optHouse"></option>
+          </select></div>
+        <div><label id="tCandRegion"></label>
+          <select id="cRegion">
+            <option value="Asia">Asia</option>
+            <option value="Europe">Europe</option>
+            <option value="North America">North America</option>
+            <option value="South America">South America</option>
+            <option value="Africa">Africa</option>
+            <option value="Oceania">Oceania</option>
+          </select></div>
+      </div>
+      <label id="tCandCountry"></label>
+      <input id="cCountry" type="text">
+      <label id="tCandPledge"></label>
+      <input id="cPledge" type="text">
+      <div class="err" id="candErr"></div>
+      <button class="btn" id="runBtn"></button>
+      <p class="note" id="tElecNote"></p>
+    </div>
   </section>
 
   <section class="block" id="kit">
@@ -577,8 +617,8 @@ var GOV = [
  ko:{t:"화성 의회 — 상원과 하원", b:"시민들은 대표를 뽑는다. 상원은 지구의 대륙별(아시아·유럽·아메리카·아프리카·오세아니아) 대표로, 하원은 시민 수에 비례해서 뽑는다. 의회는 미래 화성 도시의 규칙(법), 도네이션 예산의 사용처, 도시 건설 계획을 의결한다. 지구로 치면 국회의원 — 다만 세계 최초의 화성 의회다."},
  en:{t:"The Mars Congress — a Senate and a House", b:"Citizens elect their representatives. The Senate represents Earth's continents (Asia, Europe, the Americas, Africa, Oceania); the House is elected in proportion to citizen numbers. Congress decides the rules (laws) of the future Mars city, how the donation budget is spent, and the city-building plan. Think members of parliament — except this is the first Mars Congress in history."}},
 {tag:{ko:"출마", en:"RUN FOR OFFICE"},
- ko:{t:"시민이면 누구나 출마할 수 있다", b:"자격은 단 하나 — 등록된 화성 시민일 것. 선거 방식과 임기는 시민 투표로 정한다. 화성에 아직 가지 못했어도, 화성 국가의 정치인은 지금 여기서 뽑힌다. 제1대 선거는 등록 시민 1,000명이 모이는 날 열린다."},
- en:{t:"Any citizen can run", b:"One qualification only: be a registered Mars citizen. The election system and terms are decided by citizen vote. Nobody has set foot on Mars yet — but the politicians of the Mars nation are elected here, now. The first election is held the day registered citizens reach 1,000."}},
+ ko:{t:"시민이면 누구나 출마할 수 있다", b:"자격은 단 하나 — 등록된 화성 시민일 것. 선거 방식과 임기는 시민 투표로 정한다. 화성에 아직 가지 못했어도, 화성 국가의 정치인은 지금 여기서 뽑힌다. 선거는 처음부터 짧은 임기로 자주 열고, 시민 1,000명이 모이면 정식 제1대 의회가 출범한다."},
+ en:{t:"Any citizen can run", b:"One qualification only: be a registered Mars citizen. The election system and terms are decided by citizen vote. Nobody has set foot on Mars yet — but the politicians of the Mars nation are elected here, now. Elections run from the very start with short terms, and when citizens reach 1,000 the first full Congress is seated."}},
 {tag:{ko:"도네이션", en:"DONATIONS"},
  ko:{t:"세금 없는 나라 — 도네이션으로 운영한다", b:"이 나라에는 세금이 없다. 운영은 시민과 후원자의 자발적 도네이션으로 한다. 돈의 사용처는 의회가 의결하고, 수입과 지출은 전 시민에게 공개한다. 대표들은 이 도네이션으로 화성 도시를 준비하는 일을 한다 — 작게 시작하지만, 진짜 나라의 회계 방식 그대로다."},
  en:{t:"A nation without taxes — run on donations", b:"This nation has no taxes. It runs on voluntary donations from citizens and supporters. Congress votes on how the money is used, and all income and spending are published to every citizen. Representatives use the fund to prepare the Mars city — starting small, but with the accounting of a real nation."}}
@@ -589,6 +629,28 @@ var MILESTONES = [
 {big:"10,000명", ko:"헌법 제정 시민 투표 — 나라의 기본 규칙을 시민이 직접 정한다.", en:"citizens — Constitutional convention by citizen vote: the nation's basic rules, decided directly."},
 {big:"100,000명", ko:"화성 도시 설계 공모 — 첫 도시의 모습을 전 시민과 함께 그린다.", en:"citizens — Mars city design contest: drawing the first city, together."}
 ];
+var ELECT = {
+ko:{title:"🗳 화성 선거 (시범)", desc:"시민이 뽑는 화성 공화국의 대표. 회원이 적을 때는 임기를 짧게 잡아 자주 다시 뽑는다 — 그래야 새 시민에게도 계속 기회가 오고 사람도 계속 모인다. 회원이 늘면 대통령 선거는 전체가, 상원은 대륙별 지역구로, 하원은 나라별로 나눠서 더 크게 뽑는다.",
+termRule:function(n, d){ return "현재 등록 시민 " + n + "명 → 지금 임기: " + d + "일"; },
+termTable:"임기 규칙 — 시민 10명 미만: 7일 · 100명 미만: 30일 · 1,000명 미만: 90일 · 10,000명 미만: 180일 · 그 이상: 1년",
+president:"대통령", senate:"상원 · 대륙별", house:"하원 · 나라별",
+runTitle:"✋ 출마하기", candName:"후보 이름", candOffice:"출마 직책", candRegion:"지역구 (대륙)", candCountry:"나라", candCountryPh:"예: South Korea",
+candPledge:"한 줄 공약", candPledgePh:"예: 화성 도시의 첫 규칙을 만들겠습니다",
+runBtn:"후보 등록하기", voteBtn:"투표", votedBtn:"✔ 내 표", votesUnit:"표", sample:"예시 후보", noCand:"아직 이 직책에 후보가 없습니다. 첫 후보가 되어보세요.",
+errCandName:"후보 이름을 입력해주세요.", errCandCountry:"나라를 입력해주세요.",
+votedMsg:"투표가 반영됐습니다.", runMsg:"후보로 등록됐습니다.",
+note:"※ 시범 선거: 후보와 투표는 이 기기에만 저장됩니다. 정식 버전에서는 등록 시민 전원이 서버에서 1인 1표로 투표합니다."},
+en:{title:"🗳 Mars Election (demo)", desc:"Representatives of the Republic of Mars, elected by its citizens. While membership is small, terms stay short and elections come often — so new citizens keep getting their chance, and people keep joining. As membership grows, the President is elected by all, the Senate by continental districts, and the House by country.",
+termRule:function(n, d){ return "Registered citizens: " + n + " → current term: " + d + " days"; },
+termTable:"Term rules — under 10 citizens: 7 days · under 100: 30 days · under 1,000: 90 days · under 10,000: 180 days · above: 1 year",
+president:"President", senate:"Senate · by continent", house:"House · by country",
+runTitle:"✋ Run for office", candName:"Candidate name", candOffice:"Office", candRegion:"District (continent)", candCountry:"Country", candCountryPh:"e.g. South Korea",
+candPledge:"One-line pledge", candPledgePh:"e.g. I will write the first rules of the Mars city",
+runBtn:"Register as candidate", voteBtn:"Vote", votedBtn:"✔ My vote", votesUnit:"votes", sample:"Sample candidate", noCand:"No candidates for this office yet. Be the first.",
+errCandName:"Please enter the candidate name.", errCandCountry:"Please enter the country.",
+votedMsg:"Your vote has been counted.", runMsg:"Registered as a candidate.",
+note:"※ Demo election: candidates and votes are stored only on this device. In the production version, all registered citizens vote on the server, one person one vote."}
+};
 </script>
 <script>
 "use strict";
@@ -651,6 +713,7 @@ function applyLang(){
   $("cStatus").textContent = t.status;
   $("saveCardBtn").textContent = t.saveCard; $("againBtn").textContent = t.again;
   renderContent();
+  renderElection();
   renderRegistry();
   updateCount();
   if(currentCitizen) fillRoots(currentCitizen);
@@ -909,6 +972,126 @@ $("langSel").addEventListener("change", function(){
   lang = $("langSel").value;
   localStorage.setItem(LANG_KEY, lang);
   applyLang();
+});
+
+var ELEC_KEY = "marsIdElectionsV1";
+var currentOffice = "president";
+function ET(){ return ELECT[bodyLang()]; }
+function termDays(n){ if(n < 10) return 7; if(n < 100) return 30; if(n < 1000) return 90; if(n < 10000) return 180; return 365; }
+function seedCandidates(){
+  return [
+    {id:"S1", name:"Ava Kim", office:"president", country:"South Korea", region:"Asia", votes:3, sample:true,
+     pledge:{ko:"첫 화성 도시의 규칙을 시민과 함께 만들겠습니다.", en:"I will write the first Mars city's rules together with its citizens."}},
+    {id:"S2", name:"Diego Alvarez", office:"president", country:"Spain", region:"Europe", votes:2, sample:true,
+     pledge:{ko:"화성 뉴스와 교육을 전 세계 시민에게.", en:"Mars news and education for citizens everywhere."}},
+    {id:"S3", name:"Jane Cooper", office:"senate", country:"USA", region:"North America", votes:1, sample:true,
+     pledge:{ko:"아메리카 대륙 시민들의 목소리를 의회에.", en:"A voice for the citizens of the Americas in Congress."}},
+    {id:"S4", name:"Kenji Sato", office:"house", country:"Japan", region:"Asia", votes:0, sample:true,
+     pledge:{ko:"아시아 시민 커뮤니티를 하나로.", en:"One community for Asia's citizens."}}
+  ];
+}
+function loadElec(){
+  try{
+    var d = JSON.parse(localStorage.getItem(ELEC_KEY) || "null");
+    if(d && d.candidates && d.myVotes) return d;
+  }catch(e){}
+  return {candidates: seedCandidates(), myVotes: {}};
+}
+function saveElec(d){ localStorage.setItem(ELEC_KEY, JSON.stringify(d)); }
+
+function renderElection(){
+  var e = ET(), bl = bodyLang();
+  $("tElecTitle").textContent = e.title;
+  $("tElecDesc").textContent = e.desc;
+  var n = loadCitizens().length;
+  $("termRule").textContent = e.termRule(n, termDays(n));
+  $("termTable").textContent = e.termTable;
+  $("tabPresident").textContent = e.president;
+  $("tabSenate").textContent = e.senate;
+  $("tabHouse").textContent = e.house;
+  ["tabPresident","tabSenate","tabHouse"].forEach(function(id){
+    $(id).classList.toggle("on", $(id).getAttribute("data-office") === currentOffice);
+  });
+  $("tRunTitle").textContent = e.runTitle;
+  $("tCandName").textContent = e.candName;
+  $("tCandOffice").textContent = e.candOffice;
+  $("tCandRegion").textContent = e.candRegion;
+  $("tCandCountry").textContent = e.candCountry; $("cCountry").placeholder = e.candCountryPh;
+  $("tCandPledge").textContent = e.candPledge; $("cPledge").placeholder = e.candPledgePh;
+  $("optPresident").textContent = e.president; $("optSenate").textContent = e.senate; $("optHouse").textContent = e.house;
+  $("runBtn").textContent = e.runBtn;
+  $("tElecNote").textContent = e.note;
+
+  var data = loadElec();
+  var list = data.candidates.filter(function(c){ return c.office === currentOffice; })
+    .sort(function(a, b){ return b.votes - a.votes; });
+  var total = list.reduce(function(s, c){ return s + c.votes; }, 0);
+  var box = $("candList"); box.innerHTML = "";
+  if(!list.length){
+    var p = document.createElement("p"); p.className = "note"; p.textContent = e.noCand; box.appendChild(p); return;
+  }
+  list.forEach(function(c){
+    var pct = total ? Math.round(c.votes / total * 100) : 0;
+    var pledge = (c.sample && c.pledge && typeof c.pledge === "object") ? c.pledge[bl] : (c.pledge || "");
+    var mine = data.myVotes[currentOffice] === c.id;
+    var d = document.createElement("div"); d.className = "story"; d.style.marginBottom = "10px";
+    d.innerHTML = '<span class="tag alt">' + escapeHtml(c.country) + ' · ' + escapeHtml(c.region) + '</span>' +
+      (c.sample ? ' <span class="tag alt">' + escapeHtml(e.sample) + '</span>' : '') +
+      '<h3>' + escapeHtml(c.name) + '</h3><p>' + escapeHtml(pledge) + '</p>' +
+      '<div style="height:8px; background:var(--panel2); border-radius:99px; margin:10px 0 6px; overflow:hidden;">' +
+      '<div style="height:100%; width:' + pct + '%; background:linear-gradient(90deg,var(--mars),var(--mars2));"></div></div>' +
+      '<div class="src" style="margin:0 0 10px;">' + c.votes + ' ' + escapeHtml(e.votesUnit) + ' · ' + pct + '%</div>';
+    var btn = document.createElement("button");
+    btn.className = "btn" + (mine ? " secondary" : "");
+    btn.style.marginTop = "0"; btn.style.padding = "11px";
+    btn.textContent = mine ? e.votedBtn : e.voteBtn;
+    btn.addEventListener("click", function(){ castVote(c.id); });
+    d.appendChild(btn);
+    box.appendChild(d);
+  });
+}
+
+function castVote(candId){
+  var data = loadElec();
+  var prev = data.myVotes[currentOffice];
+  if(prev === candId) return;
+  if(prev){
+    var old = data.candidates.find(function(c){ return c.id === prev; });
+    if(old && old.votes > 0) old.votes--;
+  }
+  var c = data.candidates.find(function(x){ return x.id === candId; });
+  if(c) c.votes++;
+  data.myVotes[currentOffice] = candId;
+  saveElec(data);
+  renderElection();
+  $("voteMsg").textContent = ET().votedMsg;
+}
+
+["tabPresident","tabSenate","tabHouse"].forEach(function(id){
+  $(id).addEventListener("click", function(){
+    currentOffice = $(id).getAttribute("data-office");
+    $("voteMsg").textContent = "";
+    renderElection();
+  });
+});
+
+$("runBtn").addEventListener("click", function(){
+  var e = ET(), err = $("candErr"); err.textContent = "";
+  var name = $("cName2").value.trim();
+  var country = $("cCountry").value.trim();
+  if(!name){ err.textContent = e.errCandName; return; }
+  if(!country){ err.textContent = e.errCandCountry; return; }
+  var data = loadElec();
+  data.candidates.push({
+    id: "C" + Date.now(), name: name, office: $("cOffice").value,
+    country: country, region: $("cRegion").value,
+    pledge: $("cPledge").value.trim(), votes: 0, sample: false
+  });
+  saveElec(data);
+  currentOffice = $("cOffice").value;
+  $("cName2").value = ""; $("cCountry").value = ""; $("cPledge").value = "";
+  renderElection();
+  $("voteMsg").textContent = e.runMsg;
 });
 
 var LIVE = null;
