@@ -137,12 +137,74 @@
   </header>
 
   <nav class="main">
+    <a href="#register" id="nReg"></a>
     <a href="#news" id="nNews"></a>
     <a href="#story" id="nStory"></a>
     <a href="#life" id="nLife"></a>
     <a href="#gov" id="nGov"></a>
-    <a href="#register" id="nReg"></a>
   </nav>
+
+    <section class="panel" id="register">
+    <h2 id="tFormTitle"></h2>
+    <p class="desc" id="tFormDesc"></p>
+    <div class="steps">
+      <div class="st" id="st1"></div>
+      <div class="st" id="st2"></div>
+      <div class="st" id="st3"></div>
+      <div class="st" id="st4"></div>
+    </div>
+
+    <div id="step1">
+      <label id="tName"></label>
+      <input id="fName" type="text" autocomplete="name">
+      <div class="row">
+        <div><label id="tDob"></label><input id="fDob" type="date"></div>
+        <div><label id="tNation"></label><input id="fNation" type="text"></div>
+      </div>
+      <label id="tPassportNo"></label>
+      <input id="fPassport" type="text" autocomplete="off">
+      <div class="row">
+        <div><label id="tPassportCountry"></label><input id="fPassCountry" type="text"></div>
+        <div><label id="tPassportExpiry"></label><input id="fPassExpiry" type="date"></div>
+      </div>
+      <div class="err" id="err1"></div>
+      <button class="btn" id="next1"></button>
+    </div>
+
+    <div id="step2" class="hidden">
+      <label id="tEmail"></label>
+      <input id="fEmail" type="email" autocomplete="email">
+      <label id="tRoot"></label>
+      <input id="fRoot" type="text">
+      <div class="err" id="err2"></div>
+      <div class="btnrow">
+        <button class="btn secondary" id="back2"></button>
+        <button class="btn" id="next2"></button>
+      </div>
+    </div>
+
+    <div id="step3" class="hidden">
+      <label class="check"><input type="checkbox" id="v1"><span id="tV1"></span></label>
+      <label class="check"><input type="checkbox" id="v2"><span id="tV2"></span></label>
+      <label class="check"><input type="checkbox" id="v3"><span id="tV3"></span></label>
+      <div class="err" id="err3"></div>
+      <div class="btnrow">
+        <button class="btn secondary" id="back3"></button>
+        <button class="btn" id="next3"></button>
+      </div>
+    </div>
+
+    <div id="step4" class="hidden">
+      <div class="review" id="reviewBox"></div>
+      <div class="err" id="err4"></div>
+      <div class="btnrow">
+        <button class="btn secondary" id="back4"></button>
+        <button class="btn" id="issueBtn"></button>
+      </div>
+    </div>
+
+    <p class="note" id="tProtoNote"></p>
+  </section>
 
   <section class="block" id="news">
     <h2 id="tNewsTitle"></h2>
@@ -218,67 +280,6 @@
     </div>
   </section>
 
-  <section class="panel" id="register">
-    <h2 id="tFormTitle"></h2>
-    <p class="desc" id="tFormDesc"></p>
-    <div class="steps">
-      <div class="st" id="st1"></div>
-      <div class="st" id="st2"></div>
-      <div class="st" id="st3"></div>
-      <div class="st" id="st4"></div>
-    </div>
-
-    <div id="step1">
-      <label id="tName"></label>
-      <input id="fName" type="text" autocomplete="name">
-      <div class="row">
-        <div><label id="tDob"></label><input id="fDob" type="date"></div>
-        <div><label id="tNation"></label><input id="fNation" type="text"></div>
-      </div>
-      <label id="tPassportNo"></label>
-      <input id="fPassport" type="text" autocomplete="off">
-      <div class="row">
-        <div><label id="tPassportCountry"></label><input id="fPassCountry" type="text"></div>
-        <div><label id="tPassportExpiry"></label><input id="fPassExpiry" type="date"></div>
-      </div>
-      <div class="err" id="err1"></div>
-      <button class="btn" id="next1"></button>
-    </div>
-
-    <div id="step2" class="hidden">
-      <label id="tEmail"></label>
-      <input id="fEmail" type="email" autocomplete="email">
-      <label id="tRoot"></label>
-      <input id="fRoot" type="text">
-      <div class="err" id="err2"></div>
-      <div class="btnrow">
-        <button class="btn secondary" id="back2"></button>
-        <button class="btn" id="next2"></button>
-      </div>
-    </div>
-
-    <div id="step3" class="hidden">
-      <label class="check"><input type="checkbox" id="v1"><span id="tV1"></span></label>
-      <label class="check"><input type="checkbox" id="v2"><span id="tV2"></span></label>
-      <label class="check"><input type="checkbox" id="v3"><span id="tV3"></span></label>
-      <div class="err" id="err3"></div>
-      <div class="btnrow">
-        <button class="btn secondary" id="back3"></button>
-        <button class="btn" id="next3"></button>
-      </div>
-    </div>
-
-    <div id="step4" class="hidden">
-      <div class="review" id="reviewBox"></div>
-      <div class="err" id="err4"></div>
-      <div class="btnrow">
-        <button class="btn secondary" id="back4"></button>
-        <button class="btn" id="issueBtn"></button>
-      </div>
-    </div>
-
-    <p class="note" id="tProtoNote"></p>
-  </section>
 
   <section id="resultSection" class="hidden">
     <div class="idcard" id="idCard">
