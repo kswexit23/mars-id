@@ -967,7 +967,7 @@ $("joinBtn").addEventListener("click", function(){
   registeringAnother = false;
   fillCard(citizen);
   $("resultSection").classList.remove("hidden");
-  renderRegistry(); updateCount();
+  renderRegistry(); updateCount(); renderOrg();
   ok.textContent = t.joinOk;
   syncSessionUI();
   $("resultSection").scrollIntoView({behavior:"smooth", block:"start"});
