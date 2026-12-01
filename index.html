@@ -402,6 +402,25 @@
 <canvas id="exportCanvas" width="1010" height="640" class="hidden"></canvas>
 
 <script>
+var APP_VERSION = "202612011132";
+(function(){
+  function chk(){
+    fetch("version.txt?cb=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.text(); }).then(function(v){
+      v = v.trim();
+      if(!v) return;
+      if(v === APP_VERSION){ sessionStorage.removeItem("marsIdVerReload"); return; }
+      if(!sessionStorage.getItem("marsIdVerReload")){
+        sessionStorage.setItem("marsIdVerReload", "1");
+        location.reload();
+      }
+    }).catch(function(){});
+  }
+  chk();
+  setInterval(chk, 60000);
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden) chk(); });
+})();
+</script>
+<script>
 "use strict";
 var I18N = {
 en:{tagline:"No one knows when humanity will go to Mars.<br>So we register now — the first citizen registry of Mars.",
