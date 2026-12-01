@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MARS ID — Human Registry for Mars</title>
+<style>
+  :root{
+    --bg:#0b0605; --panel:#1a0f0b; --panel2:#241510; --line:#3d2417;
+    --mars:#ff6b35; --mars2:#e8490f; --sand:#ffb38a; --text:#f5ece6; --muted:#b99f8f;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth;}
+  body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Noto Sans JP","Noto Sans SC",sans-serif;
+    background:radial-gradient(1200px 600px at 80% -10%, #3a1708 0%, transparent 60%),
+               radial-gradient(900px 500px at -10% 110%, #2a0f06 0%, transparent 55%), var(--bg);
+    color:var(--text); min-height:100vh;}
+  .wrap{max-width:520px; margin:0 auto; padding:16px 16px 48px;}
+  .langbar{display:flex; justify-content:flex-end;}
+  .langbar select{width:auto; padding:8px 10px; font-size:13px; border-radius:8px; border:1px solid var(--line);
+    background:var(--panel2); color:var(--sand);}
+  header{text-align:center; padding:10px 0 6px;}
+  .planet{font-size:44px;}
+  h1{margin:6px 0 2px; font-size:30px; letter-spacing:3px; font-weight:800;}
+  h1 .accent{color:var(--mars);}
+  .sub{color:var(--muted); font-size:12.5px; letter-spacing:1px;}
+  .tagline{margin:14px auto 4px; max-width:430px; color:var(--sand); font-size:14px; line-height:1.55;}
+  .count{margin-top:10px; display:inline-block; padding:6px 14px; border:1px solid var(--line);
+    border-radius:999px; background:var(--panel); font-size:13px; color:var(--sand);}
+  nav.main{display:flex; gap:8px; margin-top:18px; overflow-x:auto; padding-bottom:4px; -webkit-overflow-scrolling:touch;}
+  nav.main a{flex:none; text-decoration:none; color:var(--sand); border:1px solid var(--line); background:var(--panel);
+    padding:9px 14px; border-radius:999px; font-size:13.5px; font-weight:600;}
+  nav.main a:active{border-color:var(--mars); color:#fff;}
+  section.block{margin-top:30px;}
+  section.block>h2{font-size:20px; margin:0 0 4px;}
+  section.block>.lede{color:var(--muted); font-size:13px; line-height:1.55; margin:0 0 14px;}
+  .feed{display:flex; flex-direction:column; gap:12px;}
+  .story{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:15px 16px;}
+  .story .tag{display:inline-block; font-size:10.5px; letter-spacing:.8px; color:#fff; background:linear-gradient(135deg,var(--mars),var(--mars2));
+    padding:3px 8px; border-radius:999px; font-weight:700;}
+  .story .tag.alt{background:var(--panel2); color:var(--sand); border:1px solid var(--line);}
+  .story h3{margin:9px 0 5px; font-size:16px; line-height:1.4;}
+  .story p{margin:0; color:#e8d9cf; font-size:13.5px; line-height:1.6;}
+  .story .src{margin-top:9px; font-size:11.5px; color:var(--muted);}
+  .factgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .fact{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:13px 14px;}
+  .fact .big{font-size:21px; font-weight:800; color:var(--mars);}
+  .fact .cap{font-size:12.5px; color:#e8d9cf; line-height:1.5; margin-top:3px;}
+  .kit{background:linear-gradient(150deg, var(--panel) 0%, #2a130a 100%); border:1px solid var(--line); border-radius:16px; padding:17px; margin-bottom:12px;}
+  .kit.hot{border-color:var(--mars); box-shadow:0 8px 26px rgba(232,73,15,.18);}
+  .kit .khead{display:flex; justify-content:space-between; align-items:baseline; gap:10px;}
+  .kit h3{margin:0; font-size:17px;}
+  .kit .price{font-size:19px; font-weight:800; color:var(--mars);}
+  .kit ul{margin:10px 0 12px; padding-left:18px; color:#e8d9cf; font-size:13.5px; line-height:1.65;}
+  .kit .kbtn{width:100%; padding:12px; border-radius:10px; border:1px solid var(--line); background:var(--panel2);
+    color:var(--muted); font-size:14px; font-weight:700; cursor:not-allowed;}
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px; margin-top:18px;}
+  .panel h2{margin:0 0 4px; font-size:17px;}
+  .panel p.desc{margin:0 0 6px; color:var(--muted); font-size:12.5px; line-height:1.5;}
+  .steps{display:flex; gap:6px; margin:14px 0 4px;}
+  .steps .st{flex:1; text-align:center; font-size:10.5px; color:var(--muted); padding:7px 2px; border-radius:8px;
+    border:1px solid var(--line); background:var(--panel2); letter-spacing:.2px;}
+  .steps .st.on{color:#fff; border-color:var(--mars); background:linear-gradient(135deg, rgba(255,107,53,.35), rgba(232,73,15,.35));}
+  .steps .st.done{color:var(--sand); border-color:var(--mars2);}
+  label{display:block; font-size:12.5px; color:var(--sand); margin:12px 0 5px; letter-spacing:.4px;}
+  input,select{width:100%; padding:12px; border-radius:10px; border:1px solid var(--line);
+    background:var(--panel2); color:var(--text); font-size:15px; outline:none;}
+  input:focus,select:focus{border-color:var(--mars);}
+  .row{display:flex; gap:10px;} .row>div{flex:1;}
+  .btn{width:100%; margin-top:16px; padding:15px; border:none; border-radius:12px; cursor:pointer;
+    background:linear-gradient(135deg, var(--mars) 0%, var(--mars2) 100%); color:#fff;
+    font-size:16px; font-weight:700; letter-spacing:.5px;}
+  .btn:active{transform:scale(.99);}
+  .btn.secondary{background:var(--panel2); border:1px solid var(--line); color:var(--sand); font-weight:600;}
+  .btnrow{display:flex; gap:10px;} .btnrow .btn{margin-top:16px;}
+  .note{font-size:11.5px; color:var(--muted); line-height:1.5; margin-top:12px;}
+  .err{color:#ff8f8f; font-size:13px; margin-top:10px; min-height:16px; line-height:1.45;}
+  .check{display:flex; gap:10px; align-items:flex-start; margin-top:13px; font-size:13.5px; line-height:1.5; color:var(--text);}
+  .check input{width:20px; height:20px; margin-top:1px; accent-color:var(--mars2); flex:none;}
+  .review{font-size:14px; line-height:1.5;}
+  .review .rrow{display:flex; justify-content:space-between; gap:14px; padding:8px 0; border-bottom:1px dashed var(--line);}
+  .review .rrow:last-child{border-bottom:none;}
+  .review .rk{color:var(--muted); font-size:12.5px; flex:none;}
+  .review .rv{font-weight:600; text-align:right; word-break:break-all;}
+  .idcard{margin-top:22px; border-radius:18px; padding:20px; position:relative; overflow:hidden;
+    background:linear-gradient(130deg,#431d0c 0%, #7a2d0e 42%, #b6460f 70%, #5c2008 100%);
+    border:1px solid #ff8c52; box-shadow:0 14px 34px rgba(232,73,15,.28);}
+  .idcard::after{content:""; position:absolute; right:-46px; top:-46px; width:170px; height:170px; border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #ffb38a, #e8490f 60%, #8a2a06); opacity:.85;}
+  .idcard .top{display:flex; justify-content:space-between; align-items:flex-start; position:relative; z-index:1;}
+  .idcard .brand{font-weight:800; letter-spacing:2.5px; font-size:19px;}
+  .idcard .brand small{display:block; font-weight:500; letter-spacing:1.4px; font-size:10px; color:#ffd9c2; margin-top:3px;}
+  .chip{width:42px; height:32px; border-radius:6px; margin-top:16px; position:relative; z-index:1;
+    background:linear-gradient(135deg,#ffd98a,#d9a53a); border:1px solid #a87b1e;}
+  .idnum{font-size:24px; font-weight:800; letter-spacing:2px; margin-top:12px; position:relative; z-index:1;}
+  .grid{display:flex; gap:18px; margin-top:12px; position:relative; z-index:1; flex-wrap:wrap;}
+  .grid .k{font-size:9.5px; letter-spacing:1.2px; color:#ffd9c2;}
+  .grid .v{font-size:14.5px; font-weight:600; margin-top:2px;}
+  .status{display:inline-block; margin-top:14px; padding:4px 10px; border-radius:999px; background:rgba(0,0,0,.35);
+    font-size:11px; letter-spacing:1px; color:#ffe3cf; position:relative; z-index:1;}
+  .qr{position:absolute; right:16px; bottom:16px; background:#fff; padding:5px; border-radius:8px; z-index:1;}
+  .actions{display:flex; gap:10px; margin-top:14px;}
+  .actions .btn{margin-top:0;}
+  .roots{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin-top:16px;}
+  .roots h3{margin:0 0 8px; font-size:15px;}
+  .roots .item{font-size:13.5px; color:var(--sand); padding:5px 0;}
+  .registry{margin-top:22px;}
+  .registry h3{font-size:15px; margin:0 0 8px;}
+  .reg-item{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:11px 14px; margin-bottom:8px;
+    display:flex; justify-content:space-between; align-items:center; font-size:13.5px; gap:10px;}
+  .reg-item .no{color:var(--mars); font-weight:700;}
+  .reg-item .meta{color:var(--muted); font-size:12px; text-align:right;}
+  .hidden{display:none;}
+  footer{text-align:center; color:var(--muted); font-size:11.5px; margin-top:34px; line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="langbar">
+    <select id="langSel" aria-label="Language">
+      <option value="en">English</option>
+      <option value="ko">한국어</option>
+      <option value="ja">日本語</option>
+      <option value="zh">中文 (简体)</option>
+      <option value="es">Español</option>
+      <option value="pt">Português</option>
+      <option value="de">Deutsch</option>
+      <option value="fr">Français</option>
+    </select>
+  </div>
+  <header>
+    <div class="planet">🪐</div>
+    <h1>MARS <span class="accent">ID</span></h1>
+    <div class="sub">HUMAN REGISTRY FOR MARS</div>
+    <p class="tagline" id="tTagline"></p>
+    <div><span class="count" id="countBadge"></span></div>
+  </header>
+
+  <nav class="main">
+    <a href="#news" id="nNews"></a>
+    <a href="#story" id="nStory"></a>
+    <a href="#life" id="nLife"></a>
+    <a href="#kit" id="nKit"></a>
+    <a href="#register" id="nReg"></a>
+  </nav>
+
+  <section class="block" id="news">
+    <h2 id="tNewsTitle"></h2>
+    <p class="lede" id="tNewsLede"></p>
+    <div class="feed" id="newsFeed"></div>
+  </section>
+
+  <section class="block" id="story">
+    <h2 id="tStoryTitle"></h2>
+    <p class="lede" id="tStoryLede"></p>
+    <div class="factgrid" id="factGrid"></div>
+  </section>
+
+  <section class="block" id="life">
+    <h2 id="tLifeTitle"></h2>
+    <p class="lede" id="tLifeLede"></p>
+    <div class="feed" id="lifeFeed"></div>
+  </section>
+
+  <section class="block" id="kit">
+    <h2 id="tKitTitle"></h2>
+    <p class="lede" id="tKitLede"></p>
+    <div id="kitList"></div>
+  </section>
+
+  <section class="panel" id="register">
+    <h2 id="tFormTitle"></h2>
+    <p class="desc" id="tFormDesc"></p>
+    <div class="steps">
+      <div class="st" id="st1"></div>
+      <div class="st" id="st2"></div>
+      <div class="st" id="st3"></div>
+      <div class="st" id="st4"></div>
+    </div>
+
+    <div id="step1">
+      <label id="tName"></label>
+      <input id="fName" type="text" autocomplete="name">
+      <div class="row">
+        <div><label id="tDob"></label><input id="fDob" type="date"></div>
+        <div><label id="tNation"></label><input id="fNation" type="text"></div>
+      </div>
+      <label id="tPassportNo"></label>
+      <input id="fPassport" type="text" autocomplete="off">
+      <div class="row">
+        <div><label id="tPassportCountry"></label><input id="fPassCountry" type="text"></div>
+        <div><label id="tPassportExpiry"></label><input id="fPassExpiry" type="date"></div>
+      </div>
+      <div class="err" id="err1"></div>
+      <button class="btn" id="next1"></button>
+    </div>
+
+    <div id="step2" class="hidden">
+      <label id="tEmail"></label>
+      <input id="fEmail" type="email" autocomplete="email">
+      <label id="tRoot"></label>
+      <input id="fRoot" type="text">
+      <div class="err" id="err2"></div>
+      <div class="btnrow">
+        <button class="btn secondary" id="back2"></button>
+        <button class="btn" id="next2"></button>
+      </div>
+    </div>
+
+    <div id="step3" class="hidden">
+      <label class="check"><input type="checkbox" id="v1"><span id="tV1"></span></label>
+      <label class="check"><input type="checkbox" id="v2"><span id="tV2"></span></label>
+      <label class="check"><input type="checkbox" id="v3"><span id="tV3"></span></label>
+      <div class="err" id="err3"></div>
+      <div class="btnrow">
+        <button class="btn secondary" id="back3"></button>
+        <button class="btn" id="next3"></button>
+      </div>
+    </div>
+
+    <div id="step4" class="hidden">
+      <div class="review" id="reviewBox"></div>
+      <div class="err" id="err4"></div>
+      <div class="btnrow">
+        <button class="btn secondary" id="back4"></button>
+        <button class="btn" id="issueBtn"></button>
+      </div>
+    </div>
+
+    <p class="note" id="tProtoNote"></p>
+  </section>
+
+  <section id="resultSection" class="hidden">
+    <div class="idcard" id="idCard">
+      <div class="top">
+        <div class="brand">MARS ID<small>REPUBLIC OF MARS · HUMAN REGISTRY</small></div>
+      </div>
+      <div class="chip"></div>
+      <div class="idnum" id="cId">MARS-00000000</div>
+      <div class="grid">
+        <div><div class="k">NAME</div><div class="v" id="cName">-</div></div>
+        <div><div class="k">DATE OF BIRTH</div><div class="v" id="cDob">-</div></div>
+        <div><div class="k">EARTH NATION</div><div class="v" id="cNation">-</div></div>
+        <div><div class="k">REGISTERED</div><div class="v" id="cDate">-</div></div>
+      </div>
+      <span class="status" id="cStatus"></span>
+      <canvas class="qr" id="qrCanvas" width="74" height="74"></canvas>
+    </div>
+    <div class="actions">
+      <button class="btn" id="saveCardBtn"></button>
+      <button class="btn secondary" id="againBtn"></button>
+    </div>
+    <div class="roots hidden" id="rootsBox">
+      <h3 id="tRootsTitle"></h3>
+      <div id="rootsList"></div>
+    </div>
+  </section>
+
+  <section class="registry" id="registrySection">
+    <h3 id="tRegistryTitle"></h3>
+    <div id="regList"></div>
+  </section>
+
+  <footer id="tFooter"></footer>
+</div>
+<canvas id="exportCanvas" width="1010" height="640" class="hidden"></canvas>
+
+<script>
+"use strict";
+var I18N = {
+en:{tagline:"No one knows when humanity will go to Mars.<br>So we register now — the first citizen registry of Mars.",
+count:function(n){return "Registered citizens: " + n;},
+formTitle:"Mars Citizen Registration", formDesc:"One ID per person, verified against your Earth identity (passport). Numbers are issued in registration order, and family links become the root of the human family tree.",
+st1:"1 · Identity", st2:"2 · Account", st3:"3 · Verify", st4:"4 · Issue",
+name:"Full name (as in passport)", namePh:"e.g. DANNY KANG", dob:"Date of birth", nation:"Nationality (Earth)", nationPh:"e.g. South Korea",
+passportNo:"Passport number", passportPh:"e.g. M12345678", passCountry:"Passport issuing country", passCountryPh:"e.g. KOR", passExpiry:"Passport expiry date",
+email:"Email", emailPh:"you@example.com", root:"Family root link (optional) — parent's or spouse's MARS ID", rootPh:"e.g. MARS-00000001 (leave empty if none)",
+v1:"I am applying in person, and the passport above is my own.",
+v2:"I agree to one MARS ID per person. Duplicate registration is not allowed.",
+v3:"I declare that all information I entered is true and correct.",
+next:"Next", back:"Back", issue:"Issue my MARS ID",
+protoNote:"※ Prototype notice: records are stored only on this device for demonstration. The production version will use a central server registry with real passport/NFC verification, accessible worldwide.",
+errName:"Please enter your full name.", errDob:"Please enter your date of birth.", errNation:"Please enter your nationality.",
+errPassport:"Please enter your passport number.", errPassCountry:"Please enter the passport issuing country.", errPassExpiry:"Please enter the passport expiry date.",
+errPassportExpired:"This passport is already expired. Please use a valid passport.",
+errEmail:"Please check your email address.", errDupEmail:"An ID was already issued for this email: ", errDupPassport:"An ID was already issued for this passport: ",
+errRoot:"Could not find the family ID to link: ", errVerify:"Please confirm all three declarations.",
+status:"STATUS · PRE-SETTLER", saveCard:"Save card image", again:"Register another",
+rootsTitle:"🌳 Family Root", rootsLinked:function(id){return "Linked root: <b>" + id + "</b> — registered as family of this citizen.";},
+registryTitle:"📜 Citizen Registry (this device)", registryEmpty:"No citizens registered yet. Become the first citizen.",
+footer:"MARS ID Registry — the identity system for humanity's Mars era.<br>Not issued by any Earth government — a registry made by the humans who registered.",
+rName:"Name", rDob:"Date of birth", rNation:"Nationality", rPassport:"Passport", rPassCountry:"Issuing country", rEmail:"Email", rRoot:"Family root", rNone:"—"},
+ko:{tagline:"화성에 언제 가게 될지는 아무도 모릅니다.<br>그래서 미리 등록합니다 — 인류 최초의 화성 시민 명부.",
+count:function(n){return "등록된 시민 " + n + "명";},
+formTitle:"화성 시민 등록", formDesc:"지구의 신원(여권)을 기준으로 1인 1개만 발급됩니다. 등록 순서대로 번호가 부여되며, 가족 연결은 인류 가계도(뿌리)의 시작이 됩니다.",
+st1:"1 · 신원", st2:"2 · 계정", st3:"3 · 본인 확인", st4:"4 · 발급",
+name:"영문 이름 (여권 표기)", namePh:"예: DANNY KANG", dob:"생년월일", nation:"국적 (지구)", nationPh:"예: South Korea",
+passportNo:"여권 번호", passportPh:"예: M12345678", passCountry:"여권 발급 국가", passCountryPh:"예: KOR", passExpiry:"여권 만료일",
+email:"이메일", emailPh:"you@example.com", root:"가족 뿌리 연결 (선택) — 부모·배우자의 MARS ID", rootPh:"예: MARS-00000001 (없으면 비워두세요)",
+v1:"본인이 직접 신청하며, 위 여권은 본인의 여권입니다.",
+v2:"1인 1 ID 원칙에 동의합니다. 중복 발급은 허용되지 않습니다.",
+v3:"입력한 모든 정보가 사실과 같음을 선언합니다.",
+next:"다음", back:"뒤로", issue:"MARS ID 발급하기",
+protoNote:"※ 프로토타입 안내: 지금은 이 기기 안에서만 기록되는 시범 버전입니다. 정식 버전에서는 서버 등록부 + 여권 NFC 실물 확인으로 전 세계 어디서든 조회·인증할 수 있게 됩니다.",
+errName:"영문 이름을 입력해주세요.", errDob:"생년월일을 입력해주세요.", errNation:"국적을 입력해주세요.",
+errPassport:"여권 번호를 입력해주세요.", errPassCountry:"여권 발급 국가를 입력해주세요.", errPassExpiry:"여권 만료일을 입력해주세요.",
+errPassportExpired:"이미 만료된 여권입니다. 유효한 여권으로 신청해주세요.",
+errEmail:"이메일을 확인해주세요.", errDupEmail:"이미 이 이메일로 발급된 ID가 있습니다: ", errDupPassport:"이미 이 여권으로 발급된 ID가 있습니다: ",
+errRoot:"연결할 가족 ID를 등록부에서 찾을 수 없습니다: ", errVerify:"세 가지 선언을 모두 확인해주세요.",
+status:"STATUS · PRE-SETTLER (예비 시민)", saveCard:"카드 이미지 저장", again:"새로 등록",
+rootsTitle:"🌳 가족 뿌리", rootsLinked:function(id){return "연결된 뿌리: <b>" + id + "</b> — 이 시민은 위 ID의 가족으로 등록되었습니다.";},
+registryTitle:"📜 시민 등록부 (이 기기)", registryEmpty:"아직 등록된 시민이 없습니다. 첫 번째 시민이 되어보세요.",
+footer:"MARS ID Registry — 인류의 화성 시대 신원 체계.<br>지구의 어떤 정부도 아닌, 등록한 인간들 스스로가 만드는 명부입니다.",
+rName:"이름", rDob:"생년월일", rNation:"국적", rPassport:"여권", rPassCountry:"발급국", rEmail:"이메일", rRoot:"가족 뿌리", rNone:"—"},
+ja:{tagline:"人類がいつ火星へ行くのか、誰にもわかりません。<br>だから今登録します — 人類初の火星市民名簿。",
+count:function(n){return "登録市民: " + n + "人";},
+formTitle:"火星市民登録", formDesc:"地球の身分（パスポート）に基づき、1人1IDのみ発行されます。番号は登録順に付与され、家族リンクは人類の家系図（ルーツ）の始まりになります。",
+st1:"1 · 身分", st2:"2 · アカウント", st3:"3 · 本人確認", st4:"4 · 発行",
+name:"氏名（パスポート表記）", namePh:"例: DANNY KANG", dob:"生年月日", nation:"国籍（地球）", nationPh:"例: Japan",
+passportNo:"パスポート番号", passportPh:"例: M12345678", passCountry:"パスポート発行国", passCountryPh:"例: JPN", passExpiry:"パスポート有効期限",
+email:"メールアドレス", emailPh:"you@example.com", root:"家族ルーツ連携（任意）— 親・配偶者の MARS ID", rootPh:"例: MARS-00000001（なければ空欄）",
+v1:"本人が直接申請しており、上記のパスポートは本人のものです。",
+v2:"1人1IDの原則に同意します。重複発行はできません。",
+v3:"入力したすべての情報が真実であることを宣言します。",
+next:"次へ", back:"戻る", issue:"MARS ID を発行",
+protoNote:"※ プロトタイプ案内: 記録はこの端末内にのみ保存されるデモ版です。本番版ではサーバー名簿とパスポートNFC確認により、世界中から照会・認証できるようになります。",
+errName:"氏名を入力してください。", errDob:"生年月日を入力してください。", errNation:"国籍を入力してください。",
+errPassport:"パスポート番号を入力してください。", errPassCountry:"発行国を入力してください。", errPassExpiry:"有効期限を入力してください。",
+errPassportExpired:"このパスポートは期限切れです。有効なパスポートで申請してください。",
+errEmail:"メールアドレスを確認してください。", errDupEmail:"このメールで既に発行されたIDがあります: ", errDupPassport:"このパスポートで既に発行されたIDがあります: ",
+errRoot:"連携する家族IDが名簿に見つかりません: ", errVerify:"3つの宣言すべてを確認してください。",
+status:"STATUS · PRE-SETTLER（予備市民）", saveCard:"カード画像を保存", again:"新規登録",
+rootsTitle:"🌳 家族ルーツ", rootsLinked:function(id){return "連携したルーツ: <b>" + id + "</b> — この市民は上記IDの家族として登録されました。";},
+registryTitle:"📜 市民名簿（この端末）", registryEmpty:"まだ市民が登録されていません。最初の市民になりましょう。",
+footer:"MARS ID Registry — 人類の火星時代の身分システム。<br>地球の政府ではなく、登録した人間自身が作る名簿です。",
+rName:"氏名", rDob:"生年月日", rNation:"国籍", rPassport:"パスポート", rPassCountry:"発行国", rEmail:"メール", rRoot:"家族ルーツ", rNone:"—"},
+zh:{tagline:"没有人知道人类何时前往火星。<br>所以我们现在就注册 — 人类第一份火星公民名册。",
+count:function(n){return "已注册公民: " + n + "人";},
+formTitle:"火星公民注册", formDesc:"以地球身份（护照）为准，每人仅可领取一个ID。编号按注册顺序发放，家庭关联将成为人类家谱（根）的起点。",
+st1:"1 · 身份", st2:"2 · 账户", st3:"3 · 本人确认", st4:"4 · 发放",
+name:"姓名（护照拼写）", namePh:"例: DANNY KANG", dob:"出生日期", nation:"国籍（地球）", nationPh:"例: China",
+passportNo:"护照号码", passportPh:"例: E12345678", passCountry:"护照签发国", passCountryPh:"例: CHN", passExpiry:"护照到期日",
+email:"电子邮箱", emailPh:"you@example.com", root:"家庭根关联（可选）— 父母或配偶的 MARS ID", rootPh:"例: MARS-00000001（无则留空）",
+v1:"本人亲自申请，上述护照为本人所有。",
+v2:"同意一人一ID原则，不允许重复发放。",
+v3:"声明所填全部信息真实无误。",
+next:"下一步", back:"返回", issue:"发放我的 MARS ID",
+protoNote:"※ 原型说明: 记录仅保存在本设备中用于演示。正式版将采用中央服务器名册与护照NFC实物核验，可在全球查询与认证。",
+errName:"请输入姓名。", errDob:"请输入出生日期。", errNation:"请输入国籍。",
+errPassport:"请输入护照号码。", errPassCountry:"请输入护照签发国。", errPassExpiry:"请输入护照到期日。",
+errPassportExpired:"该护照已过期，请使用有效护照申请。",
+errEmail:"请检查电子邮箱。", errDupEmail:"该邮箱已发放过ID: ", errDupPassport:"该护照已发放过ID: ",
+errRoot:"在名册中找不到要关联的家庭ID: ", errVerify:"请确认全部三项声明。",
+status:"STATUS · PRE-SETTLER（预备公民）", saveCard:"保存卡片图片", again:"重新注册",
+rootsTitle:"🌳 家庭根", rootsLinked:function(id){return "已关联的根: <b>" + id + "</b> — 该公民已登记为上述ID的家人。";},
+registryTitle:"📜 公民名册（本设备）", registryEmpty:"尚无公民注册。来成为第一位公民吧。",
+footer:"MARS ID Registry — 人类火星时代的身份体系。<br>不由任何地球政府发放 — 由注册的人类自己建立的名册。",
+rName:"姓名", rDob:"出生日期", rNation:"国籍", rPassport:"护照", rPassCountry:"签发国", rEmail:"邮箱", rRoot:"家庭根", rNone:"—"},
+es:{tagline:"Nadie sabe cuándo irá la humanidad a Marte.<br>Por eso nos registramos ahora — el primer registro de ciudadanos de Marte.",
+count:function(n){return "Ciudadanos registrados: " + n;},
+formTitle:"Registro de Ciudadano de Marte", formDesc:"Un solo ID por persona, verificado con su identidad terrestre (pasaporte). Los números se asignan en orden de registro y los vínculos familiares forman la raíz del árbol genealógico humano.",
+st1:"1 · Identidad", st2:"2 · Cuenta", st3:"3 · Verificación", st4:"4 · Emisión",
+name:"Nombre completo (como en el pasaporte)", namePh:"ej. DANNY KANG", dob:"Fecha de nacimiento", nation:"Nacionalidad (Tierra)", nationPh:"ej. España",
+passportNo:"Número de pasaporte", passportPh:"ej. A12345678", passCountry:"País emisor del pasaporte", passCountryPh:"ej. ESP", passExpiry:"Vencimiento del pasaporte",
+email:"Correo electrónico", emailPh:"tu@ejemplo.com", root:"Vínculo raíz familiar (opcional) — MARS ID de padre/madre o cónyuge", rootPh:"ej. MARS-00000001 (déjelo vacío si no tiene)",
+v1:"Solicito en persona y el pasaporte indicado es mío.",
+v2:"Acepto el principio de un MARS ID por persona. No se permite el registro duplicado.",
+v3:"Declaro que toda la información ingresada es verdadera y correcta.",
+next:"Siguiente", back:"Atrás", issue:"Emitir mi MARS ID",
+protoNote:"※ Aviso de prototipo: los registros se guardan solo en este dispositivo como demostración. La versión oficial usará un registro central en servidor con verificación real de pasaporte/NFC, accesible en todo el mundo.",
+errName:"Ingrese su nombre completo.", errDob:"Ingrese su fecha de nacimiento.", errNation:"Ingrese su nacionalidad.",
+errPassport:"Ingrese su número de pasaporte.", errPassCountry:"Ingrese el país emisor.", errPassExpiry:"Ingrese el vencimiento del pasaporte.",
+errPassportExpired:"Este pasaporte ya venció. Use un pasaporte válido.",
+errEmail:"Verifique su correo electrónico.", errDupEmail:"Ya se emitió un ID para este correo: ", errDupPassport:"Ya se emitió un ID para este pasaporte: ",
+errRoot:"No se encontró el ID familiar a vincular: ", errVerify:"Confirme las tres declaraciones.",
+status:"STATUS · PRE-SETTLER (ciudadano preliminar)", saveCard:"Guardar imagen de la tarjeta", again:"Registrar otro",
+rootsTitle:"🌳 Raíz Familiar", rootsLinked:function(id){return "Raíz vinculada: <b>" + id + "</b> — registrado como familia de este ciudadano.";},
+registryTitle:"📜 Registro de Ciudadanos (este dispositivo)", registryEmpty:"Aún no hay ciudadanos registrados. Sea el primer ciudadano.",
+footer:"MARS ID Registry — el sistema de identidad para la era marciana de la humanidad.<br>No lo emite ningún gobierno de la Tierra — es un registro creado por los propios humanos registrados.",
+rName:"Nombre", rDob:"Nacimiento", rNation:"Nacionalidad", rPassport:"Pasaporte", rPassCountry:"País emisor", rEmail:"Correo", rRoot:"Raíz familiar", rNone:"—"},
+pt:{tagline:"Ninguém sabe quando a humanidade irá a Marte.<br>Por isso nos registramos agora — o primeiro registro de cidadãos de Marte.",
+count:function(n){return "Cidadãos registrados: " + n;},
+formTitle:"Registro de Cidadão de Marte", formDesc:"Um único ID por pessoa, verificado pela sua identidade na Terra (passaporte). Os números são emitidos por ordem de registro e os vínculos familiares formam a raiz da árvore genealógica humana.",
+st1:"1 · Identidade", st2:"2 · Conta", st3:"3 · Verificação", st4:"4 · Emissão",
+name:"Nome completo (como no passaporte)", namePh:"ex. DANNY KANG", dob:"Data de nascimento", nation:"Nacionalidade (Terra)", nationPh:"ex. Brasil",
+passportNo:"Número do passaporte", passportPh:"ex. AB123456", passCountry:"País emissor do passaporte", passCountryPh:"ex. BRA", passExpiry:"Validade do passaporte",
+email:"E-mail", emailPh:"voce@exemplo.com", root:"Vínculo de raiz familiar (opcional) — MARS ID de pai/mãe ou cônjuge", rootPh:"ex. MARS-00000001 (deixe vazio se não tiver)",
+v1:"Estou solicitando pessoalmente e o passaporte acima é meu.",
+v2:"Concordo com um MARS ID por pessoa. Registro duplicado não é permitido.",
+v3:"Declaro que todas as informações inseridas são verdadeiras e corretas.",
+next:"Próximo", back:"Voltar", issue:"Emitir meu MARS ID",
+protoNote:"※ Aviso de protótipo: os registros ficam apenas neste dispositivo, para demonstração. A versão oficial usará um registro central em servidor com verificação real de passaporte/NFC, acessível no mundo todo.",
+errName:"Digite seu nome completo.", errDob:"Digite sua data de nascimento.", errNation:"Digite sua nacionalidade.",
+errPassport:"Digite o número do passaporte.", errPassCountry:"Digite o país emissor.", errPassExpiry:"Digite a validade do passaporte.",
+errPassportExpired:"Este passaporte já venceu. Use um passaporte válido.",
+errEmail:"Verifique seu e-mail.", errDupEmail:"Já foi emitido um ID para este e-mail: ", errDupPassport:"Já foi emitido um ID para este passaporte: ",
+errRoot:"ID familiar não encontrado no registro: ", errVerify:"Confirme as três declarações.",
+status:"STATUS · PRE-SETTLER (cidadão preliminar)", saveCard:"Salvar imagem do cartão", again:"Registrar outro",
+rootsTitle:"🌳 Raiz Familiar", rootsLinked:function(id){return "Raiz vinculada: <b>" + id + "</b> — registrado como família deste cidadão.";},
+registryTitle:"📜 Registro de Cidadãos (este dispositivo)", registryEmpty:"Ainda não há cidadãos registrados. Seja o primeiro cidadão.",
+footer:"MARS ID Registry — o sistema de identidade para a era marciana da humanidade.<br>Não é emitido por nenhum governo da Terra — é um registro criado pelos próprios humanos registrados.",
+rName:"Nome", rDob:"Nascimento", rNation:"Nacionalidade", rPassport:"Passaporte", rPassCountry:"País emissor", rEmail:"E-mail", rRoot:"Raiz familiar", rNone:"—"},
+de:{tagline:"Niemand weiß, wann die Menschheit zum Mars aufbricht.<br>Darum registrieren wir uns jetzt — das erste Bürgerregister des Mars.",
+count:function(n){return "Registrierte Bürger: " + n;},
+formTitle:"Mars-Bürgerregistrierung", formDesc:"Nur eine ID pro Person, geprüft anhand Ihrer irdischen Identität (Reisepass). Nummern werden in Registrierungsreihenfolge vergeben, und Familienverbindungen bilden die Wurzel des menschlichen Stammbaums.",
+st1:"1 · Identität", st2:"2 · Konto", st3:"3 · Prüfung", st4:"4 · Ausgabe",
+name:"Vollständiger Name (wie im Reisepass)", namePh:"z. B. DANNY KANG", dob:"Geburtsdatum", nation:"Staatsangehörigkeit (Erde)", nationPh:"z. B. Deutschland",
+passportNo:"Reisepassnummer", passportPh:"z. B. C12345678", passCountry:"Ausstellungsland des Passes", passCountryPh:"z. B. DEU", passExpiry:"Gültigkeit des Reisepasses",
+email:"E-Mail", emailPh:"sie@beispiel.com", root:"Familienwurzel-Verknüpfung (optional) — MARS ID eines Elternteils oder Partners", rootPh:"z. B. MARS-00000001 (sonst leer lassen)",
+v1:"Ich stelle den Antrag persönlich, und der oben genannte Reisepass gehört mir.",
+v2:"Ich stimme einer MARS ID pro Person zu. Doppelte Registrierung ist nicht erlaubt.",
+v3:"Ich erkläre, dass alle Angaben wahr und richtig sind.",
+next:"Weiter", back:"Zurück", issue:"Meine MARS ID ausstellen",
+protoNote:"※ Prototyp-Hinweis: Die Daten werden nur auf diesem Gerät zur Demonstration gespeichert. Die offizielle Version nutzt ein zentrales Server-Register mit echter Pass-/NFC-Prüfung, weltweit abrufbar.",
+errName:"Bitte geben Sie Ihren vollständigen Namen ein.", errDob:"Bitte geben Sie Ihr Geburtsdatum ein.", errNation:"Bitte geben Sie Ihre Staatsangehörigkeit ein.",
+errPassport:"Bitte geben Sie Ihre Reisepassnummer ein.", errPassCountry:"Bitte geben Sie das Ausstellungsland ein.", errPassExpiry:"Bitte geben Sie die Passgültigkeit ein.",
+errPassportExpired:"Dieser Reisepass ist bereits abgelaufen. Bitte verwenden Sie einen gültigen Pass.",
+errEmail:"Bitte prüfen Sie Ihre E-Mail-Adresse.", errDupEmail:"Für diese E-Mail wurde bereits eine ID ausgestellt: ", errDupPassport:"Für diesen Reisepass wurde bereits eine ID ausgestellt: ",
+errRoot:"Die zu verknüpfende Familien-ID wurde nicht gefunden: ", errVerify:"Bitte bestätigen Sie alle drei Erklärungen.",
+status:"STATUS · PRE-SETTLER (Vorläufiger Bürger)", saveCard:"Kartenbild speichern", again:"Weitere Registrierung",
+rootsTitle:"🌳 Familienwurzel", rootsLinked:function(id){return "Verknüpfte Wurzel: <b>" + id + "</b> — registriert als Familie dieses Bürgers.";},
+registryTitle:"📜 Bürgerregister (dieses Gerät)", registryEmpty:"Noch keine Bürger registriert. Werden Sie der erste Bürger.",
+footer:"MARS ID Registry — das Identitätssystem für das Mars-Zeitalter der Menschheit.<br>Von keiner irdischen Regierung ausgestellt — ein Register, geschaffen von den registrierten Menschen selbst.",
+rName:"Name", rDob:"Geburtsdatum", rNation:"Nationalität", rPassport:"Reisepass", rPassCountry:"Ausstellungsland", rEmail:"E-Mail", rRoot:"Familienwurzel", rNone:"—"},
+fr:{tagline:"Personne ne sait quand l'humanité partira pour Mars.<br>Alors nous nous enregistrons dès maintenant — le premier registre de citoyens de Mars.",
+count:function(n){return "Citoyens enregistrés : " + n;},
+formTitle:"Enregistrement de citoyen de Mars", formDesc:"Un seul ID par personne, vérifié par votre identité terrestre (passeport). Les numéros sont attribués dans l'ordre d'enregistrement, et les liens familiaux forment la racine de l'arbre généalogique humain.",
+st1:"1 · Identité", st2:"2 · Compte", st3:"3 · Vérification", st4:"4 · Délivrance",
+name:"Nom complet (comme sur le passeport)", namePh:"ex. DANNY KANG", dob:"Date de naissance", nation:"Nationalité (Terre)", nationPh:"ex. France",
+passportNo:"Numéro de passeport", passportPh:"ex. 12AB34567", passCountry:"Pays de délivrance du passeport", passCountryPh:"ex. FRA", passExpiry:"Expiration du passeport",
+email:"E-mail", emailPh:"vous@exemple.com", root:"Lien racine familiale (optionnel) — MARS ID d'un parent ou du conjoint", rootPh:"ex. MARS-00000001 (laisser vide sinon)",
+v1:"Je fais cette demande en personne et le passeport ci-dessus est le mien.",
+v2:"J'accepte un seul MARS ID par personne. L'enregistrement en double n'est pas autorisé.",
+v3:"Je déclare que toutes les informations saisies sont vraies et exactes.",
+next:"Suivant", back:"Retour", issue:"Délivrer mon MARS ID",
+protoNote:"※ Avis prototype : les données sont conservées uniquement sur cet appareil, à titre de démonstration. La version officielle utilisera un registre central sur serveur avec vérification réelle du passeport/NFC, accessible dans le monde entier.",
+errName:"Veuillez saisir votre nom complet.", errDob:"Veuillez saisir votre date de naissance.", errNation:"Veuillez saisir votre nationalité.",
+errPassport:"Veuillez saisir votre numéro de passeport.", errPassCountry:"Veuillez saisir le pays de délivrance.", errPassExpiry:"Veuillez saisir l'expiration du passeport.",
+errPassportExpired:"Ce passeport est déjà expiré. Veuillez utiliser un passeport valide.",
+errEmail:"Veuillez vérifier votre e-mail.", errDupEmail:"Un ID a déjà été délivré pour cet e-mail : ", errDupPassport:"Un ID a déjà été délivré pour ce passeport : ",
+errRoot:"ID familial introuvable dans le registre : ", errVerify:"Veuillez confirmer les trois déclarations.",
+status:"STATUS · PRE-SETTLER (citoyen préliminaire)", saveCard:"Enregistrer l'image de la carte", again:"Nouvel enregistrement",
+rootsTitle:"🌳 Racine Familiale", rootsLinked:function(id){return "Racine liée : <b>" + id + "</b> — enregistré comme famille de ce citoyen.";},
+registryTitle:"📜 Registre des citoyens (cet appareil)", registryEmpty:"Aucun citoyen enregistré pour le moment. Devenez le premier citoyen.",
+footer:"MARS ID Registry — le système d'identité pour l'ère martienne de l'humanité.<br>Délivré par aucun gouvernement terrestre — un registre créé par les humains eux-mêmes.",
+rName:"Nom", rDob:"Naissance", rNation:"Nationalité", rPassport:"Passeport", rPassCountry:"Pays de délivrance", rEmail:"E-mail", rRoot:"Racine familiale", rNone:"—"}
+};
+var SECT = {
+en:{nNews:"🚀 Mars News", nStory:"🔴 Mars Stories", nLife:"🏠 Living on Mars", nKit:"🎒 Mars Kits", nReg:"🪪 Register",
+newsTitle:"🚀 Mars News", newsLede:"What Elon Musk and SpaceX are actually doing about Mars — checked facts, not rumors.",
+storyTitle:"🔴 Mars Stories", storyLede:"The red planet, by the numbers. Everything a future citizen should know.",
+lifeTitle:"🏠 Living on Mars", lifeLede:"No air, no mercy — and still, people are planning to live there. Here is how daily life would actually work.",
+kitTitle:"🎒 Mars Kits", kitLede:"Everything a Mars citizen needs, in one box. Registration is free — the kit is how you get ready.",
+kitSoon:"Coming soon"},
+ko:{nNews:"🚀 화성 뉴스", nStory:"🔴 화성 이야기", nLife:"🏠 화성에서 살기", nKit:"🎒 화성 키트", nReg:"🪪 시민 등록",
+newsTitle:"🚀 화성 뉴스", newsLede:"일론 머스크와 스페이스X가 화성으로 실제로 하고 있는 일 — 소문이 아니라 확인된 사실만.",
+storyTitle:"🔴 화성 이야기", storyLede:"숫자로 보는 붉은 행성. 미래의 화성 시민이라면 알아야 할 것들.",
+lifeTitle:"🏠 화성에서 살기", lifeLede:"공기도 없고 자비도 없는 곳 — 그런데도 사람들은 거기 살 준비를 하고 있어. 실제 하루가 어떻게 돌아가는지 보자.",
+kitTitle:"🎒 화성 키트", kitLede:"화성 시민에게 필요한 모든 것을 한 상자에. 등록은 무료 — 키트는 준비하는 방법이야.",
+kitSoon:"출시 준비 중"},
+ja:{nNews:"🚀 火星ニュース", nStory:"🔴 火星の話", nLife:"🏠 火星で暮らす", nKit:"🎒 火星キット", nReg:"🪪 市民登録",
+newsTitle:"🚀 火星ニュース", newsLede:"イーロン・マスクとSpaceXが火星に向けて実際にやっていること — 噂ではなく確認済みの事実。",
+storyTitle:"🔴 火星の話", storyLede:"数字で見る赤い惑星。未来の火星市民が知っておくべきこと。",
+lifeTitle:"🏠 火星で暮らす", lifeLede:"空気も容赦もない場所 — それでも人々は移住の準備をしている。実際の日常はこうなる。",
+kitTitle:"🎒 火星キット", kitLede:"火星市民に必要なものを一箱に。登録は無料 — キットはその準備。",
+kitSoon:"近日発売"},
+zh:{nNews:"🚀 火星新闻", nStory:"🔴 火星故事", nLife:"🏠 在火星生活", nKit:"🎒 火星套装", nReg:"🪪 公民注册",
+newsTitle:"🚀 火星新闻", newsLede:"埃隆·马斯克和SpaceX为火星实际在做的事情 — 只有核实过的事实，没有谣言。",
+storyTitle:"🔴 火星故事", storyLede:"用数字看这颗红色星球。未来火星公民应该知道的一切。",
+lifeTitle:"🏠 在火星生活", lifeLede:"没有空气，毫不留情 — 但人们仍在准备去那里生活。真实的日常会是这样。",
+kitTitle:"🎒 火星套装", kitLede:"火星公民需要的一切，一箱装好。注册免费 — 套装是你的准备方式。",
+kitSoon:"即将推出"},
+es:{nNews:"🚀 Noticias de Marte", nStory:"🔴 Historias de Marte", nLife:"🏠 Vivir en Marte", nKit:"🎒 Kits de Marte", nReg:"🪪 Registrarse",
+newsTitle:"🚀 Noticias de Marte", newsLede:"Lo que Elon Musk y SpaceX están haciendo realmente por Marte — hechos verificados, no rumores.",
+storyTitle:"🔴 Historias de Marte", storyLede:"El planeta rojo en números. Todo lo que un futuro ciudadano debería saber.",
+lifeTitle:"🏠 Vivir en Marte", lifeLede:"Sin aire y sin piedad — y aun así, la gente se prepara para vivir allí. Así sería la vida diaria.",
+kitTitle:"🎒 Kits de Marte", kitLede:"Todo lo que un ciudadano de Marte necesita, en una caja. El registro es gratis — el kit es tu preparación.",
+kitSoon:"Próximamente"},
+pt:{nNews:"🚀 Notícias de Marte", nStory:"🔴 Histórias de Marte", nLife:"🏠 Viver em Marte", nKit:"🎒 Kits de Marte", nReg:"🪪 Registrar-se",
+newsTitle:"🚀 Notícias de Marte", newsLede:"O que Elon Musk e a SpaceX estão realmente fazendo por Marte — fatos verificados, não rumores.",
+storyTitle:"🔴 Histórias de Marte", storyLede:"O planeta vermelho em números. Tudo o que um futuro cidadão deveria saber.",
+lifeTitle:"🏠 Viver em Marte", lifeLede:"Sem ar e sem piedade — e mesmo assim, as pessoas se preparam para viver lá. Assim seria o dia a dia.",
+kitTitle:"🎒 Kits de Marte", kitLede:"Tudo o que um cidadão de Marte precisa, em uma caixa. O registro é grátis — o kit é a sua preparação.",
+kitSoon:"Em breve"},
+de:{nNews:"🚀 Mars-Nachrichten", nStory:"🔴 Mars-Geschichten", nLife:"🏠 Leben auf dem Mars", nKit:"🎒 Mars-Kits", nReg:"🪪 Registrieren",
+newsTitle:"🚀 Mars-Nachrichten", newsLede:"Was Elon Musk und SpaceX tatsächlich für den Mars tun — geprüfte Fakten, keine Gerüchte.",
+storyTitle:"🔴 Mars-Geschichten", storyLede:"Der rote Planet in Zahlen. Alles, was ein zukünftiger Bürger wissen sollte.",
+lifeTitle:"🏠 Leben auf dem Mars", lifeLede:"Keine Luft, keine Gnade — und trotzdem bereiten sich Menschen darauf vor, dort zu leben. So sähe der Alltag aus.",
+kitTitle:"🎒 Mars-Kits", kitLede:"Alles, was ein Mars-Bürger braucht, in einer Box. Die Registrierung ist kostenlos — das Kit ist deine Vorbereitung.",
+kitSoon:"Demnächst verfügbar"},
+fr:{nNews:"🚀 Actualités Mars", nStory:"🔴 Histoires de Mars", nLife:"🏠 Vivre sur Mars", nKit:"🎒 Kits Mars", nReg:"🪪 S'enregistrer",
+newsTitle:"🚀 Actualités Mars", newsLede:"Ce qu'Elon Musk et SpaceX font réellement pour Mars — des faits vérifiés, pas des rumeurs.",
+storyTitle:"🔴 Histoires de Mars", storyLede:"La planète rouge en chiffres. Tout ce qu'un futur citoyen devrait savoir.",
+lifeTitle:"🏠 Vivre sur Mars", lifeLede:"Pas d'air, pas de pitié — et pourtant, des gens se préparent à y vivre. Voici à quoi ressemblerait le quotidien.",
+kitTitle:"🎒 Kits Mars", kitLede:"Tout ce qu'il faut à un citoyen de Mars, dans une boîte. L'enregistrement est gratuit — le kit, c'est ta préparation.",
+kitSoon:"Bientôt disponible"}
+};
+</script>
+
+<script>
+"use strict";
+var NEWS = [
+{tag:{ko:"STARSHIP", en:"STARSHIP"}, date:"2026.11.14",
+ ko:{t:"스타십, 발사 타워에 처음으로 '잡히다'", b:"11월 13일 이륙한 스타십 15차 비행에서, 우주선(Ship 42)이 약 22시간 반 동안 지구 궤도를 14바퀴 돈 뒤 발사 타워로 돌아와 타워 팔에 그대로 잡혔다. 로켓을 버리지 않고 통째로 회수하는 시대가 한 걸음 가까워진 순간. 화성행은 '한 번 쓰고 버리는 로켓'으로는 불가능하기 때문에, 이 회수 기술이 화성 계획의 핵심이다.", s:"출처: SpaceX 비행 기록 / NASASpaceflight (2026.11)"},
+ en:{t:"Starship gets caught by its own launch tower — a first", b:"On Flight 15 (launched Nov 13), Ship 42 circled Earth 14 times over about 22.5 hours, then flew back to the launch tower and was caught by its arms. Nothing this big has ever been recovered whole. Mars only works with rockets you don't throw away — this catch is the technology the whole Mars plan stands on.", s:"Source: SpaceX flight record / NASASpaceflight (Nov 2026)"}},
+{tag:{ko:"궤도 도달", en:"ORBIT"}, date:"2026.09.28",
+ ko:{t:"스타십, 드디어 지구 궤도에 오르다", b:"9월 28일 14차 비행에서 스타십이 사상 처음으로 지구 궤도에 도달했고, 스타링크 V3 위성 26기를 펼쳐 놓았다. 그전까지 13번의 비행은 모두 궤도 아래에서 끝났다. 화성으로 가려면 먼저 궤도에 안정적으로 오르는 것부터 — 그 첫 관문을 지난 셈이다.", s:"출처: SpaceX (2026.09)"},
+ en:{t:"Starship finally reaches orbit", b:"On September 28, Flight 14 put Starship into Earth orbit for the first time and deployed 26 Starlink V3 satellites. The previous 13 flights all ended below orbit. Every road to Mars starts with reliably reaching orbit — that gate is now open.", s:"Source: SpaceX (Sep 2026)"}},
+{tag:{ko:"머스크 발언", en:"MUSK SAYS"}, date:"2026.11.18",
+ ko:{t:"머스크: '연간 100만 톤을 궤도로' — 달과 화성에 자급 도시를", b:"머스크가 11월 18일, 달과 화성에 자급자족 도시를 짓기 위해 연간 약 100만 톤(메가톤)의 화물을 궤도에 올려야 한다고 밝혔다. 스타십 1회 100톤 기준으로 연 1만 회 비행에 해당하는 규모다. 아직은 '계획'의 숫자지만, 도시를 짓겠다는 방향 자체는 한 번도 바뀐 적이 없다.", s:"출처: Elon Musk, X (2026.11.18)"},
+ en:{t:"Musk: 'A megaton a year to orbit' — for self-sustaining cities on the Moon and Mars", b:"On Nov 18, Musk put a number on the ambition: roughly one million tons of cargo to orbit per year to build self-sustaining cities on the Moon and Mars. At 100 tons per Starship, that's about 10,000 flights a year. It's a plan, not a rate — but the direction has never changed.", s:"Source: Elon Musk, X (Nov 18, 2026)"}},
+{tag:{ko:"일정 변경", en:"TIMELINE"}, date:"2026.02",
+ ko:{t:"화성은 연기, 취소는 아니다 — 달 먼저, 화성은 5~7년", b:"2026년 2월, 머스크는 스페이스X의 우선순위를 '달의 자급 도시'로 먼저 돌린다고 발표했다. 이유는 단순하다 — 달은 10일에 한 번 쏠 수 있고 이틀이면 가지만, 화성은 26개월에 한 번 창이 열리고 6개월이 걸린다. 대신 화성 화물 비행은 2028년부터, 화성 도시는 5~7년 안에 시작한다는 게 현재 공식 일정이다.", s:"출처: SpaceX 화성 페이지 / Musk 발언 (2026.02)"},
+ en:{t:"Mars delayed, not cancelled — Moon first, Mars in 5–7 years", b:"In February 2026, Musk shifted SpaceX's priority to a self-growing city on the Moon first. The logic: the Moon allows launches every 10 days with a 2-day trip, while Mars windows open every 26 months with a 6-month trip. The current official line: Mars cargo flights from 2028, a Mars city starting in about 5 to 7 years.", s:"Source: SpaceX Mars page / Musk (Feb 2026)"}},
+{tag:{ko:"남은 숙제", en:"THE HARD PART"}, date:"2026",
+ ko:{t:"화성행의 진짜 관문: 궤도 급유", b:"스타십이 화성까지 가려면 지구 궤도에서 연료를 다시 채워야 한다. 우주선끼리 연료를 주고받는 '궤도 급유'는 아직 인류가 해본 적이 없다. 머스크 본인도 화성 일정을 이 기술에 묶어 두었다. 다음 화성 창은 2028년 말 — 그때까지 급유가 성공하느냐가 모든 일정을 결정한다.", s:"출처: SpaceX / Space.com 분석 (2026)"},
+ en:{t:"The real gate to Mars: refueling in orbit", b:"To reach Mars, Starship must refill its tanks in Earth orbit — ship-to-ship propellant transfer, something humanity has never done. Musk himself has tied the Mars schedule to it. The next Mars window opens in late 2028, and whether refueling works by then decides everything.", s:"Source: SpaceX / Space.com analysis (2026)"}},
+{tag:{ko:"장기 목표", en:"THE GOAL"}, date:"2050",
+ ko:{t:"최종 목표: 100만 명이 자급자족하는 화성 도시", b:"머스크의 최종 그림은 스타십 1,000척으로 100만 명을 화성에 보내 자급자족 도시를 만드는 것이다. 돌아올 연료는 화성 현지에서 물 얼음과 이산화탄소로 직접 만든다. 그래서 이 등록부가 존재한다 — 도시가 생기면, 시민 명부가 필요해지니까.", s:"출처: SpaceX Mars 프로그램"},
+ en:{t:"The end goal: a self-sustaining Mars city of one million people", b:"Musk's endgame is a fleet of about 1,000 Starships carrying a million people to a self-sustaining Mars city, with return fuel made on Mars from water ice and CO₂. That's why this registry exists — when the city comes, it will need a citizen roll.", s:"Source: SpaceX Mars program"}}
+];
+var FACTS = [
+{big:"24h 37m", ko:"화성의 하루(1 sol). 지구보다 37분 길다 — 화성 시계는 따로 필요하다.", en:"One day on Mars (a sol). 37 minutes longer than Earth's — Mars needs its own clock."},
+{big:"687일", ko:"화성의 1년. 계절도 지구의 두 배로 길다.", en:"days in a Mars year. Seasons last twice as long, too."},
+{big:"38%", ko:"화성의 중력은 지구의 38%. 가볍게 뛰지만, 뼈와 근육은 약해진다.", en:"of Earth's gravity. You'll jump higher — but your bones and muscles will weaken."},
+{big:"-63°C", ko:"평균 기온. 가장 따뜻한 여름 한낮에도 20°C를 넘기 어렵다.", en:"average temperature. Even a warm summer noon rarely passes 20°C."},
+{big:"22km", ko:"올림푸스 몬스 — 태양계에서 가장 큰 화산. 에베레스트의 약 2.5배.", en:"Olympus Mons — the largest volcano in the solar system, about 2.5× Everest."},
+{big:"파란 노을", ko:"화성의 석양은 파랗다. 미세한 먼지가 붉은빛을 걸러내기 때문이다.", en:"Sunsets on Mars are blue — fine dust filters the red light out."},
+{big:"4~24분", ko:"지구와의 전파 지연(편도). 화성과는 실시간 통화가 불가능하다.", en:"one-way radio delay to Earth. No live conversation with Earth is possible."},
+{big:"물 얼음", ko:"극지방과 지하에 물 얼음이 있다. 마실 물과 돌아올 연료의 재료다.", en:"Water ice sits at the poles and underground — drinking water, and the makings of return fuel."}
+];
+var LIFE = [
+{tag:{ko:"집", en:"HOME"},
+ ko:{t:"집은 지하에 짓는다", b:"화성 표면은 방사선이 그대로 내리쬔다. 그래서 첫 도시들은 땅속, 혹은 오래된 용암 동굴 안에 지어질 가능성이 크다. 흙과 바위 몇 미터가 가장 싸고 확실한 방사선 차폐막이기 때문이다. 창문 대신 화면으로 바깥을 보는 집 — 그게 화성 1세대의 집이다."},
+ en:{t:"Homes will be built underground", b:"The Martian surface is bathed in radiation, so the first cities will likely sit underground or inside ancient lava tubes — a few meters of rock is the cheapest, surest radiation shield there is. Homes with screens instead of windows: that's first-generation Mars housing."}},
+{tag:{ko:"공기", en:"AIR"},
+ ko:{t:"숨 쉬는 공기는 현지에서 만든다", b:"화성 대기의 95%는 이산화탄소다. NASA의 MOXIE 실험은 이미 화성에서 이산화탄소를 산소로 바꾸는 데 성공했다. 큰 공장 규모의 설비가 돌아가면, 사람은 물론 로켓이 지구로 돌아올 연료(메탄+산소)까지 현지에서 만들 수 있다."},
+ en:{t:"The air you breathe will be made on site", b:"Mars' atmosphere is 95% CO₂. NASA's MOXIE experiment already turned Martian CO₂ into oxygen. Scaled up, the same plants can make breathing oxygen — and even the methane and oxygen fuel for the trip back to Earth."}},
+{tag:{ko:"먹는 것", en:"FOOD"},
+ ko:{t:"식량은 온실에서, 고기는 귀하게", b:"화성 흙에는 식물이 자라는 데 해로운 성분(과염소산염)이 있어 씻어내야 하고, 물과 빛은 전부 인공으로 공급한다. 초기 식단은 감자·잎채소·콩 같은 온실 작물 중심이 되고, 고기는 지구에서 온 귀한 식재료가 된다. 화성에서 가장 비싼 음식은 스테이크가 될 것이다."},
+ en:{t:"Food grows in greenhouses; meat becomes a luxury", b:"Martian soil contains perchlorates that must be washed out before anything grows, and all water and light are artificial. Early diets center on greenhouse crops — potatoes, greens, beans — while meat arrives from Earth as a rare luxury. The most expensive dish on Mars will be a steak."}},
+{tag:{ko:"하루", en:"A DAY"},
+ ko:{t:"37분 긴 하루, 24분 늦는 답장", b:"화성의 하루는 24시간 37분이라 생활 리듬이 매일 조금씩 밀린다. 지구 가족과의 메시지는 편도 4~24분 지연 — 대화가 아니라 편지를 주고받는 생활이다. 이 고립감이야말로 화성 생활의 진짜 적이라, 시민 커뮤니티와 가족의 연결이 기술만큼 중요해진다."},
+ en:{t:"A day 37 minutes longer, replies 24 minutes late", b:"With a 24h 37m day, your rhythm drifts a little every day. Messages to family on Earth take 4–24 minutes one way — not conversation, but letters. That isolation is the real enemy of Mars life, which is why citizen community and family ties matter as much as the technology."}},
+{tag:{ko:"일", en:"WORK"},
+ ko:{t:"화성의 첫 직업들", b:"초기 화성에서 가장 귀한 사람은 엔지니어, 의사, 식물 재배자, 그리고 무엇이든 고치는 수리공이다. 산소 공장, 물 재활용, 온실, 발전 — 도시의 생명 유지 장치를 돌리는 일이 곧 일이다. 행정과 시민 기록을 맡을 사람도 필요하다. 등록부가 먼저 존재해야 하는 이유다."},
+ en:{t:"The first jobs on Mars", b:"The most valuable people in early Mars: engineers, doctors, growers, and fixers of everything. Running the life-support of a city — oxygen plants, water recycling, greenhouses, power — is the job. And someone has to keep the citizen records. Which is why the registry comes first."}}
+];
+var KITS = [
+{name:{ko:"시티즌 키트", en:"Citizen Kit"}, price:"$49", hot:false,
+ ko:["실물 칩 ID 카드 (NFC — 복사 방지)", "시민 인증서 (등록 번호 각인)", "Mars ID 시민 패치", "가족 뿌리 연결 카드"],
+ en:["Physical chip ID card (NFC — copy-proof)", "Citizen certificate (engraved registry number)", "Mars ID citizen patch", "Family Root link card"]},
+{name:{ko:"파이오니어 키트", en:"Pioneer Kit"}, price:"$129", hot:true,
+ ko:["시티즌 키트 전부 포함", "화성 생활 핸드북 (생존·생활 가이드)", "화성 지도 포스터 (착륙 후보지 표시)", "가족 가계도 인쇄본", "파이오니어 전용 번호 대역 우선 배정"],
+ en:["Everything in the Citizen Kit", "Mars Living Handbook (survival & daily life guide)", "Mars map poster (landing candidate sites marked)", "Printed family tree sheet", "Priority allocation in the Pioneer number range"]},
+{name:{ko:"파운더 키트", en:"Founder Kit"}, price:"$299", hot:false,
+ ko:["파이오니어 키트 전부 포함", "한정판 메탈 ID 카드 (일련번호 각인)", "창립 시민 명부(인쇄본)에 이름 수록", "화성 도시 건설 서포터 인증서"],
+ en:["Everything in the Pioneer Kit", "Limited metal ID card (serial engraved)", "Name printed in the Founders' Registry book", "Mars City Builder supporter certificate"]}
+];
+</script>
+
+<script>
+"use strict";
+function $(id){ return document.getElementById(id); }
+var LS_KEY = "marsIdCitizensV2", SEQ_KEY = "marsIdSeqV2", LANG_KEY = "marsIdLang";
+var lang = localStorage.getItem(LANG_KEY) || "en";
+if(!I18N[lang]) lang = "en";
+function T(){ return I18N[lang]; }
+function S(){ return SECT[lang] || SECT.en; }
+function bodyLang(){ return lang === "ko" ? "ko" : "en"; }
+
+function loadCitizens(){ try{ return JSON.parse(localStorage.getItem(LS_KEY) || "[]"); }catch(e){ return []; } }
+function saveCitizens(list){ localStorage.setItem(LS_KEY, JSON.stringify(list)); }
+function pad(n){ return String(n).padStart(8, "0"); }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function sha256hex(str){
+  var enc = new TextEncoder().encode(str);
+  return crypto.subtle.digest("SHA-256", enc).then(function(buf){
+    return Array.prototype.map.call(new Uint8Array(buf), function(b){ return b.toString(16).padStart(2, "0"); }).join("");
+  });
+}
+function maskPassport(p){
+  if(p.length <= 3) return "***";
+  return p.slice(0, 2) + "*".repeat(Math.max(1, p.length - 3)) + p.slice(-1);
+}
+
+var draft = {};
+var currentCitizen = null;
+
+function applyLang(){
+  var t = T(), s = S();
+  document.documentElement.lang = lang;
+  $("langSel").value = lang;
+  $("tTagline").innerHTML = t.tagline;
+  $("nNews").textContent = s.nNews; $("nStory").textContent = s.nStory; $("nLife").textContent = s.nLife;
+  $("nKit").textContent = s.nKit; $("nReg").textContent = s.nReg;
+  $("tNewsTitle").textContent = s.newsTitle; $("tNewsLede").textContent = s.newsLede;
+  $("tStoryTitle").textContent = s.storyTitle; $("tStoryLede").textContent = s.storyLede;
+  $("tLifeTitle").textContent = s.lifeTitle; $("tLifeLede").textContent = s.lifeLede;
+  $("tKitTitle").textContent = s.kitTitle; $("tKitLede").textContent = s.kitLede;
+  $("tFormTitle").textContent = t.formTitle; $("tFormDesc").textContent = t.formDesc;
+  $("st1").textContent = t.st1; $("st2").textContent = t.st2; $("st3").textContent = t.st3; $("st4").textContent = t.st4;
+  $("tName").textContent = t.name; $("fName").placeholder = t.namePh;
+  $("tDob").textContent = t.dob;
+  $("tNation").textContent = t.nation; $("fNation").placeholder = t.nationPh;
+  $("tPassportNo").textContent = t.passportNo; $("fPassport").placeholder = t.passportPh;
+  $("tPassportCountry").textContent = t.passCountry; $("fPassCountry").placeholder = t.passCountryPh;
+  $("tPassportExpiry").textContent = t.passExpiry;
+  $("tEmail").textContent = t.email; $("fEmail").placeholder = t.emailPh;
+  $("tRoot").textContent = t.root; $("fRoot").placeholder = t.rootPh;
+  $("tV1").textContent = t.v1; $("tV2").textContent = t.v2; $("tV3").textContent = t.v3;
+  $("next1").textContent = t.next; $("next2").textContent = t.next; $("next3").textContent = t.next;
+  $("back2").textContent = t.back; $("back3").textContent = t.back; $("back4").textContent = t.back;
+  $("issueBtn").textContent = t.issue;
+  $("tProtoNote").textContent = t.protoNote;
+  $("tRootsTitle").textContent = t.rootsTitle;
+  $("tRegistryTitle").textContent = t.registryTitle;
+  $("tFooter").innerHTML = t.footer;
+  $("cStatus").textContent = t.status;
+  $("saveCardBtn").textContent = t.saveCard; $("againBtn").textContent = t.again;
+  renderContent();
+  renderRegistry();
+  updateCount();
+  if(currentCitizen) fillRoots(currentCitizen);
+}
+
+function renderContent(){
+  var bl = bodyLang(), s = S();
+  var nf = $("newsFeed"); nf.innerHTML = "";
+  var liveBox = document.createElement("div"); liveBox.id = "liveFeed";
+  liveBox.style.display = "flex"; liveBox.style.flexDirection = "column"; liveBox.style.gap = "12px";
+  nf.appendChild(liveBox);
+  renderLive();
+  NEWS.forEach(function(n){
+    var c = n[bl];
+    var d = document.createElement("article"); d.className = "story";
+    d.innerHTML = '<span class="tag">' + escapeHtml(n.tag[bl]) + '</span> <span class="tag alt">' + escapeHtml(n.date) + '</span>' +
+      '<h3>' + escapeHtml(c.t) + '</h3><p>' + escapeHtml(c.b) + '</p><div class="src">' + escapeHtml(c.s) + '</div>';
+    nf.appendChild(d);
+  });
+  var fg = $("factGrid"); fg.innerHTML = "";
+  FACTS.forEach(function(f){
+    var d = document.createElement("div"); d.className = "fact";
+    d.innerHTML = '<div class="big">' + escapeHtml(f.big) + '</div><div class="cap">' + escapeHtml(f[bl]) + '</div>';
+    fg.appendChild(d);
+  });
+  var lf = $("lifeFeed"); lf.innerHTML = "";
+  LIFE.forEach(function(n){
+    var c = n[bl];
+    var d = document.createElement("article"); d.className = "story";
+    d.innerHTML = '<span class="tag alt">' + escapeHtml(n.tag[bl]) + '</span>' +
+      '<h3>' + escapeHtml(c.t) + '</h3><p>' + escapeHtml(c.b) + '</p>';
+    lf.appendChild(d);
+  });
+  var kl = $("kitList"); kl.innerHTML = "";
+  KITS.forEach(function(k){
+    var d = document.createElement("div"); d.className = "kit" + (k.hot ? " hot" : "");
+    var items = k[bl].map(function(i){ return "<li>" + escapeHtml(i) + "</li>"; }).join("");
+    d.innerHTML = '<div class="khead"><h3>' + escapeHtml(k.name[bl]) + '</h3><div class="price">' + escapeHtml(k.price) + '</div></div>' +
+      '<ul>' + items + '</ul><button class="kbtn" disabled>' + escapeHtml(s.kitSoon) + '</button>';
+    kl.appendChild(d);
+  });
+}
+
+function updateCount(){ $("countBadge").textContent = T().count(loadCitizens().length); }
+
+function renderRegistry(){
+  var t = T(), list = loadCitizens(), box = $("regList");
+  box.innerHTML = "";
+  if(!list.length){
+    var p = document.createElement("p"); p.className = "note"; p.textContent = t.registryEmpty; box.appendChild(p); return;
+  }
+  list.slice().reverse().forEach(function(c){
+    var d = document.createElement("div"); d.className = "reg-item";
+    d.innerHTML = '<span><span class="no">' + escapeHtml(c.id) + '</span> · ' + escapeHtml(c.name) + '</span>' +
+      '<span class="meta">' + escapeHtml(c.nation) + '<br>' + escapeHtml(c.date) + '</span>';
+    box.appendChild(d);
+  });
+}
+
+function goStep(n){
+  [1,2,3,4].forEach(function(i){
+    $("step" + i).classList.toggle("hidden", i !== n);
+    var st = $("st" + i);
+    st.classList.toggle("on", i === n);
+    st.classList.toggle("done", i < n);
+  });
+  if(n === 4) renderReview();
+  $("register").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function renderReview(){
+  var t = T();
+  var rows = [
+    [t.rName, draft.name], [t.rDob, draft.dob], [t.rNation, draft.nation],
+    [t.rPassport, maskPassport(draft.passport)], [t.rPassCountry, draft.passCountry],
+    [t.rEmail, draft.email], [t.rRoot, draft.root || t.rNone]
+  ];
+  $("reviewBox").innerHTML = rows.map(function(r){
+    return '<div class="rrow"><span class="rk">' + escapeHtml(r[0]) + '</span><span class="rv">' + escapeHtml(r[1]) + '</span></div>';
+  }).join("");
+}
+
+$("next1").addEventListener("click", function(){
+  var t = T(), err = $("err1"); err.textContent = "";
+  draft.name = $("fName").value.trim();
+  draft.dob = $("fDob").value;
+  draft.nation = $("fNation").value.trim();
+  draft.passport = $("fPassport").value.trim().toUpperCase();
+  draft.passCountry = $("fPassCountry").value.trim().toUpperCase();
+  draft.passExpiry = $("fPassExpiry").value;
+  if(!draft.name){ err.textContent = t.errName; return; }
+  if(!draft.dob){ err.textContent = t.errDob; return; }
+  if(!draft.nation){ err.textContent = t.errNation; return; }
+  if(!draft.passport){ err.textContent = t.errPassport; return; }
+  if(!draft.passCountry){ err.textContent = t.errPassCountry; return; }
+  if(!draft.passExpiry){ err.textContent = t.errPassExpiry; return; }
+  var today = new Date(); today.setHours(0,0,0,0);
+  if(new Date(draft.passExpiry + "T00:00:00") < today){ err.textContent = t.errPassportExpired; return; }
+  goStep(2);
+});
+$("back2").addEventListener("click", function(){ goStep(1); });
+$("next2").addEventListener("click", function(){
+  var t = T(), err = $("err2"); err.textContent = "";
+  draft.email = $("fEmail").value.trim().toLowerCase();
+  draft.root = $("fRoot").value.trim().toUpperCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email)){ err.textContent = t.errEmail; return; }
+  var list = loadCitizens();
+  var dupE = list.find(function(c){ return c.email === draft.email; });
+  if(dupE){ err.textContent = t.errDupEmail + dupE.id; return; }
+  if(draft.root){
+    var found = list.some(function(c){ return c.id === draft.root; });
+    if(!found){ err.textContent = t.errRoot + draft.root; return; }
+  }
+  goStep(3);
+});
+$("back3").addEventListener("click", function(){ goStep(2); });
+$("next3").addEventListener("click", function(){
+  var t = T(), err = $("err3"); err.textContent = "";
+  if(!($("v1").checked && $("v2").checked && $("v3").checked)){ err.textContent = t.errVerify; return; }
+  goStep(4);
+});
+$("back4").addEventListener("click", function(){ goStep(3); });
+
+$("issueBtn").addEventListener("click", function(){
+  var t = T(), err = $("err4"); err.textContent = "";
+  sha256hex(draft.passCountry + ":" + draft.passport).then(function(hash){
+    var list = loadCitizens();
+    var dupP = list.find(function(c){ return c.passHash === hash; });
+    if(dupP){ err.textContent = t.errDupPassport + dupP.id; return; }
+    var seq = parseInt(localStorage.getItem(SEQ_KEY) || "0", 10) + 1;
+    localStorage.setItem(SEQ_KEY, String(seq));
+    var now = new Date();
+    var citizen = {
+      id: "MARS-" + pad(seq), name: draft.name, dob: draft.dob, nation: draft.nation,
+      passCountry: draft.passCountry, passMask: maskPassport(draft.passport), passHash: hash,
+      email: draft.email, root: draft.root || "",
+      date: now.toISOString().slice(0, 10)
+    };
+    list.push(citizen); saveCitizens(list);
+    currentCitizen = citizen;
+    fillCard(citizen);
+    $("register").classList.add("hidden");
+    $("resultSection").classList.remove("hidden");
+    renderRegistry(); updateCount();
+    $("resultSection").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+});
+
+function fillRoots(c){
+  var box = $("rootsBox");
+  if(c.root){
+    box.classList.remove("hidden");
+    $("rootsList").innerHTML = '<div class="item">' + T().rootsLinked(escapeHtml(c.root)) + '</div>' +
+      '<div class="item">' + escapeHtml(c.id) + ' · ' + escapeHtml(c.name) + '</div>';
+  } else {
+    box.classList.add("hidden");
+  }
+}
+
+function fillCard(c){
+  $("cId").textContent = c.id;
+  $("cName").textContent = c.name;
+  $("cDob").textContent = c.dob;
+  $("cNation").textContent = c.nation;
+  $("cDate").textContent = c.date;
+  $("cStatus").textContent = T().status;
+  drawQR($("qrCanvas").getContext("2d"), c.id, 74);
+  fillRoots(c);
+}
+
+function qrModules(str, n){
+  var h = 2166136261;
+  for(var i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  var cells = [];
+  function rnd(){ h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return (h >>> 0) / 4294967295; }
+  for(var y = 0; y < n; y++){ cells.push([]); for(var x = 0; x < n; x++){ cells[y].push(rnd() > 0.52); } }
+  function finder(fx, fy){
+    for(var yy = 0; yy < 7; yy++) for(var xx = 0; xx < 7; xx++){
+      var edge = (xx === 0 || xx === 6 || yy === 0 || yy === 6);
+      var core = (xx >= 2 && xx <= 4 && yy >= 2 && yy <= 4);
+      cells[fy + yy][fx + xx] = edge || core;
+    }
+  }
+  finder(0, 0); finder(n - 7, 0); finder(0, n - 7);
+  return cells;
+}
+function drawQR(ctx, str, size){
+  var n = 25, cell = size / n, cells = qrModules(str, n);
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = "#1a0f0b";
+  for(var y = 0; y < n; y++) for(var x = 0; x < n; x++)
+    if(cells[y][x]) ctx.fillRect(Math.floor(x * cell), Math.floor(y * cell), Math.ceil(cell), Math.ceil(cell));
+}
+
+$("saveCardBtn").addEventListener("click", function(){
+  if(!currentCitizen) return;
+  var c = currentCitizen, cv = $("exportCanvas"), ctx = cv.getContext("2d");
+  var g = ctx.createLinearGradient(0, 0, 1010, 640);
+  g.addColorStop(0, "#431d0c"); g.addColorStop(0.42, "#7a2d0e"); g.addColorStop(0.7, "#b6460f"); g.addColorStop(1, "#5c2008");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 1010, 640);
+  var pg = ctx.createRadialGradient(905, 60, 10, 905, 60, 150);
+  pg.addColorStop(0, "#ffb38a"); pg.addColorStop(0.6, "#e8490f"); pg.addColorStop(1, "#8a2a06");
+  ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(905, 60, 130, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "#ff8c52"; ctx.lineWidth = 3; ctx.strokeRect(4, 4, 1002, 632);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "800 44px sans-serif"; ctx.fillText("MARS ID", 56, 92);
+  ctx.font = "500 19px sans-serif"; ctx.fillStyle = "#ffd9c2";
+  ctx.fillText("REPUBLIC OF MARS · HUMAN REGISTRY", 56, 124);
+  ctx.fillStyle = "#ffd98a"; ctx.fillRect(56, 168, 96, 72);
+  ctx.strokeStyle = "#a87b1e"; ctx.strokeRect(56, 168, 96, 72);
+  ctx.fillStyle = "#ffffff"; ctx.font = "800 56px sans-serif";
+  ctx.fillText(c.id, 56, 330);
+  ctx.font = "600 15px sans-serif"; ctx.fillStyle = "#ffd9c2";
+  ctx.fillText("NAME", 56, 396); ctx.fillText("DATE OF BIRTH", 380, 396);
+  ctx.fillText("EARTH NATION", 56, 486); ctx.fillText("REGISTERED", 380, 486);
+  ctx.font = "600 31px sans-serif"; ctx.fillStyle = "#ffffff";
+  ctx.fillText(c.name.toUpperCase(), 56, 432); ctx.fillText(c.dob, 380, 432);
+  ctx.fillText(c.nation.toUpperCase(), 56, 522); ctx.fillText(c.date, 380, 522);
+  ctx.font = "600 19px sans-serif"; ctx.fillStyle = "#ffe3cf";
+  ctx.fillText("STATUS · PRE-SETTLER", 56, 584);
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(830, 452, 124, 124);
+  var qctx = document.createElement("canvas"); qctx.width = 116; qctx.height = 116;
+  drawQR(qctx.getContext("2d"), c.id, 116);
+  ctx.drawImage(qctx, 834, 456);
+  var a = document.createElement("a");
+  a.download = c.id + ".png";
+  a.href = cv.toDataURL("image/png");
+  a.click();
+});
+
+$("againBtn").addEventListener("click", function(){
+  currentCitizen = null;
+  ["fName","fDob","fNation","fPassport","fPassCountry","fPassExpiry","fEmail","fRoot"].forEach(function(id){ $(id).value = ""; });
+  ["v1","v2","v3"].forEach(function(id){ $(id).checked = false; });
+  ["err1","err2","err3","err4"].forEach(function(id){ $(id).textContent = ""; });
+  $("resultSection").classList.add("hidden");
+  $("register").classList.remove("hidden");
+  goStep(1);
+});
+
+$("langSel").addEventListener("change", function(){
+  lang = $("langSel").value;
+  localStorage.setItem(LANG_KEY, lang);
+  applyLang();
+});
+
+var LIVE = null;
+function renderLive(){
+  var box = $("liveFeed");
+  if(!box) return;
+  box.innerHTML = "";
+  if(!LIVE || !LIVE.length) return;
+  var bl = bodyLang();
+  LIVE.forEach(function(a){
+    var d = document.createElement("article"); d.className = "story";
+    var when = (a.published_at || "").slice(0, 10);
+    var img = a.image_url ? '<img src="' + escapeHtml(a.image_url) + '" alt="" style="width:100%;border-radius:10px;margin:10px 0 4px;" loading="lazy">' : "";
+    d.innerHTML = '<span class="tag">🔴 LIVE</span> <span class="tag alt">' + escapeHtml(when) + '</span>' +
+      '<h3>' + escapeHtml(a.title || "") + '</h3>' + img +
+      '<p>' + escapeHtml((a.summary || "").slice(0, 280)) + '</p>' +
+      '<div class="src">' + escapeHtml(a.news_site || "") + ' · <a href="' + escapeHtml(a.url || "#") + '" target="_blank" rel="noopener" style="color:var(--sand);">' + (bl === "ko" ? "원문 보기" : "Read article") + '</a></div>';
+    box.appendChild(d);
+  });
+}
+function fetchLiveNews(){
+  var url = "https://api.spaceflightnewsapi.net/v4/articles/?search=Mars&limit=8&ordering=-published_at";
+  fetch(url).then(function(r){ return r.json(); }).then(function(j){
+    if(j && j.results && j.results.length){ LIVE = j.results; renderLive(); }
+  }).catch(function(){ /* curated stories remain as fallback */ });
+}
+
+applyLang();
+goStep(1);
+fetchLiveNews();
+</script>
+</body>
+</html>
