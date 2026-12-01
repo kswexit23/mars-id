@@ -430,7 +430,7 @@
 <canvas id="exportCanvas" width="1010" height="640" class="hidden"></canvas>
 
 <script>
-var APP_VERSION = "202612011238";
+var APP_VERSION = "202612011244";
 (function(){
   function chk(){
     fetch("version.txt?cb=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.text(); }).then(function(v){
@@ -1298,7 +1298,10 @@ function syncSessionUI(){
     ver.classList.toggle("hidden", isVerified(me));
     if(chip){ chip.setAttribute("href", "#resultSection"); chip.textContent = T().myId; }
   } else {
-    if(game && reg.parentNode) reg.parentNode.insertBefore(game, reg);
+    var ls = $("loginSection");
+    if(ls && reg.parentNode) reg.parentNode.insertBefore(ls, reg.nextSibling);
+    if(game && ls && ls.parentNode) ls.parentNode.insertBefore(game, ls.nextSibling);
+    else if(game && reg.parentNode && reg.nextSibling) reg.parentNode.insertBefore(game, reg.nextSibling);
     reg.classList.remove("hidden");
     $("loginSection").classList.remove("hidden");
     $("adminSection").classList.add("hidden");
