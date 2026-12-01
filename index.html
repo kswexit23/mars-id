@@ -426,7 +426,7 @@
     <div class="ok" id="gameMsg"></div>
   </section>
 
-  <section class="registry" id="registrySection">
+  <section class="registry hidden" id="registrySection">
     <h3 id="tRegistryTitle"></h3>
     <div id="regList"></div>
   </section>
@@ -441,7 +441,7 @@
 <canvas id="exportCanvas" width="1010" height="640" class="hidden"></canvas>
 
 <script>
-var APP_VERSION = "202612011332";
+var APP_VERSION = "202612011350";
 (function(){
   function chk(){
     fetch("version.txt?cb=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.text(); }).then(function(v){
@@ -852,6 +852,8 @@ function refreshStats(){
   });
 }
 function refreshRegistry(){
+  var me = myCitizen();
+  if(!me || me.email !== ADMIN_EMAIL || !me.pwHash) return;
   sbRpc("mars_public_list", { p_limit: 30 }).then(function(rows){
     if(!rows || !rows.length) return;
     var box = $("regList"); if(!box) return;
@@ -1140,6 +1142,9 @@ function renderAdmin(){
 function updateCount(){ $("countBadge").textContent = T().count(citizenCount()); }
 
 function renderRegistry(){
+  var sec = $("registrySection"), me = myCitizen();
+  if(!me || me.email !== ADMIN_EMAIL || !me.pwHash){ if(sec) sec.classList.add("hidden"); return; }
+  if(sec) sec.classList.remove("hidden");
   var t = T(), list = loadCitizens(), box = $("regList");
   box.innerHTML = "";
   if(!list.length){
