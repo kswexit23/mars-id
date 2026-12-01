@@ -401,7 +401,7 @@
 <canvas id="exportCanvas" width="1010" height="640" class="hidden"></canvas>
 
 <script>
-var APP_VERSION = "202612011202";
+var APP_VERSION = "202612011217";
 (function(){
   function chk(){
     fetch("version.txt?cb=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.text(); }).then(function(v){
@@ -796,6 +796,65 @@ function bodyLang(){ return lang === "ko" ? "ko" : "en"; }
 
 function loadCitizens(){ try{ return JSON.parse(localStorage.getItem(LS_KEY) || "[]"); }catch(e){ return []; } }
 function saveCitizens(list){ localStorage.setItem(LS_KEY, JSON.stringify(list)); }
+
+var SB_URL = "https://jaysizdszykzvpmlyzmt.supabase.co", SB_KEY = "sb_publishable_G32lpjwxN2lfMUw22438MQ_Np07ZBqC";
+var MARS_TOTAL = null;
+function sbRpc(fn, args){
+  return fetch(SB_URL + "/rest/v1/rpc/" + fn, { method: "POST",
+    headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify(args || {}) }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
+}
+function citizenCount(){ return MARS_TOTAL !== null ? MARS_TOTAL : loadCitizens().length; }
+function refreshStats(){
+  return sbRpc("mars_stats").then(function(s){
+    if(s && typeof s.total === "number"){ MARS_TOTAL = s.total; updateCount(); renderOrg(); renderElection(); }
+    return s;
+  });
+}
+function refreshRegistry(){
+  sbRpc("mars_public_list", { p_limit: 30 }).then(function(rows){
+    if(!rows || !rows.length) return;
+    var box = $("regList"); if(!box) return;
+    box.innerHTML = "";
+    rows.forEach(function(c){
+      var d = document.createElement("div"); d.className = "reg-item";
+      d.innerHTML = '<span><span class="no">' + escapeHtml(c.id) + '</span> · ' + escapeHtml(c.name) + (c.verified ? ' \u2713' : '') + '</span>' +
+        '<span class="meta">' + escapeHtml(c.nation || "") + '<br>' + escapeHtml(String(c.created_at || "").slice(0, 10)) + '</span>';
+      box.appendChild(d);
+    });
+  });
+}
+function syncMyRecord(){
+  var me = myCitizen(); if(!me || !me.email) return;
+  sbRpc("mars_get", { p_email: me.email }).then(function(r){
+    var list = loadCitizens(), rec = null;
+    list.forEach(function(x){ if(x.email === me.email) rec = x; });
+    if(!rec) return;
+    if(r && r.found){
+      rec.id = r.id;
+      var serverCoins = r.coins || 0;
+      rec.coins = Math.max(serverCoins, coinBal(rec));
+      if(!rec.photo && r.photo) rec.photo = r.photo;
+      if(!rec.dob && r.dob) rec.dob = r.dob;
+      if(!rec.root && r.root) rec.root = r.root;
+      if(r.verified && !rec.passHash) rec.passHash = "server";
+      if(r.passMask && !rec.passMask) rec.passMask = r.passMask;
+      if(r.passCountry && !rec.passCountry) rec.passCountry = r.passCountry;
+      saveCitizens(list); currentCitizen = rec; fillCard(rec);
+      if(rec.coins > serverCoins) sbRpc("mars_set_coins", { p_email: rec.email, p_coins: rec.coins });
+    } else if(r){
+      sbRpc("mars_join", { p_name: rec.name, p_email: rec.email, p_nation: rec.nation || "", p_photo: rec.photo || "" }).then(function(j){
+        if(!j || !j.id) return;
+        rec.id = j.id;
+        rec.coins = Math.max(coinBal(rec), j.coins || 0);
+        saveCitizens(list); currentCitizen = rec; fillCard(rec); updateCount();
+        if(rec.coins > (j.coins || 0)) sbRpc("mars_set_coins", { p_email: rec.email, p_coins: rec.coins });
+        if(rec.passHash && rec.passHash !== "server") sbRpc("mars_verify", { p_email: rec.email, p_pass_hash: rec.passHash, p_pass_mask: rec.passMask || "", p_pass_country: rec.passCountry || "", p_dob: rec.dob || "", p_root: rec.root || "", p_photo: rec.photo || "" });
+        refreshStats(); refreshRegistry();
+      });
+    }
+  });
+}
 function pad(n){ return String(n).padStart(8, "0"); }
 function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function sha256hex(str){
@@ -968,7 +1027,7 @@ function renderContent(){
   });
 }
 
-function updateCount(){ $("countBadge").textContent = T().count(loadCitizens().length); }
+function updateCount(){ $("countBadge").textContent = T().count(citizenCount()); }
 
 function renderRegistry(){
   var t = T(), list = loadCitizens(), box = $("regList");
@@ -982,6 +1041,7 @@ function renderRegistry(){
       '<span class="meta">' + escapeHtml(c.nation) + '<br>' + escapeHtml(c.date) + '</span>';
     box.appendChild(d);
   });
+  refreshRegistry();
 }
 
 function isVerified(c){ return !!c.passHash; }
@@ -1044,6 +1104,26 @@ $("joinBtn").addEventListener("click", function(){
   renderRegistry(); updateCount(); renderOrg();
   ok.textContent = t.joinOk + " " + t.coinJoin.replace("{n}", citizen.coins.toLocaleString("en-US"));
   syncSessionUI();
+  sbRpc("mars_join", { p_name: name, p_email: email, p_nation: nation, p_photo: citizen.photo || "" }).then(function(j){
+    if(!j || !j.id) return;
+    var list2 = loadCitizens(), rec = null;
+    list2.forEach(function(x){ if(x.email === email) rec = x; });
+    if(!rec) return;
+    rec.id = j.id;
+    rec.coins = Math.max(coinBal(rec), j.coins || 0);
+    if(j.existing){
+      if(j.name) rec.name = j.name;
+      if(j.dob) rec.dob = j.dob;
+      if(j.root) rec.root = j.root;
+      if(j.passMask) rec.passMask = j.passMask;
+      if(j.passCountry) rec.passCountry = j.passCountry;
+      if(j.photo && !rec.photo) rec.photo = j.photo;
+      if(j.verified && !rec.passHash) rec.passHash = "server";
+    }
+    saveCitizens(list2); currentCitizen = rec; fillCard(rec);
+    if(rec.coins > (j.coins || 0)) sbRpc("mars_set_coins", { p_email: email, p_coins: rec.coins });
+    refreshStats(); refreshRegistry();
+  });
   $("resultSection").scrollIntoView({behavior:"smooth", block:"start"});
 });
 
@@ -1061,7 +1141,7 @@ $("verifyBtn").addEventListener("click", function(){
   for(var k = 0; k < list.length; k++){ if(list[k].email === email){ c = list[k]; break; } }
   if(!c){ err.textContent = t.errNoCitizen; return; }
   if(isVerified(c)){
-    if(pendingPhotoV){ c.photo = pendingPhotoV; saveCitizens(list); currentCitizen = c; fillCard(c); $("resultSection").classList.remove("hidden"); renderRegistry(); ok.textContent = t.photoOk; }
+    if(pendingPhotoV){ c.photo = pendingPhotoV; saveCitizens(list); currentCitizen = c; fillCard(c); $("resultSection").classList.remove("hidden"); renderRegistry(); ok.textContent = t.photoOk; sbRpc("mars_set_photo", { p_email: c.email, p_photo: c.photo }); }
     else err.textContent = t.errAlreadyVerified;
     return;
   }
@@ -1090,6 +1170,14 @@ $("verifyBtn").addEventListener("click", function(){
     $("resultSection").classList.remove("hidden");
     renderRegistry(); updateCount();
     ok.textContent = t.verOk + " " + t.coinVerify.replace("{n}", 1000);
+    sbRpc("mars_verify", { p_email: c.email, p_pass_hash: hash, p_pass_mask: c.passMask, p_pass_country: passCountry, p_dob: dob, p_root: c.root || "", p_photo: c.photo || "" }).then(function(v){
+      if(v && typeof v.coins === "number"){
+        var list3 = loadCitizens(), rec3 = null;
+        list3.forEach(function(x){ if(x.email === c.email) rec3 = x; });
+        if(rec3 && v.coins > coinBal(rec3)){ rec3.coins = v.coins; saveCitizens(list3); currentCitizen = rec3; fillCard(rec3); }
+      }
+      refreshStats();
+    });
   });
 });
 
@@ -1353,7 +1441,7 @@ function renderElection(){
   var e = ET(), bl = bodyLang();
   $("tElecTitle").textContent = e.title;
   $("tElecDesc").textContent = e.desc;
-  var n = loadCitizens().length;
+  var n = citizenCount();
   $("termRule").textContent = e.termRule(n, termDays(n));
   $("termTable").textContent = e.termTable;
   var officePairs = [["tabPresident","president"],["tabSenate","senate"],["tabHouse","house"],["tabMayor","mayor"],["tabLeader","leader"]];
@@ -1448,7 +1536,7 @@ function renderOrg(){
   var box = $("orgChart");
   if(!box) return;
   var t = T(), e = ET();
-  var n = loadCitizens().length;
+  var n = citizenCount();
   var data = loadElec();
   box.innerHTML = "";
   var root = document.createElement("div"); root.className = "orgroot";
@@ -1510,6 +1598,7 @@ $("eSaveBtn").addEventListener("click", function(){
   saveCitizens(list);
   currentCitizen = rec;
   fillCard(rec); renderRegistry();
+  if(pendingPhotoE) sbRpc("mars_set_photo", { p_email: rec.email, p_photo: rec.photo });
   $("editOk").textContent = T().editOk;
 });
 
@@ -1733,6 +1822,7 @@ function gCredit(n){
   saveCitizens(list);
   currentCitizen = rec;
   fillCard(rec);
+  if(rec.email) sbRpc("mars_set_coins", { p_email: rec.email, p_coins: rec.coins });
   return got;
 }
 
@@ -1821,7 +1911,7 @@ $("runBtn").addEventListener("click", function(){
   var country = $("cCountry").value.trim();
   if(!name){ err.textContent = e.errCandName; return; }
   if(!country){ err.textContent = e.errCandCountry; return; }
-  if(!officeUnlocked($("cOffice").value, loadCitizens().length)){ err.textContent = e.errLocked; return; }
+  if(!officeUnlocked($("cOffice").value, citizenCount())){ err.textContent = e.errLocked; return; }
   var data = loadElec();
   data.candidates.push({
     id: "C" + Date.now(), name: name, office: $("cOffice").value,
@@ -1836,7 +1926,7 @@ $("runBtn").addEventListener("click", function(){
 });
 
 $("stageBannerBtn").addEventListener("click", function(){
-  localStorage.setItem("marsIdStageSeen", String(stageIndex(loadCitizens().length)));
+  localStorage.setItem("marsIdStageSeen", String(stageIndex(citizenCount())));
   $("stageBanner").style.display = "none";
 });
 
@@ -1918,6 +2008,8 @@ function fetchLiveNews(){
 
 applyLang();
 fetchLiveNews();
+refreshStats();
+syncMyRecord();
 </script>
 </body>
 </html>
