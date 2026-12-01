@@ -1092,11 +1092,12 @@ function myCitizen(){
 }
 function syncSessionUI(){
   var me = currentCitizen || myCitizen();
-  var reg = $("register"), res = $("resultSection"), ver = $("verify"), chip = $("nReg");
+  var reg = $("register"), res = $("resultSection"), ver = $("verify"), chip = $("nReg"), game = $("game");
   if(me && !registeringAnother){
     currentCitizen = me;
     fillCard(me);
     if(reg.parentNode && res.parentNode === reg.parentNode) reg.parentNode.insertBefore(res, reg);
+    if(game && res.nextSibling !== game) res.parentNode.insertBefore(game, res.nextSibling);
     res.classList.remove("hidden");
     reg.classList.add("hidden");
     ver.classList.toggle("hidden", isVerified(me));
@@ -1104,6 +1105,7 @@ function syncSessionUI(){
   } else {
     reg.classList.remove("hidden");
     ver.classList.remove("hidden");
+    if(game && reg.nextSibling !== game) reg.parentNode.insertBefore(game, reg.nextSibling);
     if(chip){ chip.setAttribute("href", "#register"); chip.textContent = T().nRegister; }
   }
 }
