@@ -178,6 +178,23 @@
     <p class="tagline" id="tTagline"></p>
     <div><span class="count" id="countBadge"></span></div>
   </header>
+  <section class="panel" id="game">
+    <h2 id="tGameTitle"></h2>
+    <p class="desc" id="tGameDesc"></p>
+    <div class="gamewrap">
+      <canvas id="gameCanvas" width="640" height="440"></canvas>
+      <div class="gcontrols">
+        <button type="button" class="gbtn" id="gLeft">◀</button>
+        <button type="button" class="gbtn thrust" id="gThrust">▲</button>
+        <button type="button" class="gbtn" id="gRight">▶</button>
+      </div>
+    </div>
+    <div class="actions"><button class="btn" id="gStartBtn"></button></div>
+    <div class="ok" id="gameMsg"></div>
+    <h3 id="tSatsTitle" style="margin-top:18px;"></h3>
+    <div class="orbitbox" id="orbitBox"><div class="marsball">🔴</div></div>
+    <div class="sats" id="satsList"></div>
+  </section>
 
   <nav class="main">
     <a href="#register" id="nReg"></a>
@@ -244,23 +261,6 @@
     <div class="actions"><button class="btn" id="orgJoinBtn"></button></div>
   </section>
 
-  <section class="panel" id="game">
-    <h2 id="tGameTitle"></h2>
-    <p class="desc" id="tGameDesc"></p>
-    <div class="gamewrap">
-      <canvas id="gameCanvas" width="640" height="440"></canvas>
-      <div class="gcontrols">
-        <button type="button" class="gbtn" id="gLeft">◀</button>
-        <button type="button" class="gbtn thrust" id="gThrust">▲</button>
-        <button type="button" class="gbtn" id="gRight">▶</button>
-      </div>
-    </div>
-    <div class="actions"><button class="btn" id="gStartBtn"></button></div>
-    <div class="ok" id="gameMsg"></div>
-    <h3 id="tSatsTitle" style="margin-top:18px;"></h3>
-    <div class="orbitbox" id="orbitBox"><div class="marsball">🔴</div></div>
-    <div class="sats" id="satsList"></div>
-  </section>
 
   <section class="block" id="news">
     <h2 id="tNewsTitle"></h2>
@@ -1097,7 +1097,6 @@ function syncSessionUI(){
     currentCitizen = me;
     fillCard(me);
     if(reg.parentNode && res.parentNode === reg.parentNode) reg.parentNode.insertBefore(res, reg);
-    if(game && res.nextSibling !== game) res.parentNode.insertBefore(game, res.nextSibling);
     res.classList.remove("hidden");
     reg.classList.add("hidden");
     ver.classList.toggle("hidden", isVerified(me));
@@ -1105,7 +1104,6 @@ function syncSessionUI(){
   } else {
     reg.classList.remove("hidden");
     ver.classList.remove("hidden");
-    if(game && reg.nextSibling !== game) reg.parentNode.insertBefore(game, reg.nextSibling);
     if(chip){ chip.setAttribute("href", "#register"); chip.textContent = T().nRegister; }
   }
 }
