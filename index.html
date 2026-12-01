@@ -172,10 +172,17 @@
       <p class="desc" id="tElecDesc"></p>
       <p class="note" id="termRule"></p>
       <p class="note" id="termTable"></p>
+      <div id="stageBanner" style="display:none; background:linear-gradient(120deg,#3a1408,#571f0c); border:1px solid var(--mars); border-radius:12px; padding:12px 14px; margin:12px 0;">
+        <div id="stageBannerTxt" style="font-size:14px; line-height:1.55;"></div>
+        <button class="btn secondary" id="stageBannerBtn" style="margin-top:10px; padding:10px;"></button>
+      </div>
+      <div id="stageBox" style="margin:12px 0;"></div>
       <div class="steps" id="officeTabs">
         <div class="st on" id="tabPresident" data-office="president"></div>
         <div class="st" id="tabSenate" data-office="senate"></div>
         <div class="st" id="tabHouse" data-office="house"></div>
+        <div class="st" id="tabMayor" data-office="mayor"></div>
+        <div class="st" id="tabLeader" data-office="leader"></div>
       </div>
       <div id="candList" style="margin-top:12px;"></div>
       <div class="err" id="voteMsg"></div>
@@ -188,6 +195,8 @@
             <option value="president" id="optPresident"></option>
             <option value="senate" id="optSenate"></option>
             <option value="house" id="optHouse"></option>
+            <option value="mayor" id="optMayor"></option>
+            <option value="leader" id="optLeader"></option>
           </select></div>
         <div><label id="tCandRegion"></label>
           <select id="cRegion">
@@ -627,6 +636,15 @@ ko:{title:"🗳 화성 선거 (시범)", desc:"시민이 뽑는 화성 공화국
 termRule:function(n, d){ return "현재 등록 시민 " + n + "명 → 지금 임기: " + d + "일"; },
 termTable:"임기 규칙 — 시민 10명 미만: 7일 · 100명 미만: 30일 · 1,000명 미만: 90일 · 10,000명 미만: 180일 · 그 이상: 1년",
 president:"대통령", senate:"상원 · 대륙별", house:"하원 · 나라별",
+mayor:"시장 · 도시별", leader:"방장 · 커뮤니티별",
+stageNow:function(name, n){ return "현재 단계: " + name + " (시민 " + n + "명)"; },
+stageNext:function(left, at){ return "다음 단계까지 " + left + "명 — 시민 " + at + "명이 되면 열립니다."; },
+stageOpen:"열림", citizensUnit:"명",
+lockMsg:function(at, n){ return "🔒 아직 안 열린 직책입니다. 시민 " + at + "명이 되면 이 선거가 열립니다. (현재 " + n + "명)"; },
+banner:function(at, office){ return "🎉 시민 " + at + "명 돌파! 새 선거 기간이 열렸습니다 — " + office + " 선거가 시작됐습니다."; },
+bannerBtn:"확인",
+countryByOffice:{president:"나라", senate:"나라", house:"나라", mayor:"도시 이름", leader:"커뮤니티 (나라/지역)"},
+errLocked:"아직 안 열린 직책입니다. 시민이 더 모이면 열립니다.",
 runTitle:"✋ 출마하기", candName:"후보 이름", candOffice:"출마 직책", candRegion:"지역구 (대륙)", candCountry:"나라", candCountryPh:"예: South Korea",
 candPledge:"한 줄 공약", candPledgePh:"예: 화성 도시의 첫 규칙을 만들겠습니다",
 runBtn:"후보 등록하기", voteBtn:"투표", votedBtn:"✔ 내 표", votesUnit:"표", sample:"예시 후보", noCand:"아직 이 직책에 후보가 없습니다. 첫 후보가 되어보세요.",
@@ -637,6 +655,15 @@ en:{title:"🗳 Mars Election (demo)", desc:"Representatives of the Republic of 
 termRule:function(n, d){ return "Registered citizens: " + n + " → current term: " + d + " days"; },
 termTable:"Term rules — under 10 citizens: 7 days · under 100: 30 days · under 1,000: 90 days · under 10,000: 180 days · above: 1 year",
 president:"President", senate:"Senate · by continent", house:"House · by country",
+mayor:"Mayor · by city", leader:"Leader · by community",
+stageNow:function(name, n){ return "Current stage: " + name + " (" + n + " citizens)"; },
+stageNext:function(left, at){ return left + " more to the next stage — it opens at " + at + " citizens."; },
+stageOpen:"Open", citizensUnit:" citizens",
+lockMsg:function(at, n){ return "🔒 This office is not open yet. Its election opens at " + at + " citizens. (Now: " + n + ")"; },
+banner:function(at, office){ return "🎉 " + at + " citizens reached! A new election period has opened — the " + office + " election has begun."; },
+bannerBtn:"Got it",
+countryByOffice:{president:"Country", senate:"Country", house:"Country", mayor:"City name", leader:"Community (country/region)"},
+errLocked:"This office is not open yet. It opens as more citizens join.",
 runTitle:"✋ Run for office", candName:"Candidate name", candOffice:"Office", candRegion:"District (continent)", candCountry:"Country", candCountryPh:"e.g. South Korea",
 candPledge:"One-line pledge", candPledgePh:"e.g. I will write the first rules of the Mars city",
 runBtn:"Register as candidate", voteBtn:"Vote", votedBtn:"✔ My vote", votesUnit:"votes", sample:"Sample candidate", noCand:"No candidates for this office yet. Be the first.",
@@ -1019,6 +1046,16 @@ var ELEC_KEY = "marsIdElectionsV1";
 var currentOffice = "president";
 function ET(){ return ELECT[bodyLang()]; }
 function termDays(n){ if(n < 10) return 7; if(n < 100) return 30; if(n < 1000) return 90; if(n < 10000) return 180; return 365; }
+var STAGES = [
+  {at:0, office:"president", ko:"🌱 씨앗 단계", en:"🌱 Seed Stage", descKo:"대통령 선거로 시작합니다.", descEn:"It begins with the presidential election."},
+  {at:100, office:"senate", ko:"🏛 건국 단계", en:"🏛 Founding Stage", descKo:"건국 선언 + 상원(대륙별) 선거가 열립니다.", descEn:"Founding declaration + Senate elections (by continent) open."},
+  {at:1000, office:"house", ko:"🗳 의회 단계", en:"🗳 Congress Stage", descKo:"하원(나라별) 선거가 열려 정식 제1대 의회가 완성됩니다.", descEn:"House elections (by country) open — the first full Congress is seated."},
+  {at:10000, office:"mayor", ko:"🏙 도시 단계", en:"🏙 City Stage", descKo:"화성 도시별 시장 선거가 열립니다.", descEn:"Mayoral elections for each Mars city open."},
+  {at:100000, office:"leader", ko:"🌆 문명 단계", en:"🌆 Civilization Stage", descKo:"나라·지역 커뮤니티 방장 선거 + 도시 설계 공모가 열립니다.", descEn:"Community leader elections (by country/region) + the city design contest open."}
+];
+function stageIndex(n){ var idx = 0; STAGES.forEach(function(s, i){ if(n >= s.at) idx = i; }); return idx; }
+function officeUnlockAt(office){ for(var i = 0; i < STAGES.length; i++){ if(STAGES[i].office === office) return STAGES[i].at; } return 0; }
+function officeUnlocked(office, n){ return n >= officeUnlockAt(office); }
 function seedCandidates(){
   return [
     {id:"S1", name:"Ava Kim", office:"president", country:"South Korea", region:"Asia", votes:3, sample:true,
@@ -1047,21 +1084,62 @@ function renderElection(){
   var n = loadCitizens().length;
   $("termRule").textContent = e.termRule(n, termDays(n));
   $("termTable").textContent = e.termTable;
-  $("tabPresident").textContent = e.president;
-  $("tabSenate").textContent = e.senate;
-  $("tabHouse").textContent = e.house;
-  ["tabPresident","tabSenate","tabHouse"].forEach(function(id){
-    $(id).classList.toggle("on", $(id).getAttribute("data-office") === currentOffice);
+  var officePairs = [["tabPresident","president"],["tabSenate","senate"],["tabHouse","house"],["tabMayor","mayor"],["tabLeader","leader"]];
+  officePairs.forEach(function(pair){
+    var el = $(pair[0]);
+    el.textContent = (officeUnlocked(pair[1], n) ? "" : "🔒 ") + e[pair[1]];
+    el.classList.toggle("on", pair[1] === currentOffice);
   });
+
+  var cur = stageIndex(n);
+  var sbox = $("stageBox"); sbox.innerHTML = "";
+  var head = document.createElement("p");
+  head.style.cssText = "font-size:13.5px; font-weight:700; margin:0 0 4px;";
+  head.textContent = e.stageNow(STAGES[cur][bl], n);
+  sbox.appendChild(head);
+  STAGES.forEach(function(s, i){
+    var row = document.createElement("div");
+    row.style.cssText = "display:flex; justify-content:space-between; gap:10px; padding:7px 10px; border:1px solid var(--line); border-radius:10px; margin-top:6px; font-size:13px;" +
+      (i === cur ? " border-color:var(--mars); background:var(--panel2);" : " opacity:" + (i < cur ? ".85" : ".6") + ";");
+    row.innerHTML = "<span>" + escapeHtml(s[bl]) + " — " + escapeHtml(s[bl === "ko" ? "descKo" : "descEn"]) + "</span><span style='white-space:nowrap;'>" +
+      (i <= cur ? "✓ " + escapeHtml(e.stageOpen) : "🔒 " + s.at.toLocaleString() + escapeHtml(e.citizensUnit)) + "</span>";
+    sbox.appendChild(row);
+  });
+  if(cur < STAGES.length - 1){
+    var nxt = STAGES[cur + 1];
+    var pct = Math.min(100, Math.round(n / nxt.at * 100));
+    var wrap = document.createElement("div");
+    wrap.innerHTML = '<div style="height:8px; background:var(--panel2); border-radius:99px; margin:10px 0 6px; overflow:hidden;"><div style="height:100%; width:' + pct + '%; background:linear-gradient(90deg,var(--mars),var(--mars2));"></div></div>' +
+      '<div class="note" style="margin:0;">' + escapeHtml(e.stageNext(nxt.at - n, nxt.at)) + '</div>';
+    sbox.appendChild(wrap);
+  }
+  var seenStage = parseInt(localStorage.getItem("marsIdStageSeen") || "0", 10);
+  var bannerEl = $("stageBanner");
+  if(cur > seenStage){
+    bannerEl.style.display = "block";
+    $("stageBannerTxt").textContent = e.banner(STAGES[cur].at, e[STAGES[cur].office]);
+    $("stageBannerBtn").textContent = e.bannerBtn;
+  } else {
+    bannerEl.style.display = "none";
+  }
   $("tRunTitle").textContent = e.runTitle;
   $("tCandName").textContent = e.candName;
   $("tCandOffice").textContent = e.candOffice;
   $("tCandRegion").textContent = e.candRegion;
-  $("tCandCountry").textContent = e.candCountry; $("cCountry").placeholder = e.candCountryPh;
+  $("tCandCountry").textContent = e.countryByOffice[$("cOffice").value]; $("cCountry").placeholder = e.candCountryPh;
   $("tCandPledge").textContent = e.candPledge; $("cPledge").placeholder = e.candPledgePh;
   $("optPresident").textContent = e.president; $("optSenate").textContent = e.senate; $("optHouse").textContent = e.house;
+  $("optMayor").textContent = e.mayor; $("optLeader").textContent = e.leader;
   $("runBtn").textContent = e.runBtn;
   $("tElecNote").textContent = e.note;
+
+  if(!officeUnlocked(currentOffice, n)){
+    var box0 = $("candList"); box0.innerHTML = "";
+    var lp = document.createElement("p"); lp.className = "note";
+    lp.textContent = e.lockMsg(officeUnlockAt(currentOffice), n);
+    box0.appendChild(lp);
+    return;
+  }
 
   var data = loadElec();
   var list = data.candidates.filter(function(c){ return c.office === currentOffice; })
@@ -1108,7 +1186,7 @@ function castVote(candId){
   $("voteMsg").textContent = ET().votedMsg;
 }
 
-["tabPresident","tabSenate","tabHouse"].forEach(function(id){
+["tabPresident","tabSenate","tabHouse","tabMayor","tabLeader"].forEach(function(id){
   $(id).addEventListener("click", function(){
     currentOffice = $(id).getAttribute("data-office");
     $("voteMsg").textContent = "";
@@ -1122,6 +1200,7 @@ $("runBtn").addEventListener("click", function(){
   var country = $("cCountry").value.trim();
   if(!name){ err.textContent = e.errCandName; return; }
   if(!country){ err.textContent = e.errCandCountry; return; }
+  if(!officeUnlocked($("cOffice").value, loadCitizens().length)){ err.textContent = e.errLocked; return; }
   var data = loadElec();
   data.candidates.push({
     id: "C" + Date.now(), name: name, office: $("cOffice").value,
@@ -1133,6 +1212,15 @@ $("runBtn").addEventListener("click", function(){
   $("cName2").value = ""; $("cCountry").value = ""; $("cPledge").value = "";
   renderElection();
   $("voteMsg").textContent = e.runMsg;
+});
+
+$("stageBannerBtn").addEventListener("click", function(){
+  localStorage.setItem("marsIdStageSeen", String(stageIndex(loadCitizens().length)));
+  $("stageBanner").style.display = "none";
+});
+
+$("cOffice").addEventListener("change", function(){
+  $("tCandCountry").textContent = ET().countryByOffice[$("cOffice").value];
 });
 
 var LIVE = null;
