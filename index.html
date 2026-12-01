@@ -41,6 +41,19 @@
   .story .tag.alt{background:var(--panel2); color:var(--sand); border:1px solid var(--line);}
   .story h3{margin:9px 0 5px; font-size:16px; line-height:1.4;}
   .story.featured{border-color:#ff8c52; box-shadow:0 10px 26px rgba(232,73,15,.18);}
+  .orgchart{display:flex; flex-direction:column; gap:10px; margin-top:6px;}
+  .orgroot{background:linear-gradient(130deg,#7a2d0e,#b6460f); border:1px solid #ff8c52; border-radius:14px;
+    padding:14px 16px; text-align:center;}
+  .orgroot .t{font-weight:800; letter-spacing:1.6px; font-size:17px;}
+  .orgroot .s{font-size:12px; color:#ffd9c2; margin-top:3px;}
+  .orgrow{display:flex; gap:12px; align-items:center; background:var(--panel2); border:1px solid var(--line);
+    border-radius:12px; padding:12px 14px; margin-left:22px; position:relative;}
+  .orgrow::before{content:""; position:absolute; left:-23px; top:50%; width:22px; height:1px; background:#ff8c52; opacity:.6;}
+  .orgrow.locked{opacity:.55;}
+  .orgicon{font-size:25px; flex:none;}
+  .orgname{font-weight:700; font-size:15px;}
+  .orgstatus{font-size:12.5px; color:var(--muted); margin-top:1px;}
+  .orgbase{margin-left:22px; font-size:13px; color:var(--sand); padding:2px 4px;}
   .story.featured h3{font-size:21px;}
   #newsTabs{margin:2px 0 14px;}
   .story p{margin:0; color:#e8d9cf; font-size:13.5px; line-height:1.6;}
@@ -157,6 +170,7 @@
 
   <nav class="main">
     <a href="#register" id="nReg"></a>
+    <a href="#org" id="nOrg"></a>
     <a href="#news" id="nNews"></a>
     <a href="#story" id="nStory"></a>
     <a href="#life" id="nLife"></a>
@@ -209,6 +223,13 @@
     <div class="err" id="verErr"></div>
     <div class="ok" id="verOk"></div>
     <button class="btn" id="verifyBtn"></button>
+  </section>
+
+  <section class="panel" id="org">
+    <h2 id="tOrgTitle"></h2>
+    <p class="desc" id="tOrgDesc"></p>
+    <div class="orgchart" id="orgChart"></div>
+    <div class="actions"><button class="btn" id="orgJoinBtn"></button></div>
   </section>
 
   <section class="block" id="news">
@@ -337,7 +358,7 @@
 var I18N = {
 en:{tagline:"No one knows when humanity will go to Mars.<br>So we register now — the first citizen registry of Mars.",
 count:function(n){return "Registered citizens: " + n;},
-formTitle:"Mars Citizen Registration", nationOpt:" (optional)", photoL:"ID photo", photoBtn:"📷 Take or choose a photo", photoOk:"✅ Photo updated on your card.", shareBtn:"📧 Email my card", shareFallback:"Sharing is not available here — the card image was downloaded instead. Attach it to your email.", ntabTop:"⭐ Top stories", ntabShip:"🚀 Starship", ntabMission:"🛰 Missions", ntabScience:"🔬 Science", ntabSettle:"🏠 Settlement", ntabAll:"📰 All news", nNone:"No stories in this category yet.", myId:"🪪 My ID", joinBtn:"🪪 Become a Mars citizen", joinOk:"🎉 You are a Mars citizen now! Your ID card is below. Add your passport anytime to unlock voting.", verTitle:"🔐 Add Your Passport — Unlock Voting", verDesc:"Citizenship starts with just a name and email. Voting rights and citizen benefits unlock when you add your passport — one ID per person, checked against your passport.", verAgree:"This is my own passport, and the information I entered is true and correct.", verBtn:"Register passport", verOk:"✅ Passport registered. You are now a verified citizen — voting is open.", errNoCitizen:"No citizen found with this email. Please join first (name + email above).", errAlreadyVerified:"This citizen already has a passport registered.", errRootSelf:"You cannot link your own ID as your family root.", errVerifyOne:"Please confirm the declaration.", statusV:"STATUS · VERIFIED CITIZEN ✓", statusU:"STATUS · CITIZEN (passport not added)",
+formTitle:"Mars Citizen Registration", nationOpt:" (optional)", photoL:"ID photo", photoBtn:"📷 Take or choose a photo", photoOk:"✅ Photo updated on your card.", shareBtn:"📧 Email my card", shareFallback:"Sharing is not available here — the card image was downloaded instead. Attach it to your email.", ntabTop:"⭐ Top stories", ntabShip:"🚀 Starship", ntabMission:"🛰 Missions", ntabScience:"🔬 Science", ntabSettle:"🏠 Settlement", ntabAll:"📰 All news", nNone:"No stories in this category yet.", myId:"🪪 My ID", nOrg:"🏛 Gov Chart", orgTitle:"🏛 Republic of Mars — Organization", orgDesc:"The offices of the Republic. They are empty today — the first citizens will fill them. When an office unlocks, any verified citizen can run for it.", orgRoot:"Republic of Mars", orgVacant:"Vacant — awaiting the first election", orgLeading:"Leading", orgLockedAt:"Unlocks at {n} citizens", orgJoin:"🗳 Run & vote — go to elections", orgTerm:"Current term: {d} days", orgCitizens:"Citizens — the voters and the candidates", joinBtn:"🪪 Become a Mars citizen", joinOk:"🎉 You are a Mars citizen now! Your ID card is below. Add your passport anytime to unlock voting.", verTitle:"🔐 Add Your Passport — Unlock Voting", verDesc:"Citizenship starts with just a name and email. Voting rights and citizen benefits unlock when you add your passport — one ID per person, checked against your passport.", verAgree:"This is my own passport, and the information I entered is true and correct.", verBtn:"Register passport", verOk:"✅ Passport registered. You are now a verified citizen — voting is open.", errNoCitizen:"No citizen found with this email. Please join first (name + email above).", errAlreadyVerified:"This citizen already has a passport registered.", errRootSelf:"You cannot link your own ID as your family root.", errVerifyOne:"Please confirm the declaration.", statusV:"STATUS · VERIFIED CITIZEN ✓", statusU:"STATUS · CITIZEN (passport not added)",
 formDesc:"Join in seconds — just your name and email. Your citizen number is issued in registration order. Add your passport later to unlock voting rights and citizen benefits.",
 st1:"1 · Identity", st2:"2 · Account", st3:"3 · Verify", st4:"4 · Issue",
 name:"Full name", namePh:"e.g. DANNY KANG", dob:"Date of birth", nation:"Nationality (Earth)", nationPh:"e.g. South Korea",
@@ -360,7 +381,7 @@ footer:"MARS ID Registry — the identity system for humanity's Mars era.<br>Not
 rName:"Name", rDob:"Date of birth", rNation:"Nationality", rPassport:"Passport", rPassCountry:"Issuing country", rEmail:"Email", rRoot:"Family root", rNone:"—"},
 ko:{tagline:"화성에 언제 가게 될지는 아무도 모릅니다.<br>그래서 미리 등록합니다 — 인류 최초의 화성 시민 명부.",
 count:function(n){return "등록된 시민 " + n + "명";},
-formTitle:"화성 시민 등록", nationOpt:" (선택)", photoL:"증명 사진", photoBtn:"📷 사진 찍기 / 고르기", photoOk:"✅ 카드 사진이 바뀌었습니다.", shareBtn:"📧 이메일로 카드 받기", shareFallback:"이 기기에서는 공유가 안 돼서 카드 이미지를 저장했어요. 이메일에 첨부해서 보내면 됩니다.", ntabTop:"⭐ 주요 뉴스", ntabShip:"🚀 스타쉽", ntabMission:"🛰 미션", ntabScience:"🔬 과학", ntabSettle:"🏠 정착", ntabAll:"📰 전체 뉴스", nNone:"이 분류에는 아직 뉴스가 없어요.", myId:"🪪 내 화성 ID", joinBtn:"🪪 화성 시민 되기", joinOk:"🎉 화성 시민이 됐습니다! 아래에 ID 카드가 발급됐어요. 여권은 나중에 등록하면 투표권이 열립니다.", verTitle:"🔐 여권 등록 — 투표권 열기", verDesc:"시민 가입은 이름과 이메일만으로 끝납니다. 투표권과 시민 혜택은 여권을 등록하면 열립니다 — 여권 기준으로 1인 1 ID를 확인합니다.", verAgree:"본인의 여권이며, 입력한 정보가 사실과 같음을 선언합니다.", verBtn:"여권 등록하기", verOk:"✅ 여권이 등록됐습니다. 인증 시민이 되어 투표할 수 있습니다.", errNoCitizen:"이 이메일로 가입한 시민이 없습니다. 먼저 위에서 이름+이메일로 가입해주세요.", errAlreadyVerified:"이미 여권이 등록된 시민입니다.", errRootSelf:"자기 ID는 가족 뿌리로 연결할 수 없습니다.", errVerifyOne:"선언을 확인해주세요.", statusV:"STATUS · 인증 시민 ✓", statusU:"STATUS · 시민 (여권 미등록)",
+formTitle:"화성 시민 등록", nationOpt:" (선택)", photoL:"증명 사진", photoBtn:"📷 사진 찍기 / 고르기", photoOk:"✅ 카드 사진이 바뀌었습니다.", shareBtn:"📧 이메일로 카드 받기", shareFallback:"이 기기에서는 공유가 안 돼서 카드 이미지를 저장했어요. 이메일에 첨부해서 보내면 됩니다.", ntabTop:"⭐ 주요 뉴스", ntabShip:"🚀 스타쉽", ntabMission:"🛰 미션", ntabScience:"🔬 과학", ntabSettle:"🏠 정착", ntabAll:"📰 전체 뉴스", nNone:"이 분류에는 아직 뉴스가 없어요.", myId:"🪪 내 화성 ID", nOrg:"🏛 조직도", orgTitle:"🏛 화성 공화국 조직도", orgDesc:"공화국의 자리들이에요. 지금은 비어 있지만 첫 시민들이 채워갈 자리입니다. 자리가 열리면 인증 시민 누구나 출마할 수 있어요.", orgRoot:"화성 공화국", orgVacant:"공석 — 첫 선거 대기 중", orgLeading:"현재 1위", orgLockedAt:"시민 {n}명에서 열림", orgJoin:"🗳 출마·투표하러 가기", orgTerm:"현재 임기: {d}일", orgCitizens:"시민 — 유권자이자 후보", joinBtn:"🪪 화성 시민 되기", joinOk:"🎉 화성 시민이 됐습니다! 아래에 ID 카드가 발급됐어요. 여권은 나중에 등록하면 투표권이 열립니다.", verTitle:"🔐 여권 등록 — 투표권 열기", verDesc:"시민 가입은 이름과 이메일만으로 끝납니다. 투표권과 시민 혜택은 여권을 등록하면 열립니다 — 여권 기준으로 1인 1 ID를 확인합니다.", verAgree:"본인의 여권이며, 입력한 정보가 사실과 같음을 선언합니다.", verBtn:"여권 등록하기", verOk:"✅ 여권이 등록됐습니다. 인증 시민이 되어 투표할 수 있습니다.", errNoCitizen:"이 이메일로 가입한 시민이 없습니다. 먼저 위에서 이름+이메일로 가입해주세요.", errAlreadyVerified:"이미 여권이 등록된 시민입니다.", errRootSelf:"자기 ID는 가족 뿌리로 연결할 수 없습니다.", errVerifyOne:"선언을 확인해주세요.", statusV:"STATUS · 인증 시민 ✓", statusU:"STATUS · 시민 (여권 미등록)",
 formDesc:"이름과 이메일만 입력하면 바로 시민이 됩니다. 번호는 등록 순서대로 발급됩니다. 여권은 나중에 등록하면 투표권과 시민 혜택이 열립니다.",
 st1:"1 · 신원", st2:"2 · 계정", st3:"3 · 본인 확인", st4:"4 · 발급",
 name:"영문 이름", namePh:"예: DANNY KANG", dob:"생년월일", nation:"국적 (지구)", nationPh:"예: South Korea",
@@ -383,7 +404,7 @@ footer:"MARS ID Registry — 인류의 화성 시대 신원 체계.<br>지구의
 rName:"이름", rDob:"생년월일", rNation:"국적", rPassport:"여권", rPassCountry:"발급국", rEmail:"이메일", rRoot:"가족 뿌리", rNone:"—"},
 ja:{tagline:"人類がいつ火星へ行くのか、誰にもわかりません。<br>だから今登録します — 人類初の火星市民名簿。",
 count:function(n){return "登録市民: " + n + "人";},
-formTitle:"火星市民登録", nationOpt:"（任意）", photoL:"証明写真", photoBtn:"📷 写真を撮る・選ぶ", photoOk:"✅ カードの写真を更新しました。", shareBtn:"📧 カードをメールで送る", shareFallback:"この端末では共有できないため、カード画像を保存しました。メールに添付してください。", ntabTop:"⭐ トップ", ntabShip:"🚀 スターシップ", ntabMission:"🛰 ミッション", ntabScience:"🔬 科学", ntabSettle:"🏠 入植", ntabAll:"📰 すべて", nNone:"このカテゴリにはまだニュースがありません。", myId:"🪪 マイID", joinBtn:"🪪 火星市民になる", joinOk:"🎉 火星市民になりました！IDカードは下に発行されました。パスポートは後で登録すると投票権が開きます。", verTitle:"🔐 パスポート登録 — 投票権を開く", verDesc:"市民登録は名前とメールだけで完了します。投票権と市民特典はパスポート登録で開きます — パスポートで1人1 IDを確認します。", verAgree:"本人のパスポートであり、入力した情報が正しいことを宣言します。", verBtn:"パスポートを登録", verOk:"✅ パスポートが登録されました。認証市民として投票できます。", errNoCitizen:"このメールで登録した市民が見つかりません。先に上で名前＋メールで登録してください。", errAlreadyVerified:"すでにパスポートが登録されています。", errRootSelf:"自分のIDは家族ルートに連結できません。", errVerifyOne:"宣言を確認してください。", statusV:"STATUS · 認証市民 ✓", statusU:"STATUS · 市民（パスポート未登録）",
+formTitle:"火星市民登録", nationOpt:"（任意）", photoL:"証明写真", photoBtn:"📷 写真を撮る・選ぶ", photoOk:"✅ カードの写真を更新しました。", shareBtn:"📧 カードをメールで送る", shareFallback:"この端末では共有できないため、カード画像を保存しました。メールに添付してください。", ntabTop:"⭐ トップ", ntabShip:"🚀 スターシップ", ntabMission:"🛰 ミッション", ntabScience:"🔬 科学", ntabSettle:"🏠 入植", ntabAll:"📰 すべて", nNone:"このカテゴリにはまだニュースがありません。", myId:"🪪 マイID", nOrg:"🏛 組織図", orgTitle:"🏛 火星共和国 — 組織図", orgDesc:"共和国の役職です。今は空席ですが、最初の市民が埋めていきます。解放されれば、認証市民は誰でも立候補できます。", orgRoot:"火星共和国", orgVacant:"空席 — 初の選挙待ち", orgLeading:"現在トップ", orgLockedAt:"市民{n}人で解放", orgJoin:"🗳 立候補・投票へ", orgTerm:"現在の任期: {d}日", orgCitizens:"市民 — 有権者であり候補者", joinBtn:"🪪 火星市民になる", joinOk:"🎉 火星市民になりました！IDカードは下に発行されました。パスポートは後で登録すると投票権が開きます。", verTitle:"🔐 パスポート登録 — 投票権を開く", verDesc:"市民登録は名前とメールだけで完了します。投票権と市民特典はパスポート登録で開きます — パスポートで1人1 IDを確認します。", verAgree:"本人のパスポートであり、入力した情報が正しいことを宣言します。", verBtn:"パスポートを登録", verOk:"✅ パスポートが登録されました。認証市民として投票できます。", errNoCitizen:"このメールで登録した市民が見つかりません。先に上で名前＋メールで登録してください。", errAlreadyVerified:"すでにパスポートが登録されています。", errRootSelf:"自分のIDは家族ルートに連結できません。", errVerifyOne:"宣言を確認してください。", statusV:"STATUS · 認証市民 ✓", statusU:"STATUS · 市民（パスポート未登録）",
 formDesc:"名前とメールだけで数秒で登録できます。番号は登録順に発行されます。パスポートは後で登録すると投票権と特典が開きます。",
 st1:"1 · 身分", st2:"2 · アカウント", st3:"3 · 本人確認", st4:"4 · 発行",
 name:"氏名（パスポート表記）", namePh:"例: DANNY KANG", dob:"生年月日", nation:"国籍（地球）", nationPh:"例: Japan",
@@ -406,7 +427,7 @@ footer:"MARS ID Registry — 人類の火星時代の身分システム。<br>�
 rName:"氏名", rDob:"生年月日", rNation:"国籍", rPassport:"パスポート", rPassCountry:"発行国", rEmail:"メール", rRoot:"家族ルーツ", rNone:"—"},
 zh:{tagline:"没有人知道人类何时前往火星。<br>所以我们现在就注册 — 人类第一份火星公民名册。",
 count:function(n){return "已注册公民: " + n + "人";},
-formTitle:"火星公民注册", nationOpt:"（可选）", photoL:"证件照片", photoBtn:"📷 拍照或选择照片", photoOk:"✅ 卡片照片已更新。", shareBtn:"📧 把卡片发到邮箱", shareFallback:"此设备不支持分享，已下载卡片图片。请把它附到邮件里。", ntabTop:"⭐ 头条", ntabShip:"🚀 星舰", ntabMission:"🛰 任务", ntabScience:"🔬 科学", ntabSettle:"🏠 定居", ntabAll:"📰 全部", nNone:"此类别暂时没有新闻。", myId:"🪪 我的ID", joinBtn:"🪪 成为火星公民", joinOk:"🎉 您已成为火星公民！ID卡已在下方发放。之后登记护照即可开启投票权。", verTitle:"🔐 登记护照 — 开启投票权", verDesc:"公民注册只需姓名和邮箱。登记护照后开启投票权和公民福利 — 以护照核对一人一号。", verAgree:"这是我本人的护照，所填信息真实无误。", verBtn:"登记护照", verOk:"✅ 护照已登记。您已是认证公民，可以投票。", errNoCitizen:"未找到用此邮箱注册的公民。请先在上方用姓名＋邮箱注册。", errAlreadyVerified:"该公民已登记护照。", errRootSelf:"不能把自己的ID作为家族根链接。", errVerifyOne:"请确认声明。", statusV:"STATUS · 认证公民 ✓", statusU:"STATUS · 公民（未登记护照）",
+formTitle:"火星公民注册", nationOpt:"（可选）", photoL:"证件照片", photoBtn:"📷 拍照或选择照片", photoOk:"✅ 卡片照片已更新。", shareBtn:"📧 把卡片发到邮箱", shareFallback:"此设备不支持分享，已下载卡片图片。请把它附到邮件里。", ntabTop:"⭐ 头条", ntabShip:"🚀 星舰", ntabMission:"🛰 任务", ntabScience:"🔬 科学", ntabSettle:"🏠 定居", ntabAll:"📰 全部", nNone:"此类别暂时没有新闻。", myId:"🪪 我的ID", nOrg:"🏛 组织图", orgTitle:"🏛 火星共和国 — 组织图", orgDesc:"共和国职位一览。目前都是空缺，将由首批公民填补。职位开启后，任何认证公民都可以参选。", orgRoot:"火星共和国", orgVacant:"空缺 — 等待首次选举", orgLeading:"当前领先", orgLockedAt:"{n}名公民时开启", orgJoin:"🗳 前往参选和投票", orgTerm:"当前任期: {d}天", orgCitizens:"公民 — 选民与候选人", joinBtn:"🪪 成为火星公民", joinOk:"🎉 您已成为火星公民！ID卡已在下方发放。之后登记护照即可开启投票权。", verTitle:"🔐 登记护照 — 开启投票权", verDesc:"公民注册只需姓名和邮箱。登记护照后开启投票权和公民福利 — 以护照核对一人一号。", verAgree:"这是我本人的护照，所填信息真实无误。", verBtn:"登记护照", verOk:"✅ 护照已登记。您已是认证公民，可以投票。", errNoCitizen:"未找到用此邮箱注册的公民。请先在上方用姓名＋邮箱注册。", errAlreadyVerified:"该公民已登记护照。", errRootSelf:"不能把自己的ID作为家族根链接。", errVerifyOne:"请确认声明。", statusV:"STATUS · 认证公民 ✓", statusU:"STATUS · 公民（未登记护照）",
 formDesc:"只需姓名和邮箱，几秒即可注册。编号按注册顺序发放。之后登记护照即可开启投票权和公民福利。",
 st1:"1 · 身份", st2:"2 · 账户", st3:"3 · 本人确认", st4:"4 · 发放",
 name:"姓名（护照拼写）", namePh:"例: DANNY KANG", dob:"出生日期", nation:"国籍（地球）", nationPh:"例: China",
@@ -429,7 +450,7 @@ footer:"MARS ID Registry — 人类火星时代的身份体系。<br>不由任�
 rName:"姓名", rDob:"出生日期", rNation:"国籍", rPassport:"护照", rPassCountry:"签发国", rEmail:"邮箱", rRoot:"家庭根", rNone:"—"},
 es:{tagline:"Nadie sabe cuándo irá la humanidad a Marte.<br>Por eso nos registramos ahora — el primer registro de ciudadanos de Marte.",
 count:function(n){return "Ciudadanos registrados: " + n;},
-formTitle:"Registro de Ciudadano de Marte", nationOpt:" (opcional)", photoL:"Foto de identificación", photoBtn:"📷 Tomar o elegir una foto", photoOk:"✅ Foto de la tarjeta actualizada.", shareBtn:"📧 Enviar mi tarjeta por correo", shareFallback:"Compartir no está disponible aquí — la imagen se descargó. Adjúntala a tu correo.", ntabTop:"⭐ Destacadas", ntabShip:"🚀 Starship", ntabMission:"🛰 Misiones", ntabScience:"🔬 Ciencia", ntabSettle:"🏠 Asentamiento", ntabAll:"📰 Todas", nNone:"Aún no hay noticias en esta categoría.", myId:"🪪 Mi ID", joinBtn:"🪪 Ser ciudadano de Marte", joinOk:"🎉 ¡Ya eres ciudadano de Marte! Tu tarjeta está abajo. Añade tu pasaporte cuando quieras para desbloquear el voto.", verTitle:"🔐 Añade tu pasaporte — desbloquea el voto", verDesc:"La ciudadanía empieza solo con nombre y correo. El voto y los beneficios se desbloquean al añadir tu pasaporte: un ID por persona, verificado con el pasaporte.", verAgree:"Este es mi propio pasaporte y la información es verdadera y correcta.", verBtn:"Registrar pasaporte", verOk:"✅ Pasaporte registrado. Ya eres ciudadano verificado: puedes votar.", errNoCitizen:"No se encontró ningún ciudadano con este correo. Regístrate primero arriba (nombre + correo).", errAlreadyVerified:"Este ciudadano ya tiene un pasaporte registrado.", errRootSelf:"No puedes enlazar tu propio ID como raíz familiar.", errVerifyOne:"Confirma la declaración.", statusV:"STATUS · CIUDADANO VERIFICADO ✓", statusU:"STATUS · CIUDADANO (sin pasaporte)",
+formTitle:"Registro de Ciudadano de Marte", nationOpt:" (opcional)", photoL:"Foto de identificación", photoBtn:"📷 Tomar o elegir una foto", photoOk:"✅ Foto de la tarjeta actualizada.", shareBtn:"📧 Enviar mi tarjeta por correo", shareFallback:"Compartir no está disponible aquí — la imagen se descargó. Adjúntala a tu correo.", ntabTop:"⭐ Destacadas", ntabShip:"🚀 Starship", ntabMission:"🛰 Misiones", ntabScience:"🔬 Ciencia", ntabSettle:"🏠 Asentamiento", ntabAll:"📰 Todas", nNone:"Aún no hay noticias en esta categoría.", myId:"🪪 Mi ID", nOrg:"🏛 Organigrama", orgTitle:"🏛 República de Marte — Organización", orgDesc:"Los cargos de la República. Hoy están vacíos — los primeros ciudadanos los ocuparán. Cuando un cargo se desbloquea, cualquier ciudadano verificado puede postularse.", orgRoot:"República de Marte", orgVacant:"Vacante — esperando la primera elección", orgLeading:"En cabeza", orgLockedAt:"Se desbloquea con {n} ciudadanos", orgJoin:"🗳 Postularse y votar", orgTerm:"Mandato actual: {d} días", orgCitizens:"Ciudadanos — votantes y candidatos", joinBtn:"🪪 Ser ciudadano de Marte", joinOk:"🎉 ¡Ya eres ciudadano de Marte! Tu tarjeta está abajo. Añade tu pasaporte cuando quieras para desbloquear el voto.", verTitle:"🔐 Añade tu pasaporte — desbloquea el voto", verDesc:"La ciudadanía empieza solo con nombre y correo. El voto y los beneficios se desbloquean al añadir tu pasaporte: un ID por persona, verificado con el pasaporte.", verAgree:"Este es mi propio pasaporte y la información es verdadera y correcta.", verBtn:"Registrar pasaporte", verOk:"✅ Pasaporte registrado. Ya eres ciudadano verificado: puedes votar.", errNoCitizen:"No se encontró ningún ciudadano con este correo. Regístrate primero arriba (nombre + correo).", errAlreadyVerified:"Este ciudadano ya tiene un pasaporte registrado.", errRootSelf:"No puedes enlazar tu propio ID como raíz familiar.", errVerifyOne:"Confirma la declaración.", statusV:"STATUS · CIUDADANO VERIFICADO ✓", statusU:"STATUS · CIUDADANO (sin pasaporte)",
 formDesc:"Regístrate en segundos — solo tu nombre y correo. Tu número se emite en orden de registro. Añade tu pasaporte después para desbloquear el voto y los beneficios.",
 st1:"1 · Identidad", st2:"2 · Cuenta", st3:"3 · Verificación", st4:"4 · Emisión",
 name:"Nombre completo (como en el pasaporte)", namePh:"ej. DANNY KANG", dob:"Fecha de nacimiento", nation:"Nacionalidad (Tierra)", nationPh:"ej. España",
@@ -452,7 +473,7 @@ footer:"MARS ID Registry — el sistema de identidad para la era marciana de la 
 rName:"Nombre", rDob:"Nacimiento", rNation:"Nacionalidad", rPassport:"Pasaporte", rPassCountry:"País emisor", rEmail:"Correo", rRoot:"Raíz familiar", rNone:"—"},
 pt:{tagline:"Ninguém sabe quando a humanidade irá a Marte.<br>Por isso nos registramos agora — o primeiro registro de cidadãos de Marte.",
 count:function(n){return "Cidadãos registrados: " + n;},
-formTitle:"Registro de Cidadão de Marte", nationOpt:" (opcional)", photoL:"Foto de identificação", photoBtn:"📷 Tirar ou escolher uma foto", photoOk:"✅ Foto do cartão atualizada.", shareBtn:"📧 Enviar meu cartão por e-mail", shareFallback:"Compartilhar não está disponível aqui — a imagem foi baixada. Anexe-a ao seu e-mail.", ntabTop:"⭐ Destaques", ntabShip:"🚀 Starship", ntabMission:"🛰 Missões", ntabScience:"🔬 Ciência", ntabSettle:"🏠 Povoamento", ntabAll:"📰 Todas", nNone:"Ainda não há notícias nesta categoria.", myId:"🪪 Meu ID", joinBtn:"🪪 Tornar-se cidadão de Marte", joinOk:"🎉 Agora você é cidadão de Marte! Seu cartão está abaixo. Adicione seu passaporte quando quiser para liberar o voto.", verTitle:"🔐 Adicione seu passaporte — libere o voto", verDesc:"A cidadania começa só com nome e e-mail. O voto e os benefícios são liberados ao adicionar o passaporte — um ID por pessoa, conferido pelo passaporte.", verAgree:"Este é o meu próprio passaporte e as informações são verdadeiras e corretas.", verBtn:"Registrar passaporte", verOk:"✅ Passaporte registrado. Você é um cidadão verificado — pode votar.", errNoCitizen:"Nenhum cidadão encontrado com este e-mail. Registre-se primeiro acima (nome + e-mail).", errAlreadyVerified:"Este cidadão já tem um passaporte registrado.", errRootSelf:"Você não pode ligar seu próprio ID como raiz familiar.", errVerifyOne:"Confirme a declaração.", statusV:"STATUS · CIDADÃO VERIFICADO ✓", statusU:"STATUS · CIDADÃO (sem passaporte)",
+formTitle:"Registro de Cidadão de Marte", nationOpt:" (opcional)", photoL:"Foto de identificação", photoBtn:"📷 Tirar ou escolher uma foto", photoOk:"✅ Foto do cartão atualizada.", shareBtn:"📧 Enviar meu cartão por e-mail", shareFallback:"Compartilhar não está disponível aqui — a imagem foi baixada. Anexe-a ao seu e-mail.", ntabTop:"⭐ Destaques", ntabShip:"🚀 Starship", ntabMission:"🛰 Missões", ntabScience:"🔬 Ciência", ntabSettle:"🏠 Povoamento", ntabAll:"📰 Todas", nNone:"Ainda não há notícias nesta categoria.", myId:"🪪 Meu ID", nOrg:"🏛 Organograma", orgTitle:"🏛 República de Marte — Organização", orgDesc:"Os cargos da República. Hoje estão vazios — os primeiros cidadãos vão ocupá-los. Quando um cargo é liberado, qualquer cidadão verificado pode se candidatar.", orgRoot:"República de Marte", orgVacant:"Vago — aguardando a primeira eleição", orgLeading:"Liderando", orgLockedAt:"Libera com {n} cidadãos", orgJoin:"🗳 Candidatar-se e votar", orgTerm:"Mandato atual: {d} dias", orgCitizens:"Cidadãos — eleitores e candidatos", joinBtn:"🪪 Tornar-se cidadão de Marte", joinOk:"🎉 Agora você é cidadão de Marte! Seu cartão está abaixo. Adicione seu passaporte quando quiser para liberar o voto.", verTitle:"🔐 Adicione seu passaporte — libere o voto", verDesc:"A cidadania começa só com nome e e-mail. O voto e os benefícios são liberados ao adicionar o passaporte — um ID por pessoa, conferido pelo passaporte.", verAgree:"Este é o meu próprio passaporte e as informações são verdadeiras e corretas.", verBtn:"Registrar passaporte", verOk:"✅ Passaporte registrado. Você é um cidadão verificado — pode votar.", errNoCitizen:"Nenhum cidadão encontrado com este e-mail. Registre-se primeiro acima (nome + e-mail).", errAlreadyVerified:"Este cidadão já tem um passaporte registrado.", errRootSelf:"Você não pode ligar seu próprio ID como raiz familiar.", errVerifyOne:"Confirme a declaração.", statusV:"STATUS · CIDADÃO VERIFICADO ✓", statusU:"STATUS · CIDADÃO (sem passaporte)",
 formDesc:"Registre-se em segundos — só nome e e-mail. Seu número é emitido por ordem de registro. Adicione o passaporte depois para liberar voto e benefícios.",
 st1:"1 · Identidade", st2:"2 · Conta", st3:"3 · Verificação", st4:"4 · Emissão",
 name:"Nome completo (como no passaporte)", namePh:"ex. DANNY KANG", dob:"Data de nascimento", nation:"Nacionalidade (Terra)", nationPh:"ex. Brasil",
@@ -475,7 +496,7 @@ footer:"MARS ID Registry — o sistema de identidade para a era marciana da huma
 rName:"Nome", rDob:"Nascimento", rNation:"Nacionalidade", rPassport:"Passaporte", rPassCountry:"País emissor", rEmail:"E-mail", rRoot:"Raiz familiar", rNone:"—"},
 de:{tagline:"Niemand weiß, wann die Menschheit zum Mars aufbricht.<br>Darum registrieren wir uns jetzt — das erste Bürgerregister des Mars.",
 count:function(n){return "Registrierte Bürger: " + n;},
-formTitle:"Mars-Bürgerregistrierung", nationOpt:" (optional)", photoL:"Passfoto", photoBtn:"📷 Foto aufnehmen oder wählen", photoOk:"✅ Kartenfoto aktualisiert.", shareBtn:"📧 Karte per E-Mail senden", shareFallback:"Teilen ist hier nicht verfügbar — das Kartenbild wurde heruntergeladen. Einfach an die E-Mail anhängen.", ntabTop:"⭐ Top-Meldungen", ntabShip:"🚀 Starship", ntabMission:"🛰 Missionen", ntabScience:"🔬 Wissenschaft", ntabSettle:"🏠 Besiedlung", ntabAll:"📰 Alle", nNone:"Noch keine Meldungen in dieser Kategorie.", myId:"🪪 Meine ID", joinBtn:"🪪 Mars-Bürger werden", joinOk:"🎉 Du bist jetzt Mars-Bürger! Deine ID-Karte ist unten. Füge deinen Pass jederzeit hinzu, um das Wahlrecht freizuschalten.", verTitle:"🔐 Pass hinzufügen — Wahlrecht freischalten", verDesc:"Die Bürgerschaft startet nur mit Name und E-Mail. Wahlrecht und Vorteile werden mit dem Pass freigeschaltet — eine ID pro Person, geprüft am Pass.", verAgree:"Dies ist mein eigener Pass, und alle Angaben sind wahr und korrekt.", verBtn:"Pass registrieren", verOk:"✅ Pass registriert. Du bist jetzt verifizierter Bürger — Wählen ist offen.", errNoCitizen:"Kein Bürger mit dieser E-Mail gefunden. Bitte zuerst oben registrieren (Name + E-Mail).", errAlreadyVerified:"Dieser Bürger hat bereits einen Pass registriert.", errRootSelf:"Die eigene ID kann nicht als Familienwurzel verknüpft werden.", errVerifyOne:"Bitte die Erklärung bestätigen.", statusV:"STATUS · VERIFIZIERTER BÜRGER ✓", statusU:"STATUS · BÜRGER (Pass fehlt)",
+formTitle:"Mars-Bürgerregistrierung", nationOpt:" (optional)", photoL:"Passfoto", photoBtn:"📷 Foto aufnehmen oder wählen", photoOk:"✅ Kartenfoto aktualisiert.", shareBtn:"📧 Karte per E-Mail senden", shareFallback:"Teilen ist hier nicht verfügbar — das Kartenbild wurde heruntergeladen. Einfach an die E-Mail anhängen.", ntabTop:"⭐ Top-Meldungen", ntabShip:"🚀 Starship", ntabMission:"🛰 Missionen", ntabScience:"🔬 Wissenschaft", ntabSettle:"🏠 Besiedlung", ntabAll:"📰 Alle", nNone:"Noch keine Meldungen in dieser Kategorie.", myId:"🪪 Meine ID", nOrg:"🏛 Organigramm", orgTitle:"🏛 Republik Mars — Organisation", orgDesc:"Die Ämter der Republik. Heute sind sie leer — die ersten Bürger werden sie füllen. Sobald ein Amt freigeschaltet ist, kann jeder verifizierte Bürger kandidieren.", orgRoot:"Republik Mars", orgVacant:"Frei — wartet auf die erste Wahl", orgLeading:"Führend", orgLockedAt:"Wird bei {n} Bürgern freigeschaltet", orgJoin:"🗳 Kandidieren & wählen", orgTerm:"Aktuelle Amtszeit: {d} Tage", orgCitizens:"Bürger — Wähler & Kandidaten", joinBtn:"🪪 Mars-Bürger werden", joinOk:"🎉 Du bist jetzt Mars-Bürger! Deine ID-Karte ist unten. Füge deinen Pass jederzeit hinzu, um das Wahlrecht freizuschalten.", verTitle:"🔐 Pass hinzufügen — Wahlrecht freischalten", verDesc:"Die Bürgerschaft startet nur mit Name und E-Mail. Wahlrecht und Vorteile werden mit dem Pass freigeschaltet — eine ID pro Person, geprüft am Pass.", verAgree:"Dies ist mein eigener Pass, und alle Angaben sind wahr und korrekt.", verBtn:"Pass registrieren", verOk:"✅ Pass registriert. Du bist jetzt verifizierter Bürger — Wählen ist offen.", errNoCitizen:"Kein Bürger mit dieser E-Mail gefunden. Bitte zuerst oben registrieren (Name + E-Mail).", errAlreadyVerified:"Dieser Bürger hat bereits einen Pass registriert.", errRootSelf:"Die eigene ID kann nicht als Familienwurzel verknüpft werden.", errVerifyOne:"Bitte die Erklärung bestätigen.", statusV:"STATUS · VERIFIZIERTER BÜRGER ✓", statusU:"STATUS · BÜRGER (Pass fehlt)",
 formDesc:"In Sekunden registriert — nur Name und E-Mail. Deine Nummer wird in Registrierungsreihenfolge vergeben. Füge deinen Pass später hinzu für Wahlrecht und Vorteile.",
 st1:"1 · Identität", st2:"2 · Konto", st3:"3 · Prüfung", st4:"4 · Ausgabe",
 name:"Vollständiger Name (wie im Reisepass)", namePh:"z. B. DANNY KANG", dob:"Geburtsdatum", nation:"Staatsangehörigkeit (Erde)", nationPh:"z. B. Deutschland",
@@ -498,7 +519,7 @@ footer:"MARS ID Registry — das Identitätssystem für das Mars-Zeitalter der M
 rName:"Name", rDob:"Geburtsdatum", rNation:"Nationalität", rPassport:"Reisepass", rPassCountry:"Ausstellungsland", rEmail:"E-Mail", rRoot:"Familienwurzel", rNone:"—"},
 fr:{tagline:"Personne ne sait quand l'humanité partira pour Mars.<br>Alors nous nous enregistrons dès maintenant — le premier registre de citoyens de Mars.",
 count:function(n){return "Citoyens enregistrés : " + n;},
-formTitle:"Enregistrement de citoyen de Mars", nationOpt:" (facultatif)", photoL:"Photo d’identité", photoBtn:"📷 Prendre ou choisir une photo", photoOk:"✅ Photo de la carte mise à jour.", shareBtn:"📧 Recevoir ma carte par e-mail", shareFallback:"Le partage n’est pas disponible ici — l’image a été téléchargée. Joignez-la à votre e-mail.", ntabTop:"⭐ À la une", ntabShip:"🚀 Starship", ntabMission:"🛰 Missions", ntabScience:"🔬 Science", ntabSettle:"🏠 Colonisation", ntabAll:"📰 Toutes", nNone:"Aucune nouvelle dans cette catégorie pour le moment.", myId:"🪪 Mon ID", joinBtn:"🪪 Devenir citoyen de Mars", joinOk:"🎉 Vous êtes maintenant citoyen de Mars ! Votre carte est ci-dessous. Ajoutez votre passeport quand vous voulez pour débloquer le vote.", verTitle:"🔐 Ajoutez votre passeport — débloquez le vote", verDesc:"La citoyenneté commence avec juste un nom et un e-mail. Le vote et les avantages se débloquent avec le passeport — un ID par personne, vérifié par le passeport.", verAgree:"Ceci est mon propre passeport, et les informations saisies sont vraies et correctes.", verBtn:"Enregistrer le passeport", verOk:"✅ Passeport enregistré. Vous êtes citoyen vérifié — le vote est ouvert.", errNoCitizen:"Aucun citoyen trouvé avec cet e-mail. Inscrivez-vous d’abord ci-dessus (nom + e-mail).", errAlreadyVerified:"Ce citoyen a déjà un passeport enregistré.", errRootSelf:"Vous ne pouvez pas lier votre propre ID comme racine familiale.", errVerifyOne:"Veuillez confirmer la déclaration.", statusV:"STATUS · CITOYEN VÉRIFIÉ ✓", statusU:"STATUS · CITOYEN (sans passeport)",
+formTitle:"Enregistrement de citoyen de Mars", nationOpt:" (facultatif)", photoL:"Photo d’identité", photoBtn:"📷 Prendre ou choisir une photo", photoOk:"✅ Photo de la carte mise à jour.", shareBtn:"📧 Recevoir ma carte par e-mail", shareFallback:"Le partage n’est pas disponible ici — l’image a été téléchargée. Joignez-la à votre e-mail.", ntabTop:"⭐ À la une", ntabShip:"🚀 Starship", ntabMission:"🛰 Missions", ntabScience:"🔬 Science", ntabSettle:"🏠 Colonisation", ntabAll:"📰 Toutes", nNone:"Aucune nouvelle dans cette catégorie pour le moment.", myId:"🪪 Mon ID", nOrg:"🏛 Organigramme", orgTitle:"🏛 République de Mars — Organisation", orgDesc:"Les fonctions de la République. Elles sont vacantes aujourd’hui — les premiers citoyens les occuperont. Quand une fonction se débloque, tout citoyen vérifié peut se présenter.", orgRoot:"République de Mars", orgVacant:"Vacant — en attente de la première élection", orgLeading:"En tête", orgLockedAt:"Se débloque à {n} citoyens", orgJoin:"🗳 Se présenter et voter", orgTerm:"Mandat actuel : {d} jours", orgCitizens:"Citoyens — électeurs et candidats", joinBtn:"🪪 Devenir citoyen de Mars", joinOk:"🎉 Vous êtes maintenant citoyen de Mars ! Votre carte est ci-dessous. Ajoutez votre passeport quand vous voulez pour débloquer le vote.", verTitle:"🔐 Ajoutez votre passeport — débloquez le vote", verDesc:"La citoyenneté commence avec juste un nom et un e-mail. Le vote et les avantages se débloquent avec le passeport — un ID par personne, vérifié par le passeport.", verAgree:"Ceci est mon propre passeport, et les informations saisies sont vraies et correctes.", verBtn:"Enregistrer le passeport", verOk:"✅ Passeport enregistré. Vous êtes citoyen vérifié — le vote est ouvert.", errNoCitizen:"Aucun citoyen trouvé avec cet e-mail. Inscrivez-vous d’abord ci-dessus (nom + e-mail).", errAlreadyVerified:"Ce citoyen a déjà un passeport enregistré.", errRootSelf:"Vous ne pouvez pas lier votre propre ID comme racine familiale.", errVerifyOne:"Veuillez confirmer la déclaration.", statusV:"STATUS · CITOYEN VÉRIFIÉ ✓", statusU:"STATUS · CITOYEN (sans passeport)",
 formDesc:"Inscrivez-vous en quelques secondes — juste votre nom et e-mail. Votre numéro est émis dans l’ordre d’inscription. Ajoutez votre passeport plus tard pour débloquer le vote et les avantages.",
 st1:"1 · Identité", st2:"2 · Compte", st3:"3 · Vérification", st4:"4 · Délivrance",
 name:"Nom complet (comme sur le passeport)", namePh:"ex. DANNY KANG", dob:"Date de naissance", nation:"Nationalité (Terre)", nationPh:"ex. France",
@@ -805,6 +826,9 @@ function applyLang(){
   $("tVPassExpiry").textContent = t.passExpiry;
   $("tVAgree").textContent = t.verAgree;
   $("verifyBtn").textContent = t.verBtn;
+  $("nOrg").textContent = t.nOrg;
+  $("tOrgTitle").textContent = t.orgTitle; $("tOrgDesc").textContent = t.orgDesc;
+  $("orgJoinBtn").textContent = t.orgJoin;
   $("tPhoto").textContent = t.photoL; $("photoBtn").textContent = t.photoBtn;
   $("tVPhoto").textContent = t.photoL; $("vPhotoBtn").textContent = t.photoBtn;
   $("shareBtn").textContent = t.shareBtn;
@@ -1202,6 +1226,10 @@ $("againBtn").addEventListener("click", function(){
   $("register").scrollIntoView({behavior:"smooth", block:"start"});
 });
 
+$("orgJoinBtn").addEventListener("click", function(){
+  $("gov").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
 $("langSel").addEventListener("change", function(){
   lang = $("langSel").value;
   localStorage.setItem(LANG_KEY, lang);
@@ -1334,6 +1362,40 @@ function renderElection(){
     d.appendChild(btn);
     box.appendChild(d);
   });
+  renderOrg();
+}
+
+var OFFICE_ICON = { president: "👑", senate: "🏛️", house: "🗳️", mayor: "🏙️", leader: "🌆" };
+function renderOrg(){
+  var box = $("orgChart");
+  if(!box) return;
+  var t = T(), e = ET();
+  var n = loadCitizens().length;
+  var data = loadElec();
+  box.innerHTML = "";
+  var root = document.createElement("div"); root.className = "orgroot";
+  root.innerHTML = '<div class="t">🏛 ' + escapeHtml(t.orgRoot) + '</div><div class="s">' +
+    escapeHtml(t.orgTerm.replace("{d}", termDays(n))) + '</div>';
+  box.appendChild(root);
+  ["president", "senate", "house", "mayor", "leader"].forEach(function(off){
+    var locked = !officeUnlocked(off, n);
+    var top = null;
+    (data.candidates || []).forEach(function(c){
+      if(c.office === off && (!top || c.votes > top.votes)) top = c;
+    });
+    var status;
+    if(locked) status = "🔒 " + t.orgLockedAt.replace("{n}", officeUnlockAt(off));
+    else if(top && top.votes > 0) status = t.orgLeading + ": " + top.name + " (" + top.votes + ")";
+    else status = t.orgVacant;
+    var row = document.createElement("div");
+    row.className = "orgrow" + (locked ? " locked" : "");
+    row.innerHTML = '<div class="orgicon">' + OFFICE_ICON[off] + '</div><div><div class="orgname">' +
+      escapeHtml(e[off]) + '</div><div class="orgstatus">' + escapeHtml(status) + '</div></div>';
+    box.appendChild(row);
+  });
+  var base = document.createElement("div"); base.className = "orgbase";
+  base.textContent = "👥 " + t.orgCitizens + " · " + n;
+  box.appendChild(base);
 }
 
 function castVote(candId){
