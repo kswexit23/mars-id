@@ -183,8 +183,9 @@
 .cert-fine{margin-top:1.5em;font-size:.82em;line-height:1.55;color:#8b9cae;font-family:Helvetica,Arial,sans-serif}
 .certmodal{position:fixed;inset:0;background:rgba(6,3,1,.9);z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
 .certmodal.show{display:flex}
-.certmodal .cert{font-size:14.5px;max-width:720px;width:100%;cursor:default;max-height:94vh;overflow:auto}
-.certclose{position:fixed;top:12px;right:14px;z-index:81;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:50%;width:42px;height:42px;font-size:19px;cursor:pointer}
+.certmodal .cert{font-size:15px;width:680px;max-width:none;position:absolute;left:0;top:0;transform-origin:top left}
+.cert-fit{position:relative}
+.certclose{position:fixed;top:14px;right:14px;z-index:81;background:#ffffff;color:#16100c;border:none;border-radius:50%;width:50px;height:50px;font-size:23px;font-weight:700;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.55)}
 
 </style>
 </head>
@@ -470,12 +471,12 @@
 </div>
 <div id="certModal" class="certmodal">
   <button class="certclose" id="certCloseBtn">✕</button>
-  <div id="certBig" class="cert"></div>
+  <div class="cert-fit" id="certFit"><div id="certBig" class="cert"></div></div>
 </div>
 <canvas id="exportCanvas" width="1010" height="640" class="hidden"></canvas>
 
 <script>
-var APP_VERSION = "202612021855";
+var APP_VERSION = "202612021858";
 (function(){
   function chk(){
     fetch("version.txt?cb=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.text(); }).then(function(v){
@@ -1590,7 +1591,19 @@ function certInner(c){
     + '<div class="cert-fine">This certificate is issued by the Mars ID Registry (marsid.app) as a record of registration in the Human Registry of Mars. It is not issued by, and does not imply recognition by, any government of Earth.</div>'
     + '</div></div>';
 }
-$("certViewBtn").addEventListener("click", function(){ $("certModal").classList.add("show"); });
+function fitCert(){
+  var big = $("certBig"), fit = $("certFit");
+  if(!big || !fit) return;
+  var w = 680, h = big.offsetHeight;
+  if(!h) return;
+  var s = Math.min((window.innerWidth - 28) / w, (window.innerHeight - 120) / h, 1);
+  if(!(s > 0)) s = 0.1;
+  fit.style.width = (w * s) + "px";
+  fit.style.height = (h * s) + "px";
+  big.style.transform = "scale(" + s + ")";
+}
+window.addEventListener("resize", function(){ if($("certModal").classList.contains("show")) fitCert(); });
+$("certViewBtn").addEventListener("click", function(){ $("certModal").classList.add("show"); fitCert(); });
 $("certCloseBtn").addEventListener("click", function(){ $("certModal").classList.remove("show"); });
 $("certModal").addEventListener("click", function(e){ if(e.target === this) this.classList.remove("show"); });
 
