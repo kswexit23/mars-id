@@ -476,7 +476,7 @@
 <canvas id="exportCanvas" width="1010" height="640" class="hidden"></canvas>
 
 <script>
-var APP_VERSION = "202612021858";
+var APP_VERSION = "202612021922";
 (function(){
   function chk(){
     fetch("version.txt?cb=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.text(); }).then(function(v){
@@ -821,13 +821,17 @@ var MILESTONES = [
 var ELECT = {
 ko:{title:"🗳 화성 선거 (시범)", desc:"시민이 뽑는 화성 공화국의 대표. 회원이 적을 때는 임기를 짧게 잡아 자주 다시 뽑는다 — 그래야 새 시민에게도 계속 기회가 오고 사람도 계속 모인다. 회원이 늘면 대통령 선거는 전체가, 상원은 대륙별 지역구로, 하원은 나라별로 나눠서 더 크게 뽑는다.",
 termRule:function(n, d){ return "현재 등록 시민 " + n + "명 → 지금 임기: " + d + "일"; },
+termRuleM:function(d){ return "지금 임기: " + d + "일"; },
 termTable:"임기 규칙 — 시민 10명 미만: 7일 · 100명 미만: 30일 · 1,000명 미만: 90일 · 10,000명 미만: 180일 · 그 이상: 1년",
 president:"대통령", senate:"상원 · 대륙별", house:"하원 · 나라별",
 mayor:"시장 · 도시별", leader:"방장 · 커뮤니티별",
 stageNow:function(name, n){ return "현재 단계: " + name + " (시민 " + n + "명)"; },
+stageNowM:function(name){ return "현재 단계: " + name; },
 stageNext:function(left, at){ return "다음 단계까지 " + left + "명 — 시민 " + at + "명이 되면 열립니다."; },
+stageNextM:function(at){ return "다음 단계는 시민 " + at + "명이 되면 열립니다."; },
 stageOpen:"열림", citizensUnit:"명",
 lockMsg:function(at, n){ return "🔒 아직 안 열린 직책입니다. 시민 " + at + "명이 되면 이 선거가 열립니다. (현재 " + n + "명)"; },
+lockMsgM:function(at){ return "🔒 아직 안 열린 직책입니다. 시민 " + at + "명이 되면 이 선거가 열립니다."; },
 banner:function(at, office){ return "🎉 시민 " + at + "명 돌파! 새 선거 기간이 열렸습니다 — " + office + " 선거가 시작됐습니다."; },
 bannerBtn:"확인",
 countryByOffice:{president:"나라", senate:"나라", house:"나라", mayor:"도시 이름", leader:"커뮤니티 (나라/지역)"},
@@ -840,13 +844,17 @@ votedMsg:"투표가 반영됐습니다.", gateMsg:"🔒 투표는 여권을 등�
 note:"※ 시범 선거: 후보와 투표는 이 기기에만 저장됩니다. 정식 버전에서는 등록 시민 전원이 서버에서 1인 1표로 투표합니다."},
 en:{title:"🗳 Mars Election (demo)", desc:"Representatives of the Republic of Mars, elected by its citizens. While membership is small, terms stay short and elections come often — so new citizens keep getting their chance, and people keep joining. As membership grows, the President is elected by all, the Senate by continental districts, and the House by country.",
 termRule:function(n, d){ return "Registered citizens: " + n + " → current term: " + d + " days"; },
+termRuleM:function(d){ return "Current term: " + d + " days"; },
 termTable:"Term rules — under 10 citizens: 7 days · under 100: 30 days · under 1,000: 90 days · under 10,000: 180 days · above: 1 year",
 president:"President", senate:"Senate · by continent", house:"House · by country",
 mayor:"Mayor · by city", leader:"Leader · by community",
 stageNow:function(name, n){ return "Current stage: " + name + " (" + n + " citizens)"; },
+stageNowM:function(name){ return "Current stage: " + name; },
 stageNext:function(left, at){ return left + " more to the next stage — it opens at " + at + " citizens."; },
+stageNextM:function(at){ return "The next stage opens at " + at + " citizens."; },
 stageOpen:"Open", citizensUnit:" citizens",
 lockMsg:function(at, n){ return "🔒 This office is not open yet. Its election opens at " + at + " citizens. (Now: " + n + ")"; },
+lockMsgM:function(at){ return "🔒 This office is not open yet. Its election opens at " + at + " citizens."; },
 banner:function(at, office){ return "🎉 " + at + " citizens reached! A new election period has opened — the " + office + " election has begun."; },
 bannerBtn:"Got it",
 countryByOffice:{president:"Country", senate:"Country", house:"Country", mayor:"City name", leader:"Community (country/region)"},
@@ -880,6 +888,8 @@ function sbRpc(fn, args){
     body: JSON.stringify(args || {}) }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
 }
 function citizenCount(){ return MARS_TOTAL !== null ? MARS_TOTAL : loadCitizens().length; }
+var SHOW_COUNT_AT = 100;
+function countVisible(){ return citizenCount() >= SHOW_COUNT_AT; }
 function refreshStats(){
   return sbRpc("mars_stats").then(function(s){
     if(s && typeof s.total === "number"){ MARS_TOTAL = s.total; updateCount(); renderOrg(); renderElection(); }
@@ -1175,7 +1185,7 @@ function renderAdmin(){
   });
 }
 
-function updateCount(){ $("countBadge").textContent = T().count(citizenCount()); }
+function updateCount(){ var b = $("countBadge"); if(countVisible()){ b.style.display = ""; b.textContent = T().count(citizenCount()); } else { b.style.display = "none"; } }
 
 function renderRegistry(){
   var sec = $("registrySection"), me = myCitizen();
@@ -1773,7 +1783,7 @@ function renderElection(){
   $("tElecTitle").textContent = e.title;
   $("tElecDesc").textContent = e.desc;
   var n = citizenCount();
-  $("termRule").textContent = e.termRule(n, termDays(n));
+  $("termRule").textContent = countVisible() ? e.termRule(n, termDays(n)) : e.termRuleM(termDays(n));
   $("termTable").textContent = e.termTable;
   var officePairs = [["tabPresident","president"],["tabSenate","senate"],["tabHouse","house"],["tabMayor","mayor"],["tabLeader","leader"]];
   officePairs.forEach(function(pair){
@@ -1786,7 +1796,7 @@ function renderElection(){
   var sbox = $("stageBox"); sbox.innerHTML = "";
   var head = document.createElement("p");
   head.style.cssText = "font-size:13.5px; font-weight:700; margin:0 0 4px;";
-  head.textContent = e.stageNow(STAGES[cur][bl], n);
+  head.textContent = countVisible() ? e.stageNow(STAGES[cur][bl], n) : e.stageNowM(STAGES[cur][bl]);
   sbox.appendChild(head);
   STAGES.forEach(function(s, i){
     var row = document.createElement("div");
@@ -1800,8 +1810,12 @@ function renderElection(){
     var nxt = STAGES[cur + 1];
     var pct = Math.min(100, Math.round(n / nxt.at * 100));
     var wrap = document.createElement("div");
-    wrap.innerHTML = '<div style="height:8px; background:var(--panel2); border-radius:99px; margin:10px 0 6px; overflow:hidden;"><div style="height:100%; width:' + pct + '%; background:linear-gradient(90deg,var(--mars),var(--mars2));"></div></div>' +
-      '<div class="note" style="margin:0;">' + escapeHtml(e.stageNext(nxt.at - n, nxt.at)) + '</div>';
+    if(countVisible()){
+      wrap.innerHTML = '<div style="height:8px; background:var(--panel2); border-radius:99px; margin:10px 0 6px; overflow:hidden;"><div style="height:100%; width:' + pct + '%; background:linear-gradient(90deg,var(--mars),var(--mars2));"></div></div>' +
+        '<div class="note" style="margin:0;">' + escapeHtml(e.stageNext(nxt.at - n, nxt.at)) + '</div>';
+    } else {
+      wrap.innerHTML = '<div class="note" style="margin:10px 0 0;">' + escapeHtml(e.stageNextM(nxt.at)) + '</div>';
+    }
     sbox.appendChild(wrap);
   }
   var seenStage = parseInt(localStorage.getItem("marsIdStageSeen") || "0", 10);
@@ -1827,7 +1841,7 @@ function renderElection(){
   if(!officeUnlocked(currentOffice, n)){
     var box0 = $("candList"); box0.innerHTML = "";
     var lp = document.createElement("p"); lp.className = "note";
-    lp.textContent = e.lockMsg(officeUnlockAt(currentOffice), n);
+    lp.textContent = countVisible() ? e.lockMsg(officeUnlockAt(currentOffice), n) : e.lockMsgM(officeUnlockAt(currentOffice));
     box0.appendChild(lp);
     return;
   }
