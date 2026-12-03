@@ -158,29 +158,34 @@
   .hidden{display:none;}
   footer{text-align:center; color:var(--muted); font-size:11.5px; margin-top:34px; line-height:1.6;}
 
-.cert{background:linear-gradient(155deg,#fbf4e0,#f2e5c3 60%,#ecdcae);color:#3d2c10;border:2px solid #b98a2f;border-radius:10px;padding:10px;cursor:pointer;box-shadow:0 8px 26px rgba(0,0,0,.5);font-size:10px;margin-top:6px}
-.cert-frame{border:1.5px solid #c19a3f;padding:1.7em 1.5em 1.5em;text-align:center;font-family:Georgia,'Times New Roman',serif;position:relative}
-.cert-frame:before,.cert-frame:after{content:"✦";position:absolute;color:#b98a2f;font-size:1.3em}
-.cert-frame:before{top:.35em;left:.55em}.cert-frame:after{top:.35em;right:.55em}
-.cert-planet{font-size:2.6em;line-height:1}
-.cert-rep{letter-spacing:.42em;font-size:1.05em;color:#8a6a25;margin-top:.5em;font-weight:700}
-.cert-title{font-size:2.35em;font-style:italic;font-weight:700;color:#5a3a08;margin-top:.28em}
-.cert-rule{width:9em;height:2px;background:linear-gradient(90deg,transparent,#b98a2f,transparent);margin:.9em auto}
-.cert-this{font-size:1.25em;color:#6b5320;font-style:italic}
-.cert-name{display:inline-block;font-size:2.5em;font-weight:700;letter-spacing:.06em;color:#43300a;border-bottom:1.5px solid #c19a3f;padding:0 .6em .12em;margin-top:.3em;text-transform:uppercase}
-.cert-body{font-size:1.28em;line-height:1.65;color:#54401a;margin-top:1em}
-.cert-fields{display:flex;justify-content:space-between;gap:1em;margin-top:1.7em;text-align:center}
-.cert-fields>div{flex:1}
-.cert-k{font-size:.92em;letter-spacing:.18em;color:#8a6a25;font-weight:700}
-.cert-v{font-size:1.42em;font-weight:700;color:#43300a;margin-top:.25em}
-.cert-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:1.9em}
-.cert-seal{flex:none;width:6.2em;height:6.2em;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffe9a8,#e7bc4f 55%,#b98a2f);border:2px solid #a87b1e;box-shadow:0 2px 8px rgba(90,58,8,.4),inset 0 0 0 4px rgba(255,246,214,.65);display:flex;align-items:center;justify-content:center;font-size:2em;color:#7a5205}
-.cert-sign{text-align:right}
-.cert-sig{font-family:Georgia,serif;font-style:italic;font-size:1.7em;color:#43300a;border-bottom:1px solid #8a6a25;padding:0 .4em .1em}
-.cert-sign .cert-k{margin-top:.45em}
-.certmodal{position:fixed;inset:0;background:rgba(6,3,1,.9);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
-.certmodal .cert{font-size:15px;max-width:700px;width:100%;cursor:default;max-height:94vh;overflow:auto}
+.cert{background:#fdfdf8;color:#1d2733;border:1px solid #8fa6ba;padding:7px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:10px}
+.cert-band{background:repeating-linear-gradient(45deg, rgba(96,124,152,.28) 0 2px, transparent 2px 7px),repeating-linear-gradient(-45deg, rgba(96,124,152,.28) 0 2px, transparent 2px 7px),#e9eff4;padding:9px}
+.cert-frame{background:#fffdf7;border:1px solid #b9c8d6;padding:2.2em 2em 1.6em;text-align:center;font-family:Georgia,'Times New Roman',serif;position:relative}
+.cert-no{position:absolute;top:1.1em;right:1.5em;font-size:.95em;letter-spacing:.12em;color:#8a3520;font-weight:700}
+.cert-rep{letter-spacing:.32em;font-size:1.02em;color:#44586c;font-weight:700}
+.cert-title{font-family:'Old English Text MT','UnifrakturMaguntia',Georgia,serif;font-size:3.1em;font-weight:700;color:#18222c;margin-top:.32em;line-height:1.15}
+.cert-this{font-size:1.22em;color:#4a5a6a;font-style:italic;margin-top:1.05em}
+.cert-name{display:inline-block;font-size:2.55em;font-style:italic;font-weight:700;color:#14202b;margin-top:.22em;padding:0 .5em}
+.cert-rule{width:78%;height:1px;background:#5a7186;margin:1.05em auto .85em}
+.cert-body{font-size:1.3em;line-height:1.75;color:#2c3a48}
+.cert-data{display:flex;justify-content:space-between;gap:1em;margin-top:1.55em;border-top:1px solid #d5dee6;padding-top:1.05em}
+.cert-data>div{flex:1}
+.cert-k{font-size:.85em;letter-spacing:.15em;color:#7186a0;font-weight:700;font-family:Helvetica,Arial,sans-serif}
+.cert-v{font-size:1.3em;font-weight:700;color:#1d2733;margin-top:.3em}
+.cert-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:1.9em;gap:1em}
+.cert-sign{text-align:center;min-width:9.5em}
+.cert-sig{font-family:'Snell Roundhand','Brush Script MT',cursive;font-size:1.85em;color:#22303e;border-bottom:1px solid #5a7186;padding:0 .5em .06em;white-space:nowrap}
+.cert-sign .cert-k{margin-top:.5em}
+.cert-date{text-align:center;min-width:9.5em}
+.cert-dv{font-size:1.22em;font-weight:700;color:#1d2733;border-bottom:1px solid #5a7186;padding-bottom:.18em;white-space:nowrap}
+.cert-date .cert-k{margin-top:.5em}
+.cert-seal{width:8.8em;height:8.8em;flex:none}
+.cert-fine{margin-top:1.5em;font-size:.82em;line-height:1.55;color:#8b9cae;font-family:Helvetica,Arial,sans-serif}
+.certmodal{position:fixed;inset:0;background:rgba(6,3,1,.9);z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
+.certmodal.show{display:flex}
+.certmodal .cert{font-size:14.5px;max-width:720px;width:100%;cursor:default;max-height:94vh;overflow:auto}
 .certclose{position:fixed;top:12px;right:14px;z-index:81;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:50%;width:42px;height:42px;font-size:19px;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -463,14 +468,14 @@
 
   <footer id="tFooter"></footer>
 </div>
-<div id="certModal" class="certmodal hidden">
+<div id="certModal" class="certmodal">
   <button class="certclose" id="certCloseBtn">✕</button>
   <div id="certBig" class="cert"></div>
 </div>
 <canvas id="exportCanvas" width="1010" height="640" class="hidden"></canvas>
 
 <script>
-var APP_VERSION = "202612021850";
+var APP_VERSION = "202612021855";
 (function(){
   function chk(){
     fetch("version.txt?cb=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.text(); }).then(function(v){
@@ -1546,81 +1551,129 @@ $("shareBtn").addEventListener("click", function(){
 
 
 function certEsc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function certLongDate(iso){
+  var M = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var p = String(iso || "").split("-");
+  if(p.length !== 3) return iso || "—";
+  return M[parseInt(p[1], 10) - 1] + " " + parseInt(p[2], 10) + ", " + p[0];
+}
+function certSealSVG(){
+  return '<svg class="cert-seal" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">'
+    + '<defs><path id="sealArc" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>'
+    + '<circle cx="60" cy="60" r="58" fill="#fdf6df" stroke="#a8862a" stroke-width="2.5"/>'
+    + '<circle cx="60" cy="60" r="35" fill="none" stroke="#a8862a" stroke-width="1.5"/>'
+    + '<text font-size="9.5" letter-spacing="1.6" fill="#8a6a25" font-family="Georgia,serif" font-weight="700"><textPath href="#sealArc">&#9733; REPUBLIC OF MARS &#9733; HUMAN REGISTRY </textPath></text>'
+    + '<circle cx="60" cy="60" r="19" fill="#c1550e"/>'
+    + '<circle cx="53" cy="55" r="4" fill="#a34a0c"/><circle cx="67" cy="65" r="3" fill="#a34a0c"/><circle cx="64" cy="52" r="2.2" fill="#d97b33"/>'
+    + '</svg>';
+}
 function certInner(c){
-  return '<div class="cert-frame">'
-    + '<div class="cert-planet">\u{1FA90}</div>'
-    + '<div class="cert-rep">REPUBLIC OF MARS</div>'
+  var status = isVerified(c) ? "VERIFIED CITIZEN" : "CITIZEN";
+  return '<div class="cert-band"><div class="cert-frame">'
+    + '<div class="cert-no">No. ' + certEsc(c.id) + '</div>'
+    + '<div class="cert-rep">REPUBLIC OF MARS &middot; HUMAN REGISTRY</div>'
     + '<div class="cert-title">Certificate of Citizenship</div>'
-    + '<div class="cert-rule"></div>'
     + '<div class="cert-this">This is to certify that</div>'
     + '<div><span class="cert-name">' + certEsc(c.name) + '</span></div>'
-    + '<div class="cert-body">has been duly registered in the Human Registry of Mars<br>and is recognized as a citizen of the Republic of Mars.</div>'
-    + '<div class="cert-fields">'
-    + '<div><div class="cert-k">CITIZEN NO.</div><div class="cert-v">' + certEsc(c.id) + '</div></div>'
-    + '<div><div class="cert-k">EARTH NATION</div><div class="cert-v">' + certEsc(c.nation || "\u2014") + '</div></div>'
-    + '<div><div class="cert-k">REGISTERED</div><div class="cert-v">' + certEsc(c.date) + '</div></div>'
+    + '<div class="cert-rule"></div>'
+    + '<div class="cert-body">has been entered in the Human Registry of Mars<br>and is recognized as a citizen of the Republic of Mars,<br>registered on ' + certLongDate(c.date) + ' under Citizen No. ' + certEsc(c.id) + '.</div>'
+    + '<div class="cert-data">'
+    + '<div><div class="cert-k">DATE OF BIRTH</div><div class="cert-v">' + certEsc(c.dob || "—") + '</div></div>'
+    + '<div><div class="cert-k">EARTH NATION</div><div class="cert-v">' + certEsc(c.nation || "—") + '</div></div>'
+    + '<div><div class="cert-k">STATUS</div><div class="cert-v">' + status + '</div></div>'
     + '</div>'
-    + '<div class="cert-foot"><div class="cert-seal">\u2605</div>'
-    + '<div class="cert-sign"><div class="cert-sig">Mars ID Registry</div><div class="cert-k">REGISTRY OF MARS \u00b7 MARSID.APP</div></div></div>'
-    + '</div>';
+    + '<div class="cert-foot">'
+    + '<div class="cert-sign"><div class="cert-sig">Mars ID Registry</div><div class="cert-k">REGISTRAR OF MARS</div></div>'
+    + certSealSVG()
+    + '<div class="cert-date"><div class="cert-dv">' + certLongDate(c.date) + '</div><div class="cert-k">DATE ISSUED</div></div>'
+    + '</div>'
+    + '<div class="cert-fine">This certificate is issued by the Mars ID Registry (marsid.app) as a record of registration in the Human Registry of Mars. It is not issued by, and does not imply recognition by, any government of Earth.</div>'
+    + '</div></div>';
 }
-$("certViewBtn").addEventListener("click", function(){ $("certModal").classList.remove("hidden"); });
-$("certCloseBtn").addEventListener("click", function(){ $("certModal").classList.add("hidden"); });
-$("certModal").addEventListener("click", function(e){ if(e.target === this) this.classList.add("hidden"); });
+$("certViewBtn").addEventListener("click", function(){ $("certModal").classList.add("show"); });
+$("certCloseBtn").addEventListener("click", function(){ $("certModal").classList.remove("show"); });
+$("certModal").addEventListener("click", function(e){ if(e.target === this) this.classList.remove("show"); });
 
 function renderCertCanvas(cb){
   var c = currentCitizen;
   var cv = document.createElement("canvas"); cv.width = 1240; cv.height = 880;
   var ctx = cv.getContext("2d");
-  var g = ctx.createLinearGradient(0, 0, 1240, 880);
-  g.addColorStop(0, "#fbf4e0"); g.addColorStop(0.6, "#f2e5c3"); g.addColorStop(1, "#ecdcae");
-  ctx.fillStyle = g; ctx.fillRect(0, 0, 1240, 880);
-  ctx.strokeStyle = "#b98a2f"; ctx.lineWidth = 6; ctx.strokeRect(26, 26, 1188, 828);
-  ctx.lineWidth = 2; ctx.strokeRect(52, 52, 1136, 776);
-  ctx.fillStyle = "#b98a2f"; ctx.font = "26px serif";
-  ctx.fillText("\u2726", 84, 96); ctx.fillText("\u2726", 1124, 96);
-  ctx.textAlign = "center";
-  ctx.font = "64px serif"; ctx.fillText("\u{1FA90}", 620, 148);
-  ctx.fillStyle = "#8a6a25"; ctx.font = "700 27px Georgia, serif";
-  ctx.fillText("R E P U B L I C   O F   M A R S", 620, 200);
-  ctx.fillStyle = "#5a3a08"; ctx.font = "italic 700 66px Georgia, serif";
-  ctx.fillText("Certificate of Citizenship", 620, 282);
-  var rg = ctx.createLinearGradient(430, 0, 810, 0);
-  rg.addColorStop(0, "rgba(185,138,47,0)"); rg.addColorStop(0.5, "#b98a2f"); rg.addColorStop(1, "rgba(185,138,47,0)");
-  ctx.fillStyle = rg; ctx.fillRect(430, 312, 380, 3);
-  ctx.fillStyle = "#6b5320"; ctx.font = "italic 30px Georgia, serif";
-  ctx.fillText("This is to certify that", 620, 366);
-  var nm = (c.name || "").toUpperCase(), fs = 68;
-  ctx.fillStyle = "#43300a"; ctx.font = "700 " + fs + "px Georgia, serif";
-  while(ctx.measureText(nm).width > 900 && fs > 30){ fs -= 4; ctx.font = "700 " + fs + "px Georgia, serif"; }
-  ctx.fillText(nm, 620, 448);
-  var nw = ctx.measureText(nm).width;
-  ctx.fillStyle = "#c19a3f"; ctx.fillRect(620 - nw / 2 - 24, 472, nw + 48, 2);
-  ctx.fillStyle = "#54401a"; ctx.font = "29px Georgia, serif";
-  ctx.fillText("has been duly registered in the Human Registry of Mars", 620, 536);
-  ctx.fillText("and is recognized as a citizen of the Republic of Mars.", 620, 578);
-  var cols = [[248, "CITIZEN NO.", c.id], [620, "EARTH NATION", (c.nation || "\u2014").toUpperCase()], [992, "REGISTERED", c.date]];
-  cols.forEach(function(col){
-    ctx.fillStyle = "#8a6a25"; ctx.font = "700 20px Georgia, serif";
-    ctx.fillText(col[1], col[0], 664);
-    ctx.fillStyle = "#43300a"; ctx.font = "700 31px Georgia, serif";
-    ctx.fillText(col[2], col[0], 706);
-  });
-  var sg = ctx.createRadialGradient(196, 726, 8, 228, 758, 66);
-  sg.addColorStop(0, "#ffe9a8"); sg.addColorStop(0.55, "#e7bc4f"); sg.addColorStop(1, "#b98a2f");
-  ctx.beginPath(); ctx.arc(228, 758, 62, 0, Math.PI * 2);
-  ctx.fillStyle = sg; ctx.fill();
-  ctx.strokeStyle = "#a87b1e"; ctx.lineWidth = 3; ctx.stroke();
-  ctx.beginPath(); ctx.arc(228, 758, 50, 0, Math.PI * 2);
-  ctx.strokeStyle = "rgba(255,246,214,0.8)"; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = "#7a5205"; ctx.font = "44px serif"; ctx.fillText("\u2605", 228, 774);
+  ctx.fillStyle = "#e9eff4"; ctx.fillRect(0, 0, 1240, 880);
+  ctx.save();
+  ctx.beginPath(); ctx.rect(26, 26, 1188, 828); ctx.clip();
+  ctx.strokeStyle = "rgba(96,124,152,0.35)"; ctx.lineWidth = 2;
+  for(var d = -880; d < 1240; d += 11){
+    ctx.beginPath(); ctx.moveTo(d, 0); ctx.lineTo(d + 880, 880); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(d + 880, 0); ctx.lineTo(d, 880); ctx.stroke();
+  }
+  ctx.restore();
+  ctx.fillStyle = "#fffdf7"; ctx.fillRect(64, 64, 1112, 752);
+  ctx.strokeStyle = "#8fa6ba"; ctx.lineWidth = 3; ctx.strokeRect(26, 26, 1188, 828);
+  ctx.strokeStyle = "#b9c8d6"; ctx.lineWidth = 1.5; ctx.strokeRect(64, 64, 1112, 752);
   ctx.textAlign = "right";
-  ctx.fillStyle = "#43300a"; ctx.font = "italic 36px Georgia, serif";
-  ctx.fillText("Mars ID Registry", 1096, 756);
-  ctx.fillStyle = "#8a6a25"; ctx.fillRect(836, 772, 260, 2);
-  ctx.font = "700 17px Georgia, serif";
-  ctx.fillText("REGISTRY OF MARS \u00b7 MARSID.APP", 1096, 800);
-  ctx.textAlign = "left";
+  ctx.fillStyle = "#8a3520"; ctx.font = "700 21px Georgia, serif";
+  ctx.fillText("No. " + c.id, 1136, 116);
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#44586c"; ctx.font = "700 23px Georgia, serif";
+  ctx.fillText("R E P U B L I C   O F   M A R S   ·   H U M A N   R E G I S T R Y", 620, 128);
+  ctx.fillStyle = "#18222c"; ctx.font = "700 72px Georgia, serif";
+  ctx.fillText("Certificate of Citizenship", 620, 208);
+  ctx.fillStyle = "#4a5a6a"; ctx.font = "italic 27px Georgia, serif";
+  ctx.fillText("This is to certify that", 620, 268);
+  var nm = c.name || "", fs = 58;
+  ctx.fillStyle = "#14202b"; ctx.font = "italic 700 " + fs + "px Georgia, serif";
+  while(ctx.measureText(nm).width > 880 && fs > 28){ fs -= 4; ctx.font = "italic 700 " + fs + "px Georgia, serif"; }
+  ctx.fillText(nm, 620, 344);
+  ctx.fillStyle = "#5a7186"; ctx.fillRect(240, 380, 760, 2);
+  ctx.fillStyle = "#2c3a48"; ctx.font = "27px Georgia, serif";
+  ctx.fillText("has been entered in the Human Registry of Mars", 620, 436);
+  ctx.fillText("and is recognized as a citizen of the Republic of Mars,", 620, 478);
+  ctx.fillText("registered on " + certLongDate(c.date) + " under Citizen No. " + c.id + ".", 620, 520);
+  ctx.fillStyle = "#d5dee6"; ctx.fillRect(140, 556, 960, 2);
+  var status = isVerified(c) ? "VERIFIED CITIZEN" : "CITIZEN";
+  var cols = [[290, "DATE OF BIRTH", c.dob || "—"], [620, "EARTH NATION", (c.nation || "—").toUpperCase()], [950, "STATUS", status]];
+  cols.forEach(function(col){
+    ctx.fillStyle = "#7186a0"; ctx.font = "700 17px Helvetica, Arial, sans-serif";
+    ctx.fillText(col[1], col[0], 592);
+    ctx.fillStyle = "#1d2733"; ctx.font = "700 29px Georgia, serif";
+    ctx.fillText(col[2], col[0], 632);
+  });
+  ctx.fillStyle = "#22303e"; ctx.font = "italic 34px Georgia, serif";
+  ctx.fillText("Mars ID Registry", 268, 726);
+  ctx.fillStyle = "#5a7186"; ctx.fillRect(148, 744, 240, 2);
+  ctx.fillStyle = "#7186a0"; ctx.font = "700 15px Helvetica, Arial, sans-serif";
+  ctx.fillText("REGISTRAR OF MARS", 268, 772);
+  ctx.fillStyle = "#1d2733"; ctx.font = "700 25px Georgia, serif";
+  ctx.fillText(certLongDate(c.date), 972, 726);
+  ctx.fillStyle = "#5a7186"; ctx.fillRect(852, 744, 240, 2);
+  ctx.fillStyle = "#7186a0"; ctx.font = "700 15px Helvetica, Arial, sans-serif";
+  ctx.fillText("DATE ISSUED", 972, 772);
+  var sx = 620, sy = 716;
+  ctx.beginPath(); ctx.arc(sx, sy, 64, 0, Math.PI * 2);
+  ctx.fillStyle = "#fdf6df"; ctx.fill();
+  ctx.strokeStyle = "#a8862a"; ctx.lineWidth = 3; ctx.stroke();
+  ctx.beginPath(); ctx.arc(sx, sy, 38, 0, Math.PI * 2);
+  ctx.strokeStyle = "#a8862a"; ctx.lineWidth = 1.5; ctx.stroke();
+  var ring = "★ REPUBLIC OF MARS ★ HUMAN REGISTRY ";
+  ctx.fillStyle = "#8a6a25"; ctx.font = "700 11.5px Georgia, serif";
+  var total = ring.length;
+  for(var i = 0; i < total; i++){
+    var a = -Math.PI / 2 + (i / total) * Math.PI * 2;
+    ctx.save();
+    ctx.translate(sx + Math.cos(a) * 51, sy + Math.sin(a) * 51);
+    ctx.rotate(a + Math.PI / 2);
+    ctx.fillText(ring[i], 0, 0);
+    ctx.restore();
+  }
+  ctx.beginPath(); ctx.arc(sx, sy, 21, 0, Math.PI * 2);
+  ctx.fillStyle = "#c1550e"; ctx.fill();
+  ctx.beginPath(); ctx.arc(sx - 7, sy - 5, 4.5, 0, Math.PI * 2);
+  ctx.fillStyle = "#a34a0c"; ctx.fill();
+  ctx.beginPath(); ctx.arc(sx + 8, sy + 6, 3.4, 0, Math.PI * 2);
+  ctx.fillStyle = "#a34a0c"; ctx.fill();
+  ctx.fillStyle = "#8b9cae"; ctx.font = "14px Helvetica, Arial, sans-serif";
+  ctx.fillText("This certificate is issued by the Mars ID Registry (marsid.app) as a record of registration in the Human Registry of Mars.", 620, 792);
+  ctx.fillText("It is not issued by, and does not imply recognition by, any government of Earth.", 620, 814);
   cb(cv);
 }
 
